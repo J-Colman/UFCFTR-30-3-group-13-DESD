@@ -3,10 +3,10 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "1921008"
+    "version": "4c2418b"
   },
   "schemaVersion": 19,
-  "id": "Form_0l0ji67",
+  "id": "form-browse-products",
   "components": [
     {
       "text": "# Browse the marketplace",
@@ -18,7 +18,7 @@
       "id": "Field_08231mp"
     },
     {
-      "label": "Button",
+      "label": "Click on product listing",
       "action": "submit",
       "type": "button",
       "layout": {

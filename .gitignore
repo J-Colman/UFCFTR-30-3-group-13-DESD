@@ -138,5 +138,9 @@ yarn-error.log*
 Thumbs.db
 ehthumbs.db
 desktop.ini
+<<<<<<< HEAD
 
 models/automation/python/yonas-tekle-env.sh
+=======
+josh-colman-env.sh
+>>>>>>> 8910c1593e77d6e7c9edc27fce39059a03235760
