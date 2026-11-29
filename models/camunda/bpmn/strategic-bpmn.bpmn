@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="aa92d9c" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="4c2418b" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:collaboration id="Collaboration_0i4w03b">
     <bpmn:participant id="Participant_03x7qgd" name="Customer" processRef="Process_1az2jql" />
     <bpmn:participant id="Participant_05sykfq" name="Payment sandbox" processRef="Process_0vmeexz" />
@@ -210,6 +210,14 @@
         <di:waypoint x="1150" y="270" />
         <di:waypoint x="1200" y="270" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_05sykfq_di" bpmnElement="Participant_05sykfq" isHorizontal="true">
+        <dc:Bounds x="1060" y="880" width="600" height="150" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_1jmybiv_di" bpmnElement="Participant_1jmybiv" isHorizontal="true">
+        <dc:Bounds x="660" y="1080" width="600" height="160" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Participant_0ujy6k6_di" bpmnElement="Participant_0ujy6k6" isHorizontal="true">
         <dc:Bounds x="160" y="510" width="748" height="250" />
         <bpmndi:BPMNLabel />
@@ -300,14 +308,6 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="BPMNShape_0lkewrf" bpmnElement="Participant_0r13io3" isHorizontal="true">
         <dc:Bounds x="160" y="850" width="580" height="160" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Participant_05sykfq_di" bpmnElement="Participant_05sykfq" isHorizontal="true">
-        <dc:Bounds x="1060" y="880" width="600" height="150" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Participant_1jmybiv_di" bpmnElement="Participant_1jmybiv" isHorizontal="true">
-        <dc:Bounds x="660" y="1080" width="600" height="160" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1u8qlua_di" bpmnElement="Flow_1u8qlua">
