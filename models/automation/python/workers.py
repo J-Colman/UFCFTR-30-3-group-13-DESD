@@ -9,6 +9,9 @@ import asyncio
 from camunda_orchestration_sdk import (
     CamundaAsyncClient,
     ConnectedJobContext,
+    JobError,
+    MessagePublicationRequest,
+    MessagePublicationRequestVariables,
     WorkerConfig,
 )
 
@@ -23,11 +26,15 @@ async def check_inventory(job: ConnectedJobContext) -> dict[str, object]:
     return {"item": f"{item} allocated"}
 
 
-async def charge_payment(job: ConnectedJobContext) -> dict[str, object]:
-    job.log.info(f"Processing charge-payment job: {job.job_key}")
-    # Simulate some work
-    await asyncio.sleep(2)
-    job.log.info(f"charge-payment job completed: {job.job_key}")
+async def create_account(job: ConnectedJobContext) -> dict[str, object]:
+    job.log.info(f"Processing cratng-account job: {job.job_key}")
+    title = job.variables.to_dict().get("title")
+    fname = job.variables.to_dict().get("fname")
+    lname = job.variables.to_dict().get("lname")
+    email = job.variables.to_dict().get("email")
+
+    job.log.info(f"variables for creating an account = {title,fname,lname,email}")
+    job.log.info(f"account created: {job.job_key}")
     return {}
 
 
@@ -52,12 +59,12 @@ def register_workers(client: CamundaAsyncClient) -> None:
     )
     client.create_job_worker(
         config=WorkerConfig(
-            job_type="charge-payment",
+            job_type="create-account",
             job_timeout_milliseconds=10_000,
             max_concurrent_jobs=5,
-            worker_name="charge-payment-worker",
+            worker_name="account-create-worker",
         ),
-        callback=charge_payment,
+        callback=create_account,
     )
     client.create_job_worker(
         config=WorkerConfig(
