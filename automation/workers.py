@@ -111,6 +111,17 @@ WORKERS = {
 }
 
 
+async def create_account(job: ConnectedJobContext) -> dict[str, object]:
+    job.log.info(f"Processing cratng-account job: {job.job_key}")
+    title = job.variables.to_dict().get("title")
+    fname = job.variables.to_dict().get("fname")
+    lname = job.variables.to_dict().get("lname")
+    email = job.variables.to_dict().get("email")
+
+    job.log.info(f"variables for creating an account = {title,fname,lname,email}")
+    job.log.info(f"account created: {job.job_key}")
+    return {}
+
 def register_workers(client: CamundaAsyncClient) -> None:
     for job_type, callback in WORKERS.items():
         client.create_job_worker(
