@@ -81,6 +81,12 @@ async def prepare_order_summary(job: ConnectedJobContext) -> dict[str, object]:
 
 
 async def reserve_stock(job: ConnectedJobContext) -> dict[str, object]:
+    job.log.info(f"reserving stock..: {job.job_key}")
+    order = job.variables.to_dict().get("order") or "default-item"
+    job.log.info(f"reserving stock for order: {order}")
+    # simulate calcualting producers
+    await asyncio.sleep(2)
+    job.log.info(f"reserving stock completed: {job.job_key}")
     return {}
 
 
@@ -95,7 +101,7 @@ async def create_order(job: ConnectedJobContext) -> dict[str, object]:
 
 
 async def split_by_producer(job: ConnectedJobContext) -> dict[str, object]:
-    return {}  
+    return {}
 
 
 async def publish_order_ready(job: ConnectedJobContext) -> dict[str, object]:
@@ -107,20 +113,43 @@ async def submit_payment(job: ConnectedJobContext) -> dict[str, object]:
 
 
 async def release_stock(job: ConnectedJobContext) -> dict[str, object]:
+    job.log.info(f"releasing stock..: {job.job_key}")
+    order = job.variables.to_dict().get("order") or "default-item"
+    job.log.info(f"releasing stock for order: {order}")
+    # simulate calcualting producers
+    await asyncio.sleep(2)
+    job.log.info(f"releasing stock completed: {job.job_key}")
     return {}
 
 
 async def update_inventory(job: ConnectedJobContext) -> dict[str, object]:
+    job.log.info(f"updating inventory..: {job.job_key}")
+    items = job.variables.to_dict().get("items") or "default-item"
+    order = job.variables.to_dict().get("order")
+    job.log.info(f"updating inventory for order: {order}")
+    job.log.info(f"updating inventory listings for items: {items}")
+    # simulate calcualting producers
+    await asyncio.sleep(2)
+    job.log.info(f"items : {job.job_key}")
     return {}
 
 
 async def confirm_order(job: ConnectedJobContext) -> dict[str, object]:
+    job.log.info(f"confirming order..: {job.job_key}")
+    order = job.variables.to_dict().get("order") or "default-item"
+    job.log.info(f"confirming order: {order}")
+    # simulate calcualting producers
+    await asyncio.sleep(2)
+    job.log.info(f"confirmed order: {job.job_key}")
     return {}
 
 
 async def notify_producers(job: ConnectedJobContext) -> dict[str, object]:
+    job.log.info(f"notifying producers..: {job.job_key}")
+    # simulate calcualting producers
+    await asyncio.sleep(2)
+    job.log.info(f"producers notified! job: {job.job_key}")
     return {}
-
 
 async def record_commission(job: ConnectedJobContext) -> dict[str, object]:
     v = get_vars(job)
