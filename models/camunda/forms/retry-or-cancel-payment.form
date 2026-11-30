@@ -3,10 +3,10 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "1921008"
+    "version": "5c6bc82"
   },
   "schemaVersion": 19,
-  "id": "Form_0ytiovc",
+  "id": "form-retry-or-cancel",
   "components": [
     {
       "text": "# ",
