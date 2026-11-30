@@ -54,6 +54,7 @@ UFCFTR-30-3-group-13-DESD/
     └── planning/
         ├── gantt-chart.png
         ├── master-backlog-sprint-3.pdf
+        ├── major-processes-list.md
         ├── moscow-prioritisation.md
         ├── scope.md
         ├── sprint-1-checklist.png
@@ -114,7 +115,7 @@ UFCFTR-30-3-group-13-DESD/
 | FR/NFR Analysis (draft) | Izzy | [docs/planning/start on the requirements.docx](<docs/planning/start on the requirements.docx>) | Superseded by the shortened version |
 | FR/NFR Analysis with Test Criteria | Izzy | [docs/planning/start_on_the_requirements_shortened.docx](docs/planning/start_on_the_requirements_shortened.docx) | ✅ Complete (#12) |
 | Scope and Functionality Confirmation | Joshua | [docs/planning/scope.md](docs/planning/scope.md) | Confirmed with module team (#11) |
-| Major Process List | Yonas | — | ❌ Not delivered (#5) |
+| Major Process List | Yonas | [docs/planning/major-processes.md](docs/planning/major-processes.md) | ✅ Complete (#5) |
 | Traceability Matrix | Joshua | [docs/analysis/traceability-matrix.docx](docs/analysis/traceability-matrix.docx) | Sprint 2 version (#20) |
 | i\* Strategic Dependency Model | Yonas | [models/istar/Goal_Diagram_i\*SD1_Model_Case_2.pdf](<models/istar/Goal_Diagram_i*SD1_Model_Case_2.pdf>) | ✅ Complete |
 | i\* Strategic Dependency Source (piStar) | Yonas | [models/istar/brfn-istar-SD1.text](models/istar/brfn-istar-SD1.text) | ✅ Complete |
@@ -199,6 +200,12 @@ Required environment variables: `CAMUNDA_REST_ADDRESS`, `CAMUNDA_CLIENT_ID`, `CA
 | F1 | `job-create-order` | `orderId` | Stub |
 | F1 | `job-split-by-producer` | `producerOrders` (list with `producer`, `total`) | Stub |
 | F1 | `job-publish-order-ready` | Publishes `OrderReadyForPayment` with `orderId`, `customerId`, `producerOrders` | Stub |
+| F2 | `job-submit-payment` | `paymentStatus` (`APPROVED` or declined), `declineCount` (or throws `PAYMENT_SERVICE_UNAVAILABLE`) | Stub |
+| F2 | `job-release-stock` | Nothing (releases the reservation) | Stub |
+| F2 | `job-update-inventory` | Nothing (commits the stock change) | Stub |
+| F2 | `job-confirm-order` | Nothing (sends the customer confirmation) | Stub |
+| F2 | `job-notify-producers` | Nothing (notifies each producer) | Stub |
+| F2 | `job-record-commission` | Nothing (records the commission entries) | Stub |
 
 F2 jobs yet to be implemented.
 
