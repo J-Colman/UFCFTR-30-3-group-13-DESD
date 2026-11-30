@@ -9,6 +9,12 @@ from camunda_orchestration_sdk import (
     WorkerConfig,
 )
 
+ACCOUNTS = {
+    "test@example.com": {
+        "password": "Password1",
+        "customerId": "cust-test0001"
+    }
+}
 
 def get_vars(job: ConnectedJobContext) -> dict:
     return job.variables.to_dict()
@@ -17,7 +23,10 @@ def get_vars(job: ConnectedJobContext) -> dict:
 # Authenticate Customer Sub-Process
 
 async def check_credentials(job: ConnectedJobContext) -> dict[str, object]:
-    return {}
+    v = get_vars(job)
+    email = str(v.get("email") or "").strip().lower()
+    password = v.get("password")
+
 
 async def create_account(job: ConnectedJobContext) -> dict[str, object]:
     return {}
@@ -62,8 +71,6 @@ async def publish_order_ready(job: ConnectedJobContext) -> dict[str, object]:
 
 # F2: Payment, Commission and Producer Notification
 
-# F2: Payment, Commission and Producer Notification
-
 async def submit_payment(job: ConnectedJobContext) -> dict[str, object]:
     return {}
 
@@ -85,6 +92,8 @@ async def notify_producers(job: ConnectedJobContext) -> dict[str, object]:
 
 
 async def record_commission(job: ConnectedJobContext) -> dict[str, object]:
+    v = get_vars(job)
+    #settlements = v.get("producerSettlements") or []
     return {}
 
 
@@ -110,17 +119,6 @@ WORKERS = {
     "job-record-commission": record_commission,
 }
 
-
-async def create_account(job: ConnectedJobContext) -> dict[str, object]:
-    job.log.info(f"Processing cratng-account job: {job.job_key}")
-    title = job.variables.to_dict().get("title")
-    fname = job.variables.to_dict().get("fname")
-    lname = job.variables.to_dict().get("lname")
-    email = job.variables.to_dict().get("email")
-
-    job.log.info(f"variables for creating an account = {title,fname,lname,email}")
-    job.log.info(f"account created: {job.job_key}")
-    return {}
 
 def register_workers(client: CamundaAsyncClient) -> None:
     for job_type, callback in WORKERS.items():
