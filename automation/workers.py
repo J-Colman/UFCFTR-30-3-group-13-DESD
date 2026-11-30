@@ -25,7 +25,28 @@ def get_vars(job: ConnectedJobContext) -> dict:
 async def check_credentials(job: ConnectedJobContext) -> dict[str, object]:
     v = get_vars(job)
     email = str(v.get("email") or "").strip().lower()
-    password = v.get("password")
+    password = v.get("password") or ""
+    attempts = (v.get("loginAttempts") or 0) + 1
+
+    job.log.info(f"Processing check-credentials job: {job.job_key}")
+
+    account = ACCOUNTS.get(email)
+    valid = account is not None and account.get("password") == password
+
+    if valid:
+        job.log.info(f"Login successful for customer {account['customerId']} (attempt {attempts})")
+        return {
+            "credentialsValid": True,
+            "loginAttempts": attempts,
+            "customerId": account["customerId"],
+            "loggedIn": True,
+        }
+
+    job.log.info(f"Login failed (attempt {attempts})")
+    return {
+        "credentialsValid": False,
+        "loginAttempts": attempts
+    }
 
 
 async def create_account(job: ConnectedJobContext) -> dict[str, object]:
@@ -123,8 +144,6 @@ async def notify_producers(job: ConnectedJobContext) -> dict[str, object]:
 
 
 async def record_commission(job: ConnectedJobContext) -> dict[str, object]:
-    v = get_vars(job)
-    #settlements = v.get("producerSettlements") or []
     return {}
 
 
@@ -153,11 +172,6 @@ WORKERS = {
 }
 
 
-<<<<<<< HEAD
-=======
-
-
->>>>>>> 45ae502 (added a bunch more automation)
 def register_workers(client: CamundaAsyncClient) -> None:
     for job_type, callback in WORKERS.items():
         client.create_job_worker(
