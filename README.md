@@ -54,6 +54,7 @@ UFCFTR-30-3-group-13-DESD/
     └── planning/
         ├── gantt-chart.png
         ├── master-backlog-sprint-3.pdf
+        ├── major-processes-list.md
         ├── moscow-prioritisation.md
         ├── scope.md
         ├── sprint-1-checklist.png
@@ -114,7 +115,7 @@ UFCFTR-30-3-group-13-DESD/
 | FR/NFR Analysis (draft) | Izzy | [docs/planning/start on the requirements.docx](<docs/planning/start on the requirements.docx>) | Superseded by the shortened version |
 | FR/NFR Analysis with Test Criteria | Izzy | [docs/planning/start_on_the_requirements_shortened.docx](docs/planning/start_on_the_requirements_shortened.docx) | ✅ Complete (#12) |
 | Scope and Functionality Confirmation | Joshua | [docs/planning/scope.md](docs/planning/scope.md) | Confirmed with module team (#11) |
-| Major Process List | Yonas | — | ❌ Not delivered (#5) |
+| Major Process List | Yonas | [docs/planning/major-processes.md](docs/planning/major-processes.md) | ✅ Complete (#5) |
 | Traceability Matrix | Joshua | [docs/analysis/traceability-matrix.docx](docs/analysis/traceability-matrix.docx) | Sprint 2 version (#20) |
 | i\* Strategic Dependency Model | Yonas | [models/istar/Goal_Diagram_i\*SD1_Model_Case_2.pdf](<models/istar/Goal_Diagram_i*SD1_Model_Case_2.pdf>) | ✅ Complete |
 | i\* Strategic Dependency Source (piStar) | Yonas | [models/istar/brfn-istar-SD1.text](models/istar/brfn-istar-SD1.text) | ✅ Complete |
