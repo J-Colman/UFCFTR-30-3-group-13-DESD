@@ -60,10 +60,39 @@ async def split_by_producer(job: ConnectedJobContext) -> dict[str, object]:
 async def publish_order_ready(job: ConnectedJobContext) -> dict[str, object]:
     return {}
 
+# F2: Payment, Commission and Producer Notification
+
+# F2: Payment, Commission and Producer Notification
+
+async def submit_payment(job: ConnectedJobContext) -> dict[str, object]:
+    return {}
+
+
+async def release_stock(job: ConnectedJobContext) -> dict[str, object]:
+    return {}
+
+
+async def update_inventory(job: ConnectedJobContext) -> dict[str, object]:
+    return {}
+
+
+async def confirm_order(job: ConnectedJobContext) -> dict[str, object]:
+    return {}
+
+
+async def notify_producers(job: ConnectedJobContext) -> dict[str, object]:
+    return {}
+
+
+async def record_commission(job: ConnectedJobContext) -> dict[str, object]:
+    return {}
+
 
 WORKERS = {
+    # Authenticate Customer Sub-Process
     "job-check-credentials": check_credentials,
     "job-create-account": create_account,
+    # F1: Checkout
     "job-check-stock": check_stock,
     "job-show-unavailable-items": show_unavailable_items,
     "job-identify-producers": identify_producers,
@@ -72,6 +101,13 @@ WORKERS = {
     "job-create-order": create_order,
     "job-split-by-producer": split_by_producer,
     "job-publish-order-ready": publish_order_ready,
+    # F2: Payment, Commission and Producer Notification
+    "job-submit-payment": submit_payment,
+    "job-release-stock": release_stock,
+    "job-update-inventory": update_inventory,
+    "job-confirm-order": confirm_order,
+    "job-notify-producers": notify_producers,
+    "job-record-commission": record_commission,
 }
 
 
