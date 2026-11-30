@@ -51,12 +51,13 @@ async def check_credentials(job: ConnectedJobContext) -> dict[str, object]:
 
 async def create_account(job: ConnectedJobContext) -> dict[str, object]:
     job.log.info(f"Processing cratng-account job: {job.job_key}")
-    title = job.variables.to_dict().get("title")
+
     fname = job.variables.to_dict().get("fname")
     lname = job.variables.to_dict().get("lname")
     email = job.variables.to_dict().get("email")
+    password = job.variables.to_dict().get("pass")
 
-    job.log.info(f"variables for creating an account = {title,fname,lname,email}")
+    job.log.info(f"variables for creating an account = {fname,lname,email, password}")
     job.log.info(f"account created: {job.job_key}")
     return {}
 
