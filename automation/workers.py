@@ -29,13 +29,27 @@ async def check_credentials(job: ConnectedJobContext) -> dict[str, object]:
 
 
 async def create_account(job: ConnectedJobContext) -> dict[str, object]:
+    job.log.info(f"Processing cratng-account job: {job.job_key}")
+    title = job.variables.to_dict().get("title")
+    fname = job.variables.to_dict().get("fname")
+    lname = job.variables.to_dict().get("lname")
+    email = job.variables.to_dict().get("email")
+
+    job.log.info(f"variables for creating an account = {title,fname,lname,email}")
+    job.log.info(f"account created: {job.job_key}")
     return {}
 
 
 # F1: Stock and Producers
 
 async def check_stock(job: ConnectedJobContext) -> dict[str, object]:
-    return {}
+    job.log.info(f"Processing check-inventory job: {job.job_key}")
+    item = job.variables.to_dict().get("item") or "default-item"
+    job.log.info(f"Checking inventory for item: {item}")
+    # Simulate checking inventory
+    await asyncio.sleep(2)
+    job.log.info(f"check-inventory job completed: {job.job_key}")
+    return {"item": f"{item} allocated"}
 
 
 async def show_unavailable_items(job: ConnectedJobContext) -> dict[str, object]:
@@ -43,10 +57,22 @@ async def show_unavailable_items(job: ConnectedJobContext) -> dict[str, object]:
 
 
 async def identify_producers(job: ConnectedJobContext) -> dict[str, object]:
+    job.log.info(f"identifying producers..: {job.job_key}")
+    order = job.variables.to_dict().get("order") or "default-item"
+    job.log.info(f"Identifying producers for order: {order}")
+    # simulate calcualting producers
+    await asyncio.sleep(2)
+    job.log.info(f"identify producers job completed: {job.job_key}")
     return {}
 
 
 async def determine_delivery_options(job: ConnectedJobContext) -> dict[str, object]:
+    job.log.info(f"calculating shipping..: {job.job_key}")
+    order = job.variables.to_dict().get("order") or "default-item"
+    job.log.info(f"Identifying producers for order: {order}")
+    # simulate calcualting producers
+    await asyncio.sleep(2)
+    job.log.info(f"calculating shipping job completed: {job.job_key}")
     return {}
 
 
@@ -59,17 +85,22 @@ async def reserve_stock(job: ConnectedJobContext) -> dict[str, object]:
 
 
 async def create_order(job: ConnectedJobContext) -> dict[str, object]:
+    job.log.info(f"creating order..: {job.job_key}")
+    order = job.variables.to_dict().get("order") or "default-item"
+    job.log.info(f"creating order for order: {order}")
+    # simulate calcualting producers
+    await asyncio.sleep(2)
+    job.log.info(f"creating order completed: {job.job_key}")
     return {}
 
 
 async def split_by_producer(job: ConnectedJobContext) -> dict[str, object]:
-    return {}
+    return {}  
 
 
 async def publish_order_ready(job: ConnectedJobContext) -> dict[str, object]:
     return {}
 
-# F2: Payment, Commission and Producer Notification
 
 async def submit_payment(job: ConnectedJobContext) -> dict[str, object]:
     return {}
@@ -97,6 +128,8 @@ async def record_commission(job: ConnectedJobContext) -> dict[str, object]:
     return {}
 
 
+
+
 WORKERS = {
     # Authenticate Customer Sub-Process
     "job-check-credentials": check_credentials,
@@ -120,6 +153,11 @@ WORKERS = {
 }
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> 45ae502 (added a bunch more automation)
 def register_workers(client: CamundaAsyncClient) -> None:
     for job_type, callback in WORKERS.items():
         client.create_job_worker(
