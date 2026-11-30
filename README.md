@@ -200,6 +200,12 @@ Required environment variables: `CAMUNDA_REST_ADDRESS`, `CAMUNDA_CLIENT_ID`, `CA
 | F1 | `job-create-order` | `orderId` | Stub |
 | F1 | `job-split-by-producer` | `producerOrders` (list with `producer`, `total`) | Stub |
 | F1 | `job-publish-order-ready` | Publishes `OrderReadyForPayment` with `orderId`, `customerId`, `producerOrders` | Stub |
+| F2 | `job-submit-payment` | `paymentStatus` (`APPROVED` or declined), `declineCount` (or throws `PAYMENT_SERVICE_UNAVAILABLE`) | Stub |
+| F2 | `job-release-stock` | Nothing (releases the reservation) | Stub |
+| F2 | `job-update-inventory` | Nothing (commits the stock change) | Stub |
+| F2 | `job-confirm-order` | Nothing (sends the customer confirmation) | Stub |
+| F2 | `job-notify-producers` | Nothing (notifies each producer) | Stub |
+| F2 | `job-record-commission` | Nothing (records the commission entries) | Stub |
 
 F2 jobs yet to be implemented.
 
