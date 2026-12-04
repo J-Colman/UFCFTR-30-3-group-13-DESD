@@ -54,7 +54,7 @@ UFCFTR-30-3-group-13-DESD/
     └── planning/
         ├── gantt-chart.png
         ├── master-backlog-sprint-3.pdf
-        ├── major-processes-list.md
+        ├── major-processes.md
         ├── moscow-prioritisation.md
         ├── scope.md
         ├── sprint-1-checklist.png
@@ -123,8 +123,8 @@ UFCFTR-30-3-group-13-DESD/
 | i\* Strategic Rationale Source (piStar) | Yonas | [models/istar/brfn-istar-SR1.text](models/istar/brfn-istar-SR1.text) | ✅ Complete |
 | Strategic BPMN | Ada | [models/camunda/bpmn/strategic-bpmn.bpmn](models/camunda/bpmn/strategic-bpmn.bpmn) | ✅ Complete (#4) |
 | Strategic BPMN Image | Ada | [models/camunda/bpmn/strategic-bpmn.png](models/camunda/bpmn/strategic-bpmn.png) | ✅ Complete |
-| Operational BPMN F1: Checkout | Joshua, Yonas | [models/camunda/bpmn/operational-bpmn-f1-checkout.bpmn](models/camunda/bpmn/operational-bpmn-f1-checkout.bpmn) | Deployed and tested in Camunda |
-| Operational BPMN F1 Image | Joshua, Yonas | [models/camunda/bpmn/operational-bpmn-f1-checkout.png](models/camunda/bpmn/operational-bpmn-f1-checkout.png) | ✅ Complete |
+| Operational BPMN F1: Checkout | Joshua, Yonas, Aman | [models/camunda/bpmn/operational-bpmn-f1-checkout.bpmn](models/camunda/bpmn/operational-bpmn-f1-checkout.bpmn) | Deployed and tested in Camunda |
+| Operational BPMN F1 Image | Joshua, Yonas, Aman | [models/camunda/bpmn/operational-bpmn-f1-checkout.png](models/camunda/bpmn/operational-bpmn-f1-checkout.png) | ✅ Complete |
 | Operational BPMN F2: Payment | Joshua, Izzy | [models/camunda/bpmn/operational-bpmn-f2-payment.bpmn](models/camunda/bpmn/operational-bpmn-f2-payment.bpmn) | 🟡 Modelled; workers in progress |
 | Operational BPMN F2 Image | Joshua, Izzy | [models/camunda/bpmn/operational-bpmn-f2-payment.png](models/camunda/bpmn/operational-bpmn-f2-payment.png) | ✅ Complete |
 | Authenticate Customer Sub-process | Joshua | [models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.bpmn](models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.bpmn) | Deployed and tested in Camunda |
@@ -145,6 +145,7 @@ UFCFTR-30-3-group-13-DESD/
 | Gantt Chart | Aman | [docs/planning/gantt-chart.png](docs/planning/gantt-chart.png) | ✅ Complete |
 | Sprint 1 Checklist | Aman | [docs/planning/sprint-1-checklist.png](docs/planning/sprint-1-checklist.png) | ✅ Complete |
 | Sprint 2 Checklist | Aman | [docs/planning/sprint-2-checklist.png](docs/planning/sprint-2-checklist.png) | ✅ Complete |
+| Sprint 3 Checklist | Aman | [docs/planning/sprint-3-checklist.png](docs/planning/sprint-3-checklist.png) | ✅ Complete |
 | Meeting Notes (4 Nov) | Joshua | [docs/meetings/meeting-notes-04-11-2026.docx](docs/meetings/meeting-notes-04-11-2026.docx) | ✅ Complete |
 | Contribution Matrix | Joshua | [docs/assessment/contributions-matrix-draft.docx](docs/assessment/contributions-matrix-draft.docx) | Pending group agreement and signatures (#9) |
 | Kanban Board: Sprint 1 | Joshua | [GitHub Project 4](https://github.com/users/J-Colman/projects/4) | ✅ Complete |
