@@ -1,0 +1,178 @@
+{
+  "id": "form-start-order",
+  "type": "default",
+  "schemaVersion": 16,
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "add_start_form.py",
+    "version": "1.0"
+  },
+  "components": [
+    {
+      "type": "text",
+      "id": "intro",
+      "text": "# Start a new order\nChoose who is shopping and how many of each product to put in the basket."
+    },
+    {
+      "type": "select",
+      "id": "customerChoice",
+      "key": "customerChoice",
+      "label": "Customer",
+      "values": [
+        {
+          "label": "Guest (log in or sign up during checkout)",
+          "value": "guest"
+        },
+        {
+          "label": "Green Acre Farm (orders@greenacre.example)",
+          "value": "orders@greenacre.example"
+        },
+        {
+          "label": "Severn Valley Dairy (orders@severnvalley.example)",
+          "value": "orders@severnvalley.example"
+        },
+        {
+          "label": "Highland Smokehouse (dispatch@highland.example)",
+          "value": "dispatch@highland.example"
+        },
+        {
+          "label": "Bristol Bee Co. (hello@bristolbee.example)",
+          "value": "hello@bristolbee.example"
+        }
+      ],
+      "defaultValue": "guest",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "text",
+      "id": "basketHeading",
+      "text": "### Basket (leave 0 for products you don't want)"
+    },
+    {
+      "type": "number",
+      "id": "qty_PR001",
+      "key": "qty_PR001",
+      "label": "Organic carrots (1 kg) (PR001)",
+      "defaultValue": 0,
+      "validate": {
+        "min": 0,
+        "max": 99
+      }
+    },
+    {
+      "type": "number",
+      "id": "qty_PR002",
+      "key": "qty_PR002",
+      "label": "Seasonal veg box (PR002)",
+      "defaultValue": 0,
+      "validate": {
+        "min": 0,
+        "max": 99
+      }
+    },
+    {
+      "type": "number",
+      "id": "qty_PR003",
+      "key": "qty_PR003",
+      "label": "Free-range eggs (dozen) (PR003)",
+      "defaultValue": 0,
+      "validate": {
+        "min": 0,
+        "max": 99
+      }
+    },
+    {
+      "type": "number",
+      "id": "qty_PR004",
+      "key": "qty_PR004",
+      "label": "Whole milk (2 L) (PR004)",
+      "defaultValue": 0,
+      "validate": {
+        "min": 0,
+        "max": 99
+      }
+    },
+    {
+      "type": "number",
+      "id": "qty_PR005",
+      "key": "qty_PR005",
+      "label": "Mature cheddar (400 g) (PR005)",
+      "defaultValue": 0,
+      "validate": {
+        "min": 0,
+        "max": 99
+      }
+    },
+    {
+      "type": "number",
+      "id": "qty_PR006",
+      "key": "qty_PR006",
+      "label": "Smoked salmon (200 g) (PR006)",
+      "defaultValue": 0,
+      "validate": {
+        "min": 0,
+        "max": 99
+      }
+    },
+    {
+      "type": "number",
+      "id": "qty_PR007",
+      "key": "qty_PR007",
+      "label": "Wildflower honey (340 g) (PR007)",
+      "defaultValue": 0,
+      "validate": {
+        "min": 0,
+        "max": 99
+      }
+    },
+    {
+      "type": "number",
+      "id": "qty_PR008",
+      "key": "qty_PR008",
+      "label": "Beeswax candle (PR008)",
+      "defaultValue": 0,
+      "validate": {
+        "min": 0,
+        "max": 99
+      }
+    },
+    {
+      "type": "expression",
+      "id": "basket",
+      "key": "basket",
+      "expression": "=[{productId: \"PR001\", quantity: qty_PR001}, {productId: \"PR002\", quantity: qty_PR002}, {productId: \"PR003\", quantity: qty_PR003}, {productId: \"PR004\", quantity: qty_PR004}, {productId: \"PR005\", quantity: qty_PR005}, {productId: \"PR006\", quantity: qty_PR006}, {productId: \"PR007\", quantity: qty_PR007}, {productId: \"PR008\", quantity: qty_PR008}][item.quantity != null and item.quantity > 0]",
+      "computeOn": "presubmit"
+    },
+    {
+      "type": "expression",
+      "id": "loggedIn",
+      "key": "loggedIn",
+      "expression": "=customerChoice != \"guest\"",
+      "computeOn": "presubmit"
+    },
+    {
+      "type": "expression",
+      "id": "customerEmail",
+      "key": "customerEmail",
+      "expression": "=if customerChoice = \"guest\" then null else customerChoice",
+      "computeOn": "presubmit"
+    },
+    {
+      "type": "expression",
+      "id": "customerId",
+      "key": "customerId",
+      "expression": "=get value({\"orders@greenacre.example\": \"None\", \"orders@severnvalley.example\": \"None\", \"dispatch@highland.example\": \"None\", \"hello@bristolbee.example\": \"None\"}, customerChoice)",
+      "computeOn": "presubmit"
+    },
+    {
+      "type": "expression",
+      "id": "customerName",
+      "key": "customerName",
+      "expression": "=get value({\"orders@greenacre.example\": \"Green Acre Farm\", \"orders@severnvalley.example\": \"Severn Valley Dairy\", \"dispatch@highland.example\": \"Highland Smokehouse\", \"hello@bristolbee.example\": \"Bristol Bee Co.\"}, customerChoice)",
+      "computeOn": "presubmit"
+    }
+  ]
+}

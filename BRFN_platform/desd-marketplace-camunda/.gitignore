@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+workers/.env
+workers/data/
+tools/node_modules/
+.venv/
+data/
+.env

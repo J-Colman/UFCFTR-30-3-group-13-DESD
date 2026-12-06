@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "BRFN: unit tests", "type": "shell", "command": "${command:python.interpreterPath} -m pytest -q", "options": { "cwd": "${workspaceFolder}/automation" }, "problemMatcher": [] },
+    { "label": "BRFN: status (stock, orders, ledger)", "type": "shell", "command": "${command:python.interpreterPath} main.py --status", "options": { "cwd": "${workspaceFolder}/automation" }, "problemMatcher": [] },
+    { "label": "BRFN: reset data", "type": "shell", "command": "${command:python.interpreterPath} main.py --reset-data --status", "options": { "cwd": "${workspaceFolder}/automation" }, "problemMatcher": [] },
+    { "label": "BRFN: cancel all running orders", "type": "shell", "command": "${command:python.interpreterPath} main.py --cancel-all", "options": { "cwd": "${workspaceFolder}/automation" }, "problemMatcher": [] },
+    { "label": "BRFN: rebuild models and forms", "type": "shell", "command": "${command:python.interpreterPath} models/camunda/tools/upgrade_models.py && ${command:python.interpreterPath} models/camunda/tools/build_forms.py", "options": { "cwd": "${workspaceFolder}" }, "problemMatcher": [] }
+  ]
+}

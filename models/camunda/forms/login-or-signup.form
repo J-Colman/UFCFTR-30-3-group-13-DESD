@@ -2,23 +2,25 @@
   "executionPlatform": "Camunda Cloud",
   "executionPlatformVersion": "8.10.0",
   "exporter": {
-    "name": "Camunda Web Modeler",
-    "version": "4c2418b"
+    "name": "models/camunda/tools/build_forms.py",
+    "version": "2.1"
   },
   "schemaVersion": 19,
   "id": "form-login-or-signup",
   "components": [
     {
-      "text": "# Do you already have an account?",
       "type": "text",
-      "layout": {
-        "row": "Row_0pnjzga",
-        "columns": null
-      },
-      "id": "Field_15y304a"
+      "id": "Field_035",
+      "text": "# Step 3 of 7 · Do you already have an account?\nYou need an account to check out. Demo accounts: `alice@example.com` and `bob@example.com`, password `Password123!`"
     },
     {
+      "type": "radio",
+      "id": "Field_036",
+      "key": "accountChoice",
       "label": "Account",
+      "validate": {
+        "required": true
+      },
       "values": [
         {
           "label": "I have an account",
@@ -28,14 +30,7 @@
           "label": "I'm new here",
           "value": "new"
         }
-      ],
-      "type": "radio",
-      "layout": {
-        "row": "Row_09fhz6t",
-        "columns": null
-      },
-      "id": "Field_0qyhakx",
-      "key": "accountChoice"
+      ]
     }
   ],
   "type": "default"

@@ -1,0 +1,23 @@
+{
+  "producers": [
+    {"producerId": "P01", "name": "Green Acre Farm", "email": "orders@greenacre.example", "postcode": "BS40 5AB", "milesFromCentre": 14, "deliveryAvailable": true, "collectionAvailable": true},
+    {"producerId": "P02", "name": "Hillside Dairy", "email": "orders@hillsidedairy.example", "postcode": "BS39 6CD", "milesFromCentre": 18, "deliveryAvailable": true, "collectionAvailable": true},
+    {"producerId": "P03", "name": "Harbourside Bakery", "email": "hello@harbourside.example", "postcode": "BS1 4EF", "milesFromCentre": 1, "deliveryAvailable": false, "collectionAvailable": true},
+    {"producerId": "P04", "name": "Mendip Bee Co", "email": "honey@mendipbee.example", "postcode": "BS40 7GH", "milesFromCentre": 16, "deliveryAvailable": true, "collectionAvailable": false}
+  ],
+  "products": [
+    {"productId": "carrots", "name": "Organic carrots (1 kg)", "category": "Vegetables", "producerId": "P01", "price": 2.40, "unit": "bag", "stock": 40, "organic": true, "allergens": [], "harvestDate": "2026-12-01", "bestBefore": "2026-12-15"},
+    {"productId": "squash", "name": "Crown Prince squash", "category": "Seasonal", "producerId": "P01", "price": 2.80, "unit": "each", "stock": 0, "organic": true, "allergens": [], "harvestDate": "2026-11-20", "bestBefore": "2027-01-31"},
+    {"productId": "eggs", "name": "Free-range eggs (6)", "category": "Dairy & eggs", "producerId": "P02", "price": 3.00, "unit": "box", "stock": 12, "organic": false, "allergens": ["Egg"], "harvestDate": "2026-12-03", "bestBefore": "2026-12-21"},
+    {"productId": "cheddar", "name": "Mature cheddar (250 g)", "category": "Dairy & eggs", "producerId": "P02", "price": 4.50, "unit": "block", "stock": 15, "organic": false, "allergens": ["Milk"], "harvestDate": "2026-09-01", "bestBefore": "2027-02-28"},
+    {"productId": "milk", "name": "Whole milk (1 litre)", "category": "Dairy & eggs", "producerId": "P02", "price": 1.60, "unit": "bottle", "stock": 20, "organic": true, "allergens": ["Milk"], "harvestDate": "2026-12-04", "bestBefore": "2026-12-10"},
+    {"productId": "sourdough", "name": "Sourdough loaf", "category": "Bakery", "producerId": "P03", "price": 3.80, "unit": "loaf", "stock": 10, "organic": false, "allergens": ["Gluten (wheat)"], "harvestDate": "2026-12-05", "bestBefore": "2026-12-09"},
+    {"productId": "honey", "name": "Wildflower honey (340 g)", "category": "Preserves", "producerId": "P04", "price": 6.50, "unit": "jar", "stock": 3, "organic": true, "allergens": [], "harvestDate": "2026-08-15", "bestBefore": "2028-08-15"},
+    {"productId": "jam", "name": "Strawberry jam (340 g)", "category": "Preserves", "producerId": "P04", "price": 3.90, "unit": "jar", "stock": 10, "organic": false, "allergens": [], "harvestDate": "2026-07-10", "bestBefore": "2027-07-10"}
+  ],
+  "accounts": [
+    {"customerId": "C001", "firstName": "Alice", "lastName": "Smith", "email": "alice@example.com", "postcode": "BS6 5AA", "passwordHash": "15867aab84b2065290538f17a5192c62573f27fc8576d43ab2121e2bf282f319"},
+    {"customerId": "C002", "firstName": "Bob", "lastName": "Jones", "email": "bob@example.com", "postcode": "BS3 4BB", "passwordHash": "15867aab84b2065290538f17a5192c62573f27fc8576d43ab2121e2bf282f319"}
+  ],
+  "settings": {"commissionRate": 0.05, "deliveryFee": 3.50, "minLeadTimeHours": 48, "maxLoginAttempts": 3, "lowStockThreshold": 3}
+}

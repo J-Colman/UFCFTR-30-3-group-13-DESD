@@ -2,72 +2,65 @@
   "executionPlatform": "Camunda Cloud",
   "executionPlatformVersion": "8.10.0",
   "exporter": {
-    "name": "Camunda Web Modeler",
-    "version": "5c6bc82"
+    "name": "models/camunda/tools/build_forms.py",
+    "version": "2.1"
   },
   "schemaVersion": 19,
   "id": "form-enter-payment-details",
   "components": [
     {
-      "text": "### Pay for your order",
       "type": "text",
-      "layout": {
-        "row": "Row_0sotiuz",
-        "columns": null
-      },
-      "id": "Field_1nhor9d"
+      "id": "Field_030",
+      "text": "# Step 6 of 7 · Pay for order {{orderId}}\n{{orderSummary}}"
     },
     {
-      "label": "Name on Card",
+      "type": "text",
+      "id": "Field_031",
+      "text": "**Sandbox payments only - do not enter a real card.** Test cards: `4242 4242 4242 4242` approved · `4000 0000 0000 0002` declined · `4000 0000 0000 0119` payment service down."
+    },
+    {
       "type": "textfield",
-      "layout": {
-        "row": "Row_1icku3h",
-        "columns": null
-      },
-      "id": "Field_0sqceny",
+      "id": "Field_026",
       "key": "cardholderName",
+      "label": "Name on card",
       "validate": {
         "required": true
       }
     },
     {
-      "label": "Card Number",
       "type": "textfield",
-      "layout": {
-        "row": "Row_09tqs65",
-        "columns": null
-      },
-      "id": "Field_0i3rmyh",
+      "id": "Field_027",
       "key": "cardNumber",
+      "label": "Card number",
       "validate": {
-        "required": true
+        "required": true,
+        "pattern": "^[0-9 ]{12,23}$"
       }
     },
     {
-      "label": "Expiry Date",
       "type": "textfield",
-      "layout": {
-        "row": "Row_1c4d5fv",
-        "columns": null
-      },
-      "id": "Field_1bt0v4e",
+      "id": "Field_028",
       "key": "cardExpiryDate",
+      "label": "Expiry date (MM/YY)",
       "validate": {
-        "required": true
+        "required": true,
+        "pattern": "^(0[1-9]|1[0-2])/[0-9]{2}$"
       }
     },
     {
-      "label": "CVV Code",
       "type": "textfield",
-      "layout": {
-        "row": "Row_1097m12",
-        "columns": null
-      },
-      "id": "Field_0luggep",
+      "id": "Field_029",
       "key": "cardCvvCode",
+      "label": "CVV",
       "validate": {
-        "required": true
+        "required": true,
+        "pattern": "^[0-9]{3,4}$"
       }
+    },
+    {
+      "type": "text",
+      "id": "Field_032",
+      "text": "_Only a sandbox token and the last 4 digits are kept. The card number and CVV are not stored._"
     }
   ],
   "type": "default"

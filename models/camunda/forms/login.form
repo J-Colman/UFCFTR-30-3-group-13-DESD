@@ -2,56 +2,48 @@
   "executionPlatform": "Camunda Cloud",
   "executionPlatformVersion": "8.10.0",
   "exporter": {
-    "name": "Camunda Web Modeler",
-    "version": "4c2418b"
+    "name": "models/camunda/tools/build_forms.py",
+    "version": "2.1"
   },
   "schemaVersion": 19,
   "id": "form-login",
   "components": [
     {
-      "text": "# Log In",
       "type": "text",
-      "layout": {
-        "row": "Row_12gvj30",
-        "columns": null
-      },
-      "id": "Field_1jbchw5"
+      "id": "Field_037",
+      "text": "# Log in"
     },
     {
-      "label": "Email",
+      "type": "text",
+      "id": "Field_038",
+      "text": "**{{authMessage}}**",
+      "conditional": {
+        "hide": "=authMessage = null"
+      }
+    },
+    {
       "type": "textfield",
-      "layout": {
-        "row": "Row_0d7levx",
-        "columns": null
-      },
-      "id": "Field_13ydhlj",
+      "id": "Field_039",
       "key": "email",
+      "label": "Email",
       "validate": {
-        "required": true
+        "required": true,
+        "validationType": "email"
       }
     },
     {
-      "label": "Password",
       "type": "textfield",
-      "layout": {
-        "row": "Row_001kvu9",
-        "columns": null
-      },
-      "id": "Field_0pb01kq",
+      "id": "Field_040",
       "key": "password",
+      "label": "Password",
       "validate": {
         "required": true
       }
     },
     {
-      "label": "Log In",
-      "action": "submit",
-      "type": "button",
-      "layout": {
-        "row": "Row_191bt6g",
-        "columns": null
-      },
-      "id": "Field_1jk6fwb"
+      "type": "text",
+      "id": "Field_041",
+      "text": "_The password is checked by the platform and then removed from the process._"
     }
   ],
   "type": "default"

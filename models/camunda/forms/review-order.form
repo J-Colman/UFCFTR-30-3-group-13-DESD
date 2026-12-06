@@ -2,47 +2,71 @@
   "executionPlatform": "Camunda Cloud",
   "executionPlatformVersion": "8.10.0",
   "exporter": {
-    "name": "Camunda Web Modeler",
-    "version": "4c2418b"
+    "name": "models/camunda/tools/build_forms.py",
+    "version": "2.1"
   },
   "schemaVersion": 19,
   "id": "form-review-order",
   "components": [
     {
-      "text": "Please review your order",
       "type": "text",
-      "layout": {
-        "row": "Row_0gx0b74",
-        "columns": null
-      },
-      "id": "Field_11t3ycu"
+      "id": "Field_023",
+      "text": "# Step 5 of 7 · Review your order\n{{orderSummary}}"
     },
     {
-      "label": "Review Decision",
+      "type": "radio",
+      "id": "Field_024",
+      "key": "reviewDecision",
+      "label": "Is everything correct?",
+      "validate": {
+        "required": true
+      },
       "values": [
         {
-          "label": "Confirm",
+          "label": "Confirm and go to payment",
           "value": "confirm"
         },
         {
-          "label": "Amend",
+          "label": "Amend my basket",
           "value": "amend"
         },
         {
-          "label": "Cancel",
+          "label": "Cancel the order",
           "value": "cancel"
         }
-      ],
-      "type": "radio",
-      "layout": {
-        "row": "Row_04ibysa",
-        "columns": null
-      },
-      "id": "Field_1vxdjfq",
-      "key": "reviewDecision",
-      "validate": {
-        "required": true
-      }
+      ]
+    },
+    {
+      "type": "group",
+      "id": "Field_002",
+      "label": "What has happened so far",
+      "showOutline": true,
+      "components": [
+        {
+          "type": "table",
+          "id": "Field_001",
+          "label": "Activity log",
+          "dataSource": "=activityLog",
+          "rowCount": 8,
+          "columns": [
+            {
+              "label": "Time",
+              "key": "time"
+            },
+            {
+              "label": "Step",
+              "key": "step"
+            },
+            {
+              "label": "Details",
+              "key": "detail"
+            }
+          ],
+          "conditional": {
+            "hide": "=activityLog = null"
+          }
+        }
+      ]
     }
   ],
   "type": "default"

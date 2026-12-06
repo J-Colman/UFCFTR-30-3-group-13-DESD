@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "text": "# Choose delivery option",
+      "type": "text",
+      "layout": {
+        "row": "Row_1cdo001",
+        "columns": null
+      },
+      "id": "Field_1cdo001"
+    },
+    {
+      "label": "How would you like to receive your order?",
+      "values": [
+        {
+          "label": "Collection",
+          "value": "collection"
+        },
+        {
+          "label": "Delivery",
+          "value": "delivery"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_1cdo002",
+        "columns": null
+      },
+      "id": "Field_1cdo002",
+      "key": "deliveryMethod",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "schemaVersion": 19,
+  "id": "form-choose-delivery-option",
+  "type": "default"
+}

@@ -2,33 +2,124 @@
   "executionPlatform": "Camunda Cloud",
   "executionPlatformVersion": "8.10.0",
   "exporter": {
-    "name": "Camunda Web Modeler",
-    "version": "4c2418b"
+    "name": "models/camunda/tools/build_forms.py",
+    "version": "2.1"
   },
   "schemaVersion": 19,
   "id": "form-add-to-basket",
   "components": [
     {
-      "label": "Added to basket! What next?",
+      "type": "text",
+      "id": "Field_012",
+      "text": "# Step 2 of 7 · Add to basket\nChoose one or more products. Each option shows the price, producer and live stock. Use **Add new** for another product; the same product added twice is combined."
+    },
+    {
+      "type": "dynamiclist",
+      "id": "Field_015",
+      "label": "Items to add",
+      "path": "items",
+      "isRepeating": true,
+      "defaultRepetitions": 1,
+      "allowAddRemove": true,
+      "nonCollapsedItems": 6,
+      "components": [
+        {
+          "type": "select",
+          "id": "Field_013",
+          "key": "productId",
+          "label": "Product",
+          "valuesKey": "productOptions",
+          "searchable": true,
+          "validate": {
+            "required": true
+          },
+          "layout": {
+            "columns": 12
+          }
+        },
+        {
+          "type": "number",
+          "id": "Field_014",
+          "key": "quantity",
+          "label": "Quantity",
+          "defaultValue": 1,
+          "decimalDigits": 0,
+          "validate": {
+            "required": true,
+            "min": 1,
+            "max": 50
+          },
+          "layout": {
+            "columns": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "radio",
+      "id": "Field_016",
+      "key": "nextStep",
+      "label": "After adding these items",
+      "validate": {
+        "required": true
+      },
       "values": [
         {
-          "label": "Keep shopping",
+          "label": "Keep shopping (back to the product list)",
           "value": "shop"
         },
         {
           "label": "Go to checkout",
           "value": "checkout"
         }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "Field_003",
+      "label": "Your basket",
+      "dataSource": "=basketView",
+      "rowCount": 8,
+      "columns": [
+        {
+          "label": "Qty",
+          "key": "quantity"
+        },
+        {
+          "label": "Product",
+          "key": "product"
+        },
+        {
+          "label": "Producer",
+          "key": "producer"
+        },
+        {
+          "label": "Unit price",
+          "key": "unitPrice"
+        },
+        {
+          "label": "Line total",
+          "key": "lineTotal"
+        }
       ],
-      "type": "radio",
-      "layout": {
-        "row": "Row_0mgho9j",
-        "columns": null
-      },
-      "id": "Field_0nybpvp",
-      "key": "nextStep",
-      "validate": {
-        "required": true
+      "conditional": {
+        "hide": "=basketView = null or count(basketView) = 0"
+      }
+    },
+    {
+      "type": "text",
+      "id": "Field_004",
+      "text": "**Basket total: {{basketTotal}}**",
+      "conditional": {
+        "hide": "=basketView = null or count(basketView) = 0"
+      }
+    },
+    {
+      "type": "text",
+      "id": "Field_005",
+      "text": "_Your basket is empty._",
+      "conditional": {
+        "hide": "=basketView != null and count(basketView) > 0"
       }
     }
   ],

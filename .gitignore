@@ -92,6 +92,8 @@ docker-compose.override.yml
 compose.override.yml
 # Bind-mounted volume data (Postgres, Camunda, etc.)
 data/
+!automation/data/
+automation/data/store.json
 volumes/
 pgdata/
 
@@ -125,6 +127,8 @@ yarn-error.log*
 *.iml
 .vscode/*
 !.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
 *.swp
 *.swo
 *~
@@ -138,9 +142,8 @@ yarn-error.log*
 Thumbs.db
 ehthumbs.db
 desktop.ini
-<<<<<<< HEAD
 
+# personal Camunda credential scripts (contain client secrets)
 models/automation/python/yonas-tekle-env.sh
-=======
 josh-colman-env.sh
->>>>>>> 8910c1593e77d6e7c9edc27fce39059a03235760
+*-env.sh

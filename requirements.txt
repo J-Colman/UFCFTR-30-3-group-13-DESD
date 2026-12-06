@@ -1,1 +1,6 @@
-camunda-orchestration-sdk>=9.0.0,<10.0.0
+# automation/main.py talks to the Camunda 8 REST API (v2) directly
+httpx>=0.27
+# worker unit tests: cd automation && python -m pytest -q
+pytest>=8
+# used by the earlier SDK-based worker drafts (automation/aman_workers.py, models/automation/python/)
+camunda-orchestration-sdk>=9.0.0

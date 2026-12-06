@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "BRFN: run workers (deploy models + open Camunda)", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/automation/main.py", "cwd": "${workspaceFolder}/automation",
+      "console": "integratedTerminal", "env": { "FORCE_COLOR": "1" } },
+    { "name": "BRFN: run workers + start an order as guest", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/automation/main.py", "args": ["--start", "guest"],
+      "cwd": "${workspaceFolder}/automation", "console": "integratedTerminal", "env": { "FORCE_COLOR": "1" } },
+    { "name": "BRFN: run workers + start an order as Alice", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/automation/main.py", "args": ["--start", "alice"],
+      "cwd": "${workspaceFolder}/automation", "console": "integratedTerminal", "env": { "FORCE_COLOR": "1" } },
+    { "name": "BRFN: automatic customer (all scenarios)", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/automation/simulate_customer.py", "args": ["all"],
+      "cwd": "${workspaceFolder}/automation", "console": "integratedTerminal" },
+    { "name": "BRFN: open Camunda web console (SaaS)", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/automation/main.py", "args": ["--hub"],
+      "cwd": "${workspaceFolder}/automation", "console": "integratedTerminal" }
+  ]
+}

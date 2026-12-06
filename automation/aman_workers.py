@@ -12,7 +12,7 @@ from camunda_orchestration_sdk import (
 
 
 def get_vars(job: ConnectedJobContext) -> dict:
-    return job.variables.to_dict()
+    return job.variables.to_dict()=
 
 
 # Authenticate customer sub process
