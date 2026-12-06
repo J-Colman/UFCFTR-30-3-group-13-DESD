@@ -3,7 +3,11 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
+<<<<<<< HEAD:models/camunda/forms/Retry or Cancel Payment.form
     "version": "8e29e09"
+=======
+    "version": "5c6bc82"
+>>>>>>> 2b67fd3045c01d9c51baa3472bb681fddde37b89:models/camunda/forms/retry-or-cancel-payment.form
   },
   "schemaVersion": 19,
   "id": "form-retry-or-cancel",
