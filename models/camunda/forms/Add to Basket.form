@@ -1,0 +1,89 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 19,
+  "id": "form-add-to-basket",
+  "components": [
+    {
+      "label": "Product",
+      "values": [
+        {
+          "label": "carrots",
+          "value": "carrots"
+        },
+        {
+          "label": "eggs",
+          "value": "eggs"
+        },
+        {
+          "label": "cheddar",
+          "value": "cheddar"
+        },
+        {
+          "label": "milk",
+          "value": "milk"
+        },
+        {
+          "label": "sourdough",
+          "value": "sourdough"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_066qf8x",
+        "columns": null
+      },
+      "id": "Field_167c12k",
+      "key": "productId",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Quantity",
+      "type": "number",
+      "layout": {
+        "row": "Row_1sdk5y3",
+        "columns": null
+      },
+      "id": "Field_08a2dz4",
+      "key": "quantity",
+      "defaultValue": 1,
+      "validate": {
+        "required": true,
+        "min": "1",
+        "max": "20"
+      },
+      "serializeToString": false,
+      "decimalDigits": 0
+    },
+    {
+      "label": "Added to basket! What next?",
+      "values": [
+        {
+          "label": "Keep shopping",
+          "value": "shop"
+        },
+        {
+          "label": "Go to checkout",
+          "value": "checkout"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_0mgho9j",
+        "columns": null
+      },
+      "id": "Field_0nybpvp",
+      "key": "nextStep",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default"
+}

@@ -1,0 +1,36 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 19,
+  "id": "form-choose-delivery-option",
+  "components": [
+    {
+      "text": "### Your basket {{basketSummary}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_1hugrch",
+        "columns": null
+      },
+      "id": "Field_05t7ozd"
+    },
+    {
+      "label": "Choose Delivery Option",
+      "type": "radio",
+      "layout": {
+        "row": "Row_0kcfiik",
+        "columns": null
+      },
+      "id": "Field_18q5rii",
+      "key": "deliveryChoice",
+      "validate": {
+        "required": true
+      },
+      "valuesExpression": "=for o in distinct values(flatten(deliveryOptions)) return {label: upper case(substring(o, 1, 1)) + substring(o, 2), value: o}"
+    }
+  ],
+  "type": "default"
+}
