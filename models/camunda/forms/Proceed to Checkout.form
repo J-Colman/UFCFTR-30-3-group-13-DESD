@@ -16,6 +16,15 @@
         "columns": null
       },
       "id": "Field_1mcp0rw"
+    },
+    {
+      "text": "### Your basket  {{basketSummary}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_04xe29w",
+        "columns": null
+      },
+      "id": "Field_0yodwsx"
     }
   ],
   "type": "default"

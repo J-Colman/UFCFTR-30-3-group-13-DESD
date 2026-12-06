@@ -3,11 +3,7 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-<<<<<<< HEAD:models/camunda/forms/Enter Payment Details.form
     "version": "8e29e09"
-=======
-    "version": "5c6bc82"
->>>>>>> 2b67fd3045c01d9c51baa3472bb681fddde37b89:models/camunda/forms/enter-payment-details.form
   },
   "schemaVersion": 19,
   "id": "form-enter-payment-details",
@@ -31,7 +27,11 @@
       "id": "Field_0sqceny",
       "key": "cardholderName",
       "validate": {
-        "required": true
+        "required": true,
+        "minLength": "2",
+        "maxLength": "100",
+        "pattern": "^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' -]*$",
+        "patternErrorMessage": "Use letters only, as it is on your card"
       }
     },
     {
@@ -44,7 +44,11 @@
       "id": "Field_0i3rmyh",
       "key": "cardNumber",
       "validate": {
-        "required": true
+        "required": true,
+        "maxLength": "19",
+        "minLength": "16",
+        "pattern": "^(\\d{4} ?){3}\\d{4}$",
+        "patternErrorMessage": "Enter the 16-digit card number, for example 4242 4242 4242 4242."
       }
     },
     {
@@ -57,9 +61,15 @@
       "id": "Field_1bt0v4e",
       "key": "cardExpiryDate",
       "validate": {
-        "required": true
+        "required": true,
+        "minLength": "4",
+        "maxLength": "5",
+        "pattern": "^(0[1-9]|1[0-2])\\/\\d{2}$",
+        "patternErrorMessage": "Enter the expiry date as MM/YY, for example 12/30."
       },
-      "description": "MM/YY"
+      "description": "MM/YY",
+      "appearance": { },
+      "properties": { }
     },
     {
       "label": "CVV Code",
@@ -72,7 +82,7 @@
       "key": "cardCvvCode",
       "validate": {
         "required": true,
-        "minLength": "4",
+        "minLength": "3",
         "maxLength": "4"
       }
     }

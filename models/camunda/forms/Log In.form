@@ -27,7 +27,8 @@
       "id": "Field_13ydhlj",
       "key": "email",
       "validate": {
-        "required": true
+        "required": true,
+        "validationType": "email"
       }
     },
     {
@@ -40,7 +41,8 @@
       "id": "Field_0pb01kq",
       "key": "password",
       "validate": {
-        "required": true
+        "required": true,
+        "maxLength": "64"
       }
     },
     {

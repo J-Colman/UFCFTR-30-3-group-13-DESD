@@ -27,7 +27,9 @@
       "id": "Field_1jt3apw",
       "key": "fname",
       "validate": {
-        "required": true
+        "required": true,
+        "minLength": "1",
+        "maxLength": "6"
       }
     },
     {
@@ -40,7 +42,9 @@
       "id": "Field_18ndkc8",
       "key": "lname",
       "validate": {
-        "required": true
+        "required": true,
+        "minLength": "1",
+        "maxLength": "64"
       }
     },
     {
@@ -69,7 +73,8 @@
       "validate": {
         "required": true,
         "minLength": "8",
-        "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,64}$"
+        "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,64}$",
+        "patternErrorMessage": "Field does not match requirements"
       },
       "description": "Must contain atleast one lower case letter, one uppercase letter, one number and one special character"
     },

@@ -9,6 +9,15 @@
   "id": "form-choose-delivery-option",
   "components": [
     {
+      "text": "### Your basket {{basketSummary}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_1hugrch",
+        "columns": null
+      },
+      "id": "Field_05t7ozd"
+    },
+    {
       "label": "Choose Delivery Option",
       "type": "radio",
       "layout": {
