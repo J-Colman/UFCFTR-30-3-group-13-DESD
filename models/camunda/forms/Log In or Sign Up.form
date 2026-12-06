@@ -3,7 +3,7 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "4c2418b"
+    "version": "8e29e09"
   },
   "schemaVersion": 19,
   "id": "form-login-or-signup",
@@ -35,7 +35,10 @@
         "columns": null
       },
       "id": "Field_0qyhakx",
-      "key": "accountChoice"
+      "key": "accountChoice",
+      "validate": {
+        "required": true
+      }
     }
   ],
   "type": "default"

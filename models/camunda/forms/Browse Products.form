@@ -1,0 +1,22 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 19,
+  "id": "form-browse-products",
+  "components": [
+    {
+      "text": "# Browse the marketplace\n\n| Product | Price | Producer | Delivery |\n|---|---|---|---|\n| Organic Carrots 1kg | £1.50 | Valley Organics | Delivery or collection |\n| Free-range Eggs x6 | £2.80 | Valley Organics | Delivery or collection |\n| Mature Cheddar 250g | £4.50 | Mendip Dairy | Collection only |\n| Whole Milk 1L | £1.20 | Mendip Dairy | Collection only |\n| Sourdough Loaf | £4.00 | Avon Bakehouse | Delivery or collection |\n\nClick **Complete** to choose a product.",
+      "type": "text",
+      "layout": {
+        "row": "Row_18y3cf8",
+        "columns": null
+      },
+      "id": "Field_08231mp"
+    }
+  ],
+  "type": "default"
+}

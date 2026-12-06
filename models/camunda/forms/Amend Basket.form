@@ -3,30 +3,26 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "4c2418b"
+    "version": "8e29e09"
   },
   "schemaVersion": 19,
-  "id": "form-review-order",
+  "id": "form-amend-basket",
   "components": [
     {
-      "text": "Please review your order",
+      "text": "### Some items are not available\n\n{{unavailableMessage}}\n\nChoose **continue** to carry on with the items that are available, or **cancel** to stop.",
       "type": "text",
       "layout": {
-        "row": "Row_0gx0b74",
+        "row": "Row_08wnsve",
         "columns": null
       },
-      "id": "Field_11t3ycu"
+      "id": "Field_05jkbrq"
     },
     {
-      "label": "Review Decision",
+      "label": "Basket Decision",
       "values": [
         {
-          "label": "Confirm",
-          "value": "confirm"
-        },
-        {
-          "label": "Amend",
-          "value": "amend"
+          "label": "Continue with updated basket",
+          "value": "continue"
         },
         {
           "label": "Cancel",
@@ -35,11 +31,11 @@
       ],
       "type": "radio",
       "layout": {
-        "row": "Row_04ibysa",
+        "row": "Row_0i24jej",
         "columns": null
       },
-      "id": "Field_1vxdjfq",
-      "key": "reviewDecision",
+      "id": "Field_0p48siq",
+      "key": "basketDecision",
       "validate": {
         "required": true
       }
