@@ -3,13 +3,13 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "5c6bc82"
+    "version": "8e29e09"
   },
   "schemaVersion": 19,
   "id": "form-enter-payment-details",
   "components": [
     {
-      "text": "### Pay for your order",
+      "text": "### Pay for your order\n\n{{orderSummary}}\n\n*Sandbox payments only. Do not enter a real card. Your card details are deleted as soon as the payment has been processed.*",
       "type": "text",
       "layout": {
         "row": "Row_0sotiuz",
@@ -27,7 +27,11 @@
       "id": "Field_0sqceny",
       "key": "cardholderName",
       "validate": {
-        "required": true
+        "required": true,
+        "minLength": "2",
+        "maxLength": "100",
+        "pattern": "^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' -]*$",
+        "patternErrorMessage": "Use letters only, as it is on your card"
       }
     },
     {
@@ -40,7 +44,11 @@
       "id": "Field_0i3rmyh",
       "key": "cardNumber",
       "validate": {
-        "required": true
+        "required": true,
+        "maxLength": "19",
+        "minLength": "16",
+        "pattern": "^(\\d{4} ?){3}\\d{4}$",
+        "patternErrorMessage": "Enter the 16-digit card number, for example 4242 4242 4242 4242."
       }
     },
     {
@@ -53,8 +61,15 @@
       "id": "Field_1bt0v4e",
       "key": "cardExpiryDate",
       "validate": {
-        "required": true
-      }
+        "required": true,
+        "minLength": "4",
+        "maxLength": "5",
+        "pattern": "^(0[1-9]|1[0-2])\\/\\d{2}$",
+        "patternErrorMessage": "Enter the expiry date as MM/YY, for example 12/30."
+      },
+      "description": "MM/YY",
+      "appearance": { },
+      "properties": { }
     },
     {
       "label": "CVV Code",
@@ -66,7 +81,9 @@
       "id": "Field_0luggep",
       "key": "cardCvvCode",
       "validate": {
-        "required": true
+        "required": true,
+        "minLength": "3",
+        "maxLength": "4"
       }
     }
   ],
