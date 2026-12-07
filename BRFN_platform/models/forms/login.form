@@ -1,0 +1,50 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "tools/build_forms.py",
+    "version": "2.1"
+  },
+  "schemaVersion": 19,
+  "id": "form-login",
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_036",
+      "text": "# Log in"
+    },
+    {
+      "type": "text",
+      "id": "Field_037",
+      "text": "**{{authMessage}}**",
+      "conditional": {
+        "hide": "=authMessage = null"
+      }
+    },
+    {
+      "type": "textfield",
+      "id": "Field_038",
+      "key": "email",
+      "label": "Email",
+      "validate": {
+        "required": true,
+        "validationType": "email"
+      }
+    },
+    {
+      "type": "textfield",
+      "id": "Field_039",
+      "key": "password",
+      "label": "Password",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "text",
+      "id": "Field_040",
+      "text": "_The password is checked by the platform and then removed from the process._"
+    }
+  ],
+  "type": "default"
+}

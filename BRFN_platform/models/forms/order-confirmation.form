@@ -1,0 +1,129 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "tools/build_forms.py",
+    "version": "2.1"
+  },
+  "schemaVersion": 19,
+  "id": "form-order-confirmation",
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_048",
+      "text": "# Step 7 of 7 · Thank you, your order is confirmed\nOrder **{{orderId}}** · paid **{{orderTotalLabel}}** · payment reference **{{paymentReference}}** (sandbox)\n\nA confirmation email has been queued to **{{order.customerEmail}}**. Earliest fulfilment: **{{earliestFulfilment}}** ({{deliveryChoice}})."
+    },
+    {
+      "type": "table",
+      "id": "Field_049",
+      "label": "Your items",
+      "dataSource": "=orderLines",
+      "rowCount": 10,
+      "columns": [
+        {
+          "label": "Qty",
+          "key": "quantity"
+        },
+        {
+          "label": "Product",
+          "key": "product"
+        },
+        {
+          "label": "Producer",
+          "key": "producer"
+        },
+        {
+          "label": "Line total",
+          "key": "lineTotal"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "Field_050",
+      "label": "Producers notified and paid (5% network commission)",
+      "dataSource": "=settlementView",
+      "rowCount": 6,
+      "columns": [
+        {
+          "label": "Producer",
+          "key": "producer"
+        },
+        {
+          "label": "Order value",
+          "key": "orderValue"
+        },
+        {
+          "label": "Commission",
+          "key": "commission"
+        },
+        {
+          "label": "Producer receives",
+          "key": "producerReceives"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "Field_051",
+      "key": "rating",
+      "label": "How was your shopping experience? (optional)",
+      "values": [
+        {
+          "label": "Excellent",
+          "value": "Excellent"
+        },
+        {
+          "label": "Good",
+          "value": "Good"
+        },
+        {
+          "label": "OK",
+          "value": "OK"
+        },
+        {
+          "label": "Poor",
+          "value": "Poor"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "Field_052",
+      "text": "_Complete this task to close your order. Start a new one from **Processes**._"
+    },
+    {
+      "type": "group",
+      "id": "Field_002",
+      "label": "What has happened so far",
+      "showOutline": true,
+      "components": [
+        {
+          "type": "table",
+          "id": "Field_001",
+          "label": "Activity log",
+          "dataSource": "=activityLog",
+          "rowCount": 8,
+          "columns": [
+            {
+              "label": "Time",
+              "key": "time"
+            },
+            {
+              "label": "Step",
+              "key": "step"
+            },
+            {
+              "label": "Details",
+              "key": "detail"
+            }
+          ],
+          "conditional": {
+            "hide": "=activityLog = null"
+          }
+        }
+      ]
+    }
+  ],
+  "type": "default"
+}

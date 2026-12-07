@@ -1,0 +1,57 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "tools/build_forms.py",
+    "version": "2.1"
+  },
+  "schemaVersion": 19,
+  "id": "form-choose-delivery-option",
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_020",
+      "text": "# Step 4 of 7 · Delivery or collection\nYour order comes from **{{producerNames}}**."
+    },
+    {
+      "type": "table",
+      "id": "Field_021",
+      "label": "What each producer offers",
+      "dataSource": "=producers",
+      "rowCount": 5,
+      "columns": [
+        {
+          "label": "Producer",
+          "key": "name"
+        },
+        {
+          "label": "Delivers",
+          "key": "delivery"
+        },
+        {
+          "label": "Collection",
+          "key": "collection"
+        },
+        {
+          "label": "Postcode",
+          "key": "postcode"
+        },
+        {
+          "label": "Miles from Bristol",
+          "key": "milesFromCentre"
+        }
+      ]
+    },
+    {
+      "type": "radio",
+      "id": "Field_022",
+      "key": "deliveryChoice",
+      "label": "Choose how to receive your order",
+      "validate": {
+        "required": true
+      },
+      "valuesExpression": "=for o in distinct values(flatten(deliveryOptions)) return {label: if o = \"delivery\" then \"Home delivery (£3.50)\" else \"Collect from the producers (free)\", value: o}"
+    }
+  ],
+  "type": "default"
+}

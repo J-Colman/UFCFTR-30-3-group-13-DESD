@@ -1,0 +1,69 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "tools/build_forms.py",
+    "version": "2.1"
+  },
+  "schemaVersion": 19,
+  "id": "form-retry-or-cancel",
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_032",
+      "text": "# Payment not completed\n**{{paymentFailureReason}}**\n\nOrder {{orderId}} · amount {{orderTotalLabel}}"
+    },
+    {
+      "type": "radio",
+      "id": "Field_033",
+      "key": "paymentDecision",
+      "label": "What would you like to do?",
+      "validate": {
+        "required": true
+      },
+      "values": [
+        {
+          "label": "Try again (you can enter the card again)",
+          "value": "retry"
+        },
+        {
+          "label": "Cancel the order (your items go back on sale)",
+          "value": "cancel"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "id": "Field_002",
+      "label": "What has happened so far",
+      "showOutline": true,
+      "components": [
+        {
+          "type": "table",
+          "id": "Field_001",
+          "label": "Activity log",
+          "dataSource": "=activityLog",
+          "rowCount": 8,
+          "columns": [
+            {
+              "label": "Time",
+              "key": "time"
+            },
+            {
+              "label": "Step",
+              "key": "step"
+            },
+            {
+              "label": "Details",
+              "key": "detail"
+            }
+          ],
+          "conditional": {
+            "hide": "=activityLog = null"
+          }
+        }
+      ]
+    }
+  ],
+  "type": "default"
+}

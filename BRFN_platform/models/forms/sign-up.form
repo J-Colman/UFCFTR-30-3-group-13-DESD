@@ -1,0 +1,70 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "tools/build_forms.py",
+    "version": "2.1"
+  },
+  "schemaVersion": 19,
+  "id": "form-signup",
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_041",
+      "text": "# Create your account"
+    },
+    {
+      "type": "text",
+      "id": "Field_042",
+      "text": "**{{signUpMessage}}**",
+      "conditional": {
+        "hide": "=signUpMessage = null"
+      }
+    },
+    {
+      "type": "textfield",
+      "id": "Field_043",
+      "key": "fname",
+      "label": "First name",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "textfield",
+      "id": "Field_044",
+      "key": "lname",
+      "label": "Last name",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "textfield",
+      "id": "Field_045",
+      "key": "email",
+      "label": "Email",
+      "validate": {
+        "required": true,
+        "validationType": "email"
+      }
+    },
+    {
+      "type": "textfield",
+      "id": "Field_046",
+      "key": "password",
+      "label": "Password (at least 8 characters)",
+      "validate": {
+        "required": true,
+        "minLength": 8
+      }
+    },
+    {
+      "type": "textfield",
+      "id": "Field_047",
+      "key": "postcode",
+      "label": "Postcode (for delivery and food miles)"
+    }
+  ],
+  "type": "default"
+}

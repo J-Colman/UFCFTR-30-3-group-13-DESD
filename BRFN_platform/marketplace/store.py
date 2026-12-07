@@ -1,138 +1,58 @@
-"""Transactional data store for the sandbox marketplace (SQLite, standard library only).
+"""Marketplace data (sandbox). Kept in marketplace/data/store.json so stock, accounts, orders,
+notifications and the commission ledger survive restarts. `python main.py --reset-data` restores the seed."""
+from __future__ import annotations
 
-* ``documents`` - JSON documents by collection (products, producers, customers,
-  reservations, orders, payments, commission_ledger, sandbox).
-* ``audit_log`` - one row per job handled (who/what/when, no personal data).
-* ``outbox``    - e-mails / producer notifications the platform "sends".
-
-Every write runs inside ``BEGIN IMMEDIATE`` so parallel jobs (for example the
-four parallel branches at the end of F2) cannot corrupt stock or the ledger.
-"""
+import copy
+import hashlib
 import json
-import os
-import sqlite3
-from contextlib import contextmanager
-from datetime import datetime, timezone
+import pathlib
+import threading
 
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS documents (
-    collection TEXT NOT NULL,
-    id TEXT NOT NULL,
-    body TEXT NOT NULL,
-    updated_at TEXT NOT NULL,
-    PRIMARY KEY (collection, id)
-);
-CREATE TABLE IF NOT EXISTS audit_log (
-    seq INTEGER PRIMARY KEY AUTOINCREMENT,
-    at TEXT NOT NULL,
-    process_instance_key TEXT,
-    bpmn_process_id TEXT,
-    element_id TEXT,
-    job_type TEXT,
-    outcome TEXT,
-    detail TEXT
-);
-CREATE TABLE IF NOT EXISTS outbox (
-    seq INTEGER PRIMARY KEY AUTOINCREMENT,
-    at TEXT NOT NULL,
-    channel TEXT NOT NULL,
-    recipient TEXT NOT NULL,
-    subject TEXT NOT NULL,
-    body TEXT NOT NULL,
-    dedupe_key TEXT UNIQUE
-);
-"""
-
-SEED_FILE = os.path.join(os.path.dirname(__file__), "data", "seed.json")
+DATA = pathlib.Path(__file__).resolve().parent / "data"
+SEED, STORE = DATA / "seed.json", DATA / "store.json"
+_lock = threading.RLock()
 
 
-def now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+def hash_password(password: str) -> str:
+    return hashlib.sha256(f"brfn-demo-salt:{password}".encode()).hexdigest()
+
+
+def reset() -> None:
+    seed = json.loads(SEED.read_text())
+    seed.update({"orders": {}, "reservations": {}, "outbox": [], "ledger": []})
+    STORE.write_text(json.dumps(seed, indent=2))
+
+
+def _load() -> dict:
+    if not STORE.exists():
+        reset()
+    return json.loads(STORE.read_text())
 
 
 class Tx:
-    def __init__(self, con):
-        self.con = con
+    """with Tx() as db: ... -> read-modify-write under one lock."""
 
-    def get(self, collection, id, default=None):
-        row = self.con.execute("SELECT body FROM documents WHERE collection=? AND id=?",
-                               (collection, str(id))).fetchone()
-        return json.loads(row[0]) if row else default
+    def __enter__(self) -> dict:
+        _lock.acquire()
+        self.db = _load()
+        return self.db
 
-    def put(self, collection, id, doc):
-        self.con.execute(
-            "INSERT INTO documents(collection,id,body,updated_at) VALUES(?,?,?,?) "
-            "ON CONFLICT(collection,id) DO UPDATE SET body=excluded.body, updated_at=excluded.updated_at",
-            (collection, str(id), json.dumps(doc), now_iso()))
-        return doc
-
-    def all(self, collection):
-        rows = self.con.execute("SELECT body FROM documents WHERE collection=? ORDER BY id", (collection,))
-        return [json.loads(r[0]) for r in rows]
-
-    def send(self, channel, recipient, subject, body, dedupe_key):
-        """Write to the outbox once per dedupe_key (idempotent when a job is retried)."""
-        self.con.execute(
-            "INSERT OR IGNORE INTO outbox(at,channel,recipient,subject,body,dedupe_key) VALUES(?,?,?,?,?,?)",
-            (now_iso(), channel, recipient, subject, body, dedupe_key))
-
-
-class Store:
-    def __init__(self, db_path):
-        self.db_path = db_path
-        os.makedirs(os.path.dirname(os.path.abspath(db_path)), exist_ok=True)
-        con = self._connect()
+    def __exit__(self, exc_type, exc, tb):
         try:
-            con.executescript(SCHEMA)
+            if exc_type is None:
+                STORE.write_text(json.dumps(self.db, indent=2))
         finally:
-            con.close()
+            _lock.release()
 
-    def _connect(self):
-        con = sqlite3.connect(self.db_path, timeout=30, isolation_level=None)
-        con.execute("PRAGMA journal_mode=WAL")
-        return con
 
-    @contextmanager
-    def tx(self):
-        con = self._connect()
-        try:
-            con.execute("BEGIN IMMEDIATE")
-            yield Tx(con)
-            con.execute("COMMIT")
-        except BaseException:
-            con.execute("ROLLBACK")
-            raise
-        finally:
-            con.close()
+def snapshot() -> dict:
+    with _lock:
+        return copy.deepcopy(_load())
 
-    # ------------------------------------------------------------------
-    def seed(self, reset=False, seed_file=SEED_FILE):
-        with open(seed_file, encoding="utf-8") as fh:
-            seed = json.load(fh)
-        with self.tx() as tx:
-            if not reset and tx.get("meta", "seeded"):
-                return False
-            if reset:
-                tx.con.execute("DELETE FROM documents")
-                tx.con.execute("DELETE FROM audit_log")
-                tx.con.execute("DELETE FROM outbox")
-            for collection, docs in seed.items():
-                for id, doc in docs.items():
-                    tx.put(collection, id, doc)
-            tx.put("meta", "seeded", {"at": now_iso()})
-        return True
 
-    def audit(self, ctx, outcome, detail=""):
-        with self.tx() as tx:
-            tx.con.execute(
-                "INSERT INTO audit_log(at,process_instance_key,bpmn_process_id,element_id,job_type,outcome,detail) "
-                "VALUES(?,?,?,?,?,?,?)",
-                (now_iso(), str(ctx.process_instance_key), ctx.bpmn_process_id, ctx.element_id, ctx.job_type,
-                 outcome, detail[:500]))
+def products() -> dict:
+    return {p["productId"]: p for p in snapshot()["products"]}
 
-    def query(self, sql, params=()):
-        con = self._connect()
-        try:
-            return con.execute(sql, params).fetchall()
-        finally:
-            con.close()
+
+def producers() -> dict:
+    return {p["producerId"]: p for p in snapshot()["producers"]}
