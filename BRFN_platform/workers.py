@@ -19,5 +19,5 @@ from brfn.handlers import JOBS
 WORKERS = {job_type: handler for job_type, (_flow, _name, handler, _needs_client) in JOBS.items()}
 
 if __name__ == "__main__":
-    for job_type, (flow, name, _h, _c) in JOBS.items():
-        print(f"{flow:<5} {job_type:<28} {name}")
+    from main import run_workers   # or whatever main.py uses to start polling
+    run_workers()
