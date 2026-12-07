@@ -60,6 +60,7 @@ UFCFTR-30-3-group-13-DESD/
         ├── sprint-1-checklist.png
         ├── sprint-1-week-1-plan.md
         ├── sprint-2-checklist.png
+        ├── sprint-3-checklist.png
         ├── start on the requirements.docx
         ├── start_on_the_requirements_shortened.docx
         └── Whats to be done.txt
