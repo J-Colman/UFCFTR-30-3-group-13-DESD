@@ -42,6 +42,7 @@
         <bpmn:flowNodeRef>gw-retry</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>timer-1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>timer-3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_16tsskl</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:sendTask id="notify-producers" name="Notify Producers">
@@ -101,7 +102,7 @@
         <zeebe:userTask />
         <zeebe:formDefinition formId="form-enter-payment-details" />
       </bpmn:extensionElements>
-      <bpmn:incoming>flow-calculate-producer-amounts-commission</bpmn:incoming>
+      <bpmn:incoming>Flow_0w06ix8</bpmn:incoming>
       <bpmn:outgoing>flow-enter-payment-details</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="gw-merge-too-many-declines">
@@ -115,7 +116,6 @@
       <bpmn:outgoing>flow-too-many-declines-yes</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:exclusiveGateway id="gw-merge-submit-payment">
-      <bpmn:incoming>flow-retry-yes</bpmn:incoming>
       <bpmn:incoming>flow-timer-wait-retry</bpmn:incoming>
       <bpmn:incoming>flow-enter-payment-details</bpmn:incoming>
       <bpmn:outgoing>flow-cont-1</bpmn:outgoing>
@@ -234,7 +234,7 @@
     <bpmn:sequenceFlow id="flow-split-record-commission" sourceRef="gw-split-order-confirmed" targetRef="record-commission" />
     <bpmn:sequenceFlow id="flow-record-commission" sourceRef="record-commission" targetRef="gw-join-order-confirmed" />
     <bpmn:sequenceFlow id="flow-order-ready-for-payment" sourceRef="start-msg-order-ready-for-payment" targetRef="calculate-producer-amounts-commission" />
-    <bpmn:sequenceFlow id="flow-calculate-producer-amounts-commission" sourceRef="calculate-producer-amounts-commission" targetRef="enter-payment-details" />
+    <bpmn:sequenceFlow id="flow-calculate-producer-amounts-commission" sourceRef="calculate-producer-amounts-commission" targetRef="Gateway_16tsskl" />
     <bpmn:sequenceFlow id="flow-enter-payment-details" sourceRef="enter-payment-details" targetRef="gw-merge-submit-payment" />
     <bpmn:sequenceFlow id="flow-approved-no" name="No (declined)" sourceRef="gw-approved" targetRef="gw-merge-too-many-declines" />
     <bpmn:sequenceFlow id="flow-set-unavailable-message" sourceRef="set-unavailable-message" targetRef="gw-merge-too-many-declines" />
@@ -243,7 +243,7 @@
     <bpmn:sequenceFlow id="flow-too-many-declines-yes" name="Yes" sourceRef="gw-too-many-declines" targetRef="gw-merge-release-stock">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=declineCount &gt;= 3</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="flow-retry-yes" name="Yes" sourceRef="gw-retry" targetRef="gw-merge-submit-payment">
+    <bpmn:sequenceFlow id="flow-retry-yes" name="Yes" sourceRef="gw-retry" targetRef="Gateway_16tsskl">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=paymentDecision = "retry"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="flow-timer-wait-retry" sourceRef="timer-wait-retry" targetRef="gw-merge-submit-payment" />
@@ -265,6 +265,12 @@
     <bpmn:sequenceFlow id="flow-cont-3" sourceRef="gw-merge-release-stock" targetRef="release-stock" />
     <bpmn:sequenceFlow id="flow-release-stock" sourceRef="release-stock" targetRef="end-payment-failed" />
     <bpmn:sequenceFlow id="flow-order-confirmed" sourceRef="gw-join-order-confirmed" targetRef="end-order-placed" />
+    <bpmn:sequenceFlow id="Flow_0w06ix8" sourceRef="Gateway_16tsskl" targetRef="enter-payment-details" />
+    <bpmn:exclusiveGateway id="Gateway_16tsskl">
+      <bpmn:incoming>flow-calculate-producer-amounts-commission</bpmn:incoming>
+      <bpmn:incoming>flow-retry-yes</bpmn:incoming>
+      <bpmn:outgoing>Flow_0w06ix8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
   </bpmn:process>
   <bpmn:error id="Error_0pnkihc" name="Auth Failed" errorCode="AUTH_FAILED" />
   <bpmn:error id="Error_1cfac5g" name="Stock Unavailable" errorCode="STOCK_UNAVAILABLE" />
@@ -390,6 +396,9 @@
       <bpmndi:BPMNShape id="Activity_0xevjyw_di" bpmnElement="set-unavailable-message">
         <dc:Bounds x="1145" y="765" width="100" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_16tsskl_di" bpmnElement="Gateway_16tsskl" isMarkerVisible="true">
+        <dc:Bounds x="485" y="420" width="50" height="50" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_01arzsd_di" bpmnElement="err-service-down">
         <dc:Bounds x="967" y="597" width="36" height="36" />
         <bpmndi:BPMNLabel>
@@ -452,9 +461,8 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1c3u44u_di" bpmnElement="flow-calculate-producer-amounts-commission">
         <di:waypoint x="495" y="575" />
-        <di:waypoint x="535" y="575" />
-        <di:waypoint x="535" y="405" />
-        <di:waypoint x="575" y="405" />
+        <di:waypoint x="510" y="575" />
+        <di:waypoint x="510" y="470" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0bepvyz_di" bpmnElement="flow-enter-payment-details">
         <di:waypoint x="675" y="405" />
@@ -497,8 +505,8 @@
       <bpmndi:BPMNEdge id="Flow_1q0t8oa_di" bpmnElement="flow-retry-yes">
         <di:waypoint x="1815" y="320" />
         <di:waypoint x="1815" y="255" />
-        <di:waypoint x="795" y="255" />
-        <di:waypoint x="795" y="550" />
+        <di:waypoint x="510" y="255" />
+        <di:waypoint x="510" y="420" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="1826" y="304" width="18" height="14" />
         </bpmndi:BPMNLabel>
@@ -583,6 +591,12 @@
       <bpmndi:BPMNEdge id="Flow_1c0ws6m_di" bpmnElement="flow-order-confirmed">
         <di:waypoint x="2500" y="705" />
         <di:waypoint x="2577" y="705" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0w06ix8_di" bpmnElement="Flow_0w06ix8">
+        <di:waypoint x="535" y="445" />
+        <di:waypoint x="555" y="445" />
+        <di:waypoint x="555" y="405" />
+        <di:waypoint x="575" y="405" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_04w8wu0_di" bpmnElement="participant-f1-checkout" isHorizontal="true">
         <dc:Bounds x="160" y="80" width="300" height="60" />

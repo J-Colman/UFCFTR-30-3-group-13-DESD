@@ -6,7 +6,7 @@ Run from the repository root:
     python automation/manage.py audit [ORDER_ID]  the audit trail, optionally for one order
     python automation/manage.py set-stock eggs 0  change one product's stock (e.g. to demo
                                                   'Stock changed, re-check' while Review Order is open)
-    python automation/manage.py reset             delete everything and rebuild from seed.json
+    python automation/manage.py reset             delete everything and rebuild from automation/seed.json
 
 Run `reset` before a demo: it restores stock and moves harvest and best-before dates
 relative to today.
@@ -23,7 +23,7 @@ def show_status() -> None:
     for p in store.list_products():
         allergens = ", ".join(p["allergens"]) or "none"
         flag = store.not_sellable_reason(p)
-        print(f'  {p["productId"]:<10} {p["name"]:<22} {p["category"]:<22} {gbp(p["unitPrice"]):>6}  '
+        print(f'  {p["productId"]:<13} {p["name"]:<30} {p["category"]:<22} {gbp(p["unitPrice"]):>6}  '
               f'stock {p["stock"]:>3}  best before {p["bestBefore"]}  allergens: {allergens}'
               f'{"  [" + flag + "]" if flag else ""}')
 

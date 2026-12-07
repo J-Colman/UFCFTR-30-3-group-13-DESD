@@ -9,16 +9,62 @@
   "id": "form-browse-products",
   "components": [
     {
-      "text": "# Browse the marketplace\n\n| Product | Price | Producer | Delivery |\n|---|---|---|---|\n| Organic Carrots 1kg | £1.50 | Valley Organics | Delivery or collection |\n| Free-range Eggs x6 | £2.80 | Valley Organics | Delivery or collection |\n| Mature Cheddar 250g | £4.50 | Mendip Dairy | Collection only |\n| Whole Milk 1L | £1.20 | Mendip Dairy | Collection only |\n| Sourdough Loaf | £4.00 | Avon Bakehouse | Delivery or collection |\n",
-      "type": "text",
+      "label": "Catalogue",
+      "components": [
+        {
+          "text": "### {{this.heading}}",
+          "type": "text",
+          "layout": {
+            "row": "Row_0l4yitu",
+            "columns": null
+          },
+          "id": "Field_1aezoaq",
+          "conditional": {
+            "hide": "=this.heading = null"
+          }
+        },
+        {
+          "text": "{{this.display}}",
+          "type": "text",
+          "layout": {
+            "row": "Row_0o142md",
+            "columns": null
+          },
+          "id": "Field_0co8hqd"
+        },
+        {
+          "label": "Quantity",
+          "type": "number",
+          "layout": {
+            "row": "Row_0o142md",
+            "columns": null
+          },
+          "id": "Field_14a1ik8",
+          "key": "quantity",
+          "validate": {
+            "min": "0",
+            "max": "=this.available"
+          },
+          "defaultValue": 0,
+          "increment": "1",
+          "decimalDigits": 0
+        }
+      ],
+      "showOutline": true,
+      "isRepeating": true,
+      "allowAddRemove": false,
+      "defaultRepetitions": 1,
+      "type": "dynamiclist",
       "layout": {
-        "row": "Row_18y3cf8",
+        "row": "Row_1mww0ie",
         "columns": null
       },
-      "id": "Field_08231mp"
+      "id": "Field_04bta8g",
+      "path": "catalogueItems",
+      "nonCollapsedItems": 50
     },
     {
-      "text": "### In your basket so far  {{basketSummary}}",
+      "text": "### In your basket \n\n{{basketSummary}}",
       "type": "text",
       "layout": {
         "row": "Row_1mww0ie",
@@ -30,13 +76,20 @@
       }
     },
     {
-      "text": "Click **Complete** to choose a product.",
-      "type": "text",
+      "label": "Checkout",
+      "values": [
+        {
+          "label": "Go to checkout",
+          "value": "checkout"
+        }
+      ],
+      "type": "radio",
       "layout": {
         "row": "Row_13ypi3r",
         "columns": null
       },
-      "id": "Field_11mvp67"
+      "id": "Field_16v81cy",
+      "key": "nextStep"
     }
   ],
   "type": "default"

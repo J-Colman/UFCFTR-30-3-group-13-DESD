@@ -9,6 +9,15 @@
   "id": "form-login",
   "components": [
     {
+      "text": "{{authMessage}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_03yvm6a",
+        "columns": null
+      },
+      "id": "Field_1n3f9no"
+    },
+    {
       "text": "# Log In",
       "type": "text",
       "layout": {

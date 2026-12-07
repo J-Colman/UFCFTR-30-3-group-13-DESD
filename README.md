@@ -170,69 +170,93 @@ UFCFTR-30-3-group-13-DESD/
 ---
 
 ## Process Automation
-
-F1 and F2 run on Camunda 8 (SaaS cluster). User tasks are completed in Tasklist and service tasks are handled by Python job workers in `automation/`.
-
-**Deploy order** (Web Modeler, same cluster): Authenticate Customer sub-process -> delivery-options DMN -> forms -> F1 -> F2.
-
+ 
+F1 and F2 run on Camunda 8 SaaS cluster "UWE Frenchay 2026 : dev". User tasks are completed in *Tasklist* and service tasks are handled by Python job workers in `automation/`.
+ 
+**How the processes connect.** F1 starts when a customer visits the site. The shop is one page: Load Catalogue -> Browse Products (every product, with a quantity box limited to its stock) -> Update Basket Summary -> Keep Shopping? (loop back, or go to checkout). Authenticate Customer is a call activity. At the end of F1, Publish Order Ready sends the `OrderReadyForPayment` message, which starts F2 through its message start event. Only one process may listen for that message, so older versions of F2 must be deleted in Operate.
+ 
+**Deploy order** (Web Modeler, same cluster): Authenticate Customer sub-process -> delivery-options DMN -> forms -> F1 -> F2. Deploy each form before the process that uses it.
+ 
 ### Running the job workers
-
+ 
 Requires Python 3.12+ and client credentials for the cluster (Camunda Console -> cluster -> API -> Create client).
-
+ 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate # Windows: .venv\Scripts\activate
+source .venv/bin/activate                     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp automation/.env.example automation/.env # env.example is your own filename e.g. josh-colman.env.sh
+cp automation/.env.example automation/.env    # Windows: copy automation\.env.example automation\.env
+python automation/check_connection.py         # optional: checks the address and credentials
 python automation/main.py
 ```
-
-Required environment variables: `CAMUNDA_REST_ADDRESS`, `CAMUNDA_CLIENT_ID`, `CAMUNDA_CLIENT_SECRET`, `CAMUNDA_OAUTH_URL`, `CAMUNDA_TOKEN_AUDIENCE`. Never commit `.env`.
-
+ 
+Fill in `automation/.env` with the values from the credentials file downloaded when the API client was created: `CAMUNDA_REST_ADDRESS`, `CAMUNDA_CLIENT_ID`, `CAMUNDA_CLIENT_SECRET`, `CAMUNDA_OAUTH_URL`, `CAMUNDA_TOKEN_AUDIENCE`. For SaaS the REST address has the form `https://<region>.api.camunda.io/<cluster-id>` (or `https://<region>.zeebe.camunda.io/<cluster-id>`); `main.py` stops with a clear message if the cluster id is missing. Never commit `.env`.
+ 
+On start-up the workers print the database path and the 18 job types they are listening for. A short burst of `Error polling: All connection attempts failed` at start-up is harmless if polling then continues.
+ 
 ### Job types
-
-| Process | Job type | Should return | Implemented |
+ 
+Implemented in `automation/workers.py`. All data lives in a SQLite sandbox database (`automation/store.py`, file `automation/data/marketplace.db`), created from `automation/seed.json` on first run (the database itself is git-ignored). All money is in pence, and every change to an order increases its revision number, which the audit trail records.
+ 
+| Process | Job type | Returns | Status |
 |---|---|---|---|
-| Login | `job-check-credentials` | `credentialsValid`, `loginAttempts`, `customerId`, `loggedIn` | Stub |
-| Login | `job-create-account` | `customerId`, `loggedIn` | Stub |
-| F1 | `job-check-stock` | `stockStatus` (`EMPTY`, `PARTIAL` or other), `unavailableItems` | Stub |
-| F1 | `job-show-unavailable-items` | Nothing (shows the unavailable items) | Stub |
-| F1 | `job-identify-producers` | `producers` (list with `name`, `offersDelivery`; feeds the DMN) | Stub |
-| F1 | `job-prepare-order-summary` | `orderSummary` | Stub |
-| F1 | `job-reserve-stock` | `reservationId` (or throws `STOCK_UNAVAILABLE`) | Stub |
-| F1 | `job-create-order` | `orderId` | Stub |
-| F1 | `job-split-by-producer` | `producerOrders` (list with `producer`, `total`) | Stub |
-| F1 | `job-publish-order-ready` | Publishes `OrderReadyForPayment` with `orderId`, `customerId`, `producerOrders` | Stub |
-| F2 | `job-submit-payment` | `paymentStatus` (`APPROVED` or declined), `declineCount` (or throws `PAYMENT_SERVICE_UNAVAILABLE`) | Stub |
-| F2 | `job-release-stock` | Nothing (releases the reservation) | Stub |
-| F2 | `job-update-inventory` | Nothing (commits the stock change) | Stub |
-| F2 | `job-confirm-order` | Nothing (sends the customer confirmation) | Stub |
-| F2 | `job-notify-producers` | Nothing (notifies each producer) | Stub |
-| F2 | `job-record-commission` | Nothing (records the commission entries) | Stub |
-| F2 | `job-submit-payment` | `paymentStatus` (`APPROVED` or declined), `declineCount` (or throws `PAYMENT_SERVICE_UNAVAILABLE`) | Stub |
-| F2 | `job-release-stock` | Nothing (releases the reservation) | Stub |
-| F2 | `job-update-inventory` | Nothing (commits the stock change) | Stub |
-| F2 | `job-confirm-order` | Nothing (sends the customer confirmation) | Stub |
-| F2 | `job-notify-producers` | Nothing (notifies each producer) | Stub |
-| F2 | `job-record-commission` | Nothing (records the commission entries) | Stub |
-
-F2 jobs yet to be implemented.
-
+| Login | `job-check-credentials` | `credentialsValid`, `loginAttempts`, `loggedIn`, `customerId`, `customerName`, `customerEmail`; clears `password` | ✅ |
+| Login | `job-create-account` | Same as above (or throws `AUTH_FAILED` if the email is taken) | ✅ |
+| F1 | `job-load-catalogue` | `catalogueItems` (one row per product for the Browse Products page: details, `available`, current `quantity`), `catalogueOrder` (the product of each row), `basketSummary` | ✅ |
+| F1 | `job-update-basket-summary` | `basket` (built from the quantities chosen on Browse Products), `basketSummary` (shown on the later forms) | ✅ |
+| F1 | `job-check-stock` | `basket`, `stockStatus` (`EMPTY`, `PARTIAL`, `ALL_AVAILABLE`), `unavailableItems` | ✅ |
+| F1 | `job-show-unavailable-items` | `unavailableMessage` (shown on Amend Basket), `updatedBasket` | ✅ |
+| F1 | `job-identify-producers` | `producers` (with `offersDelivery`, `items`, `subtotal`; feeds the DMN), `basketSummary` | ✅ |
+| F1 | `job-prepare-order-summary` | `producers` (with `deliveryMethod`, `deliveryFee`, `total`), `totalAmount`, `orderSummary` | ✅ |
+| F1 | `job-reserve-stock` | `reservationId` (or throws `STOCK_UNAVAILABLE`) | ✅ |
+| F1 | `job-create-order` | `orderId`, `orderStatus`, `orderRevision` | ✅ |
+| F1 | `job-split-by-producer` | `producerOrders` (list with `producer`, `total`, `deliveryMethod`, `items`), `orderRevision` | ✅ |
+| F1 | `job-publish-order-ready` | Publishes `OrderReadyForPayment` (correlation key `orderId`), which starts F2 | ✅ |
+| F2 | `job-submit-payment` | `paymentStatus`, `declineCount`, `paymentFailureReason`, `transactionId`, `maskedCard`; clears card fields when approved (or throws `PAYMENT_SERVICE_UNAVAILABLE`) | ✅ |
+| F2 | `job-release-stock` | `orderStatus`, `failureReason` (`CUSTOMER_CANCELLED`, `TOO_MANY_DECLINES`, `TIMED_OUT`); returns stock; clears card fields | ✅ |
+| F2 | `job-update-inventory` | `inventoryUpdated` (commits the reservation) | ✅ |
+| F2 | `job-confirm-order` | `orderStatus`, `customerNoticeQueued` (a simulated email is queued, never sent) | ✅ |
+| F2 | `job-notify-producers` | Nothing; queues one simulated notice per producer, including the 48-hour prepare-by time | ✅ |
+| F2 | `job-record-commission` | `totalCommission` (pence); one ledger entry per producer | ✅ |
+ 
+Each worker fetches only the variables it needs (`fetch_variables`), so, for example, Notify Producers never receives card details.
+ 
+### Sandbox test data
+ 
+| Login | Password |
+|---|---|
+| `test@example.com` | `Password1` |
+ 
+| Card number | Behaviour |
+|---|---|
+| `4242 4242 4242 4242` | Approved |
+| `4000 0000 0000 0002` | Always declined (three times ends the order) |
+| `4000 0000 0000 9995` | Declined once (insufficient funds), approved on retry |
+| `4000 0000 0000 0119` | Payment service unavailable on the first two calls, then approved |
+ 
+Any expiry in the future (`MM/YY`) and any 3-digit CVV. The payment form checks the format as the customer types; the worker checks the card number (Luhn), the expiry and the CVV again.
+ 
+**Catalogue** (`automation/seed.json`, fictional, built from the case study): 8 producers within 20 miles of Bristol city centre, each with town, postcode and food miles, and 30 products across the five case-study categories (vegetables, dairy, bakery, preserves, seasonal specialities). Each product has price, stock, organic status, allergens, harvest or made date, best-before date, seasonal availability and storage guidance. Dates are relative to the day the database is built. Products that are out of season, past their best-before date or sold out are shown but cannot be chosen. Demo hooks: eggs (1 in stock) for partial stock, piccalilli (sold out), strawberries and asparagus (out of season). Producers that only offer collection: Mendip Dairy, Cotswold Edge Preserves and Portishead Orchard Co.
+ 
 ### Running a demo
-1. Start the workers.
+1. Run `python automation/manage.py reset` to restore stock and move the harvest and best-before dates relative to today, then start the workers (`python automation/main.py`). Data now survives a restart.
 2. Start an instance of F1 from Web Modeler or Operate.
-3. Complete the user tasks in Tasklist. Follow progress and variables in Operate.
-
+3. Complete the user tasks in Tasklist. On Browse Products, set quantities and choose "keep browsing" to come back with the basket kept, or "go to checkout". Follow progress and variables in Operate.
+4. `python automation/manage.py status` shows stock, orders with their revision, the commission ledger and the simulated notices. `python automation/manage.py audit ORD-…` prints one order's audit trail. `python automation/manage.py set-stock eggs 0` while Review Order is open demonstrates "Stock changed, re-check".
+ 
 ### Testing
-`pytest` will run the worker unit tests in `automation/`, but isn't currently implemented.
-
+`python -m pytest automation/` runs the worker unit tests. They need no cluster: every handler is called with a fake job against a fresh temporary database. The 34 tests cover login, sign-up and password hashing, the shop page and basket, stock checks (partial, empty, sold out, past best-before), stock reservation and "Stock changed, re-check", order revisions, every sandbox payment outcome, stock release, commission and simulated notices on a complete order, retried jobs that must not repeat their work (idempotency) and a worker restart. Consistency tests read the model files and check that every job type in the BPMN files has a worker (and every worker a job type), that Browse Products is a one-page shop (a dynamic list over `catalogueItems` with a `quantity` field and a `nextStep` choice), and that the payment form accepts a 3-digit CVV.
+ 
 ### Known limitations
-- F2 job workers are not yet implemented.
-- Camunda Forms cannot mask passwords or card numbers, so use test data only. Task 2 handles these in Django.
-- One delivery choice applies to the whole order, not per producer.
-
+- Data is held in a local SQLite file (`automation/data/marketplace.db`). Task 2 will replace it with Django models and Postgres.
+- Customer and producer emails are simulated: they are recorded as `QUEUED_SIMULATED`, never sent, and the system does not claim anyone received them.
+- Camunda Forms cannot mask passwords or card numbers, so use test data only. Card fields and passwords are overwritten with null as soon as they are used, but Operate's history may still show the earlier values. Production would tokenise cards in the browser, so card numbers never reach the process engine.
+- One delivery choice applies to the whole order. Producers that do not deliver stay on collection.
+- Browse Products lists every product on one page, sorted by category and then name. There is no category filter.
+- Camunda forms have no plus and minus buttons; the quantity box's arrows do that job, and its maximum is the product's available stock.
+ 
 ---
-
+ 
 ## Academic Integrity Note
-
-No AI-generated BPMN or i* diagrams. AI may be used for code only if usage is disclosed and understood. Work must be the group’s own, don’t share with other groups.
+ 
+No AI-generated BPMN or i* diagrams. AI may be used for code only if usage is disclosed and understood. The job workers in `automation/` were reviewed and written with assistance from Claude (Anthropic); every function has been read, tested and can be explained by its owner. 

@@ -1,0 +1,579 @@
+{
+    "_note": "Fictional sandbox data for the BRFN demo, based on the case study: producers within 20 miles of Bristol city centre, the five product categories, harvest and best-before dates, organic status, allergens, seasonal availability, storage guidance and postcode-based food miles. Dates are relative to the day the database is (re)built. Prices are in pence. Demo hooks: eggs has 1 in stock (partial stock), piccalilli is sold out, strawberries and asparagus are out of season.",
+    "producers": [
+        {
+            "producerId": "P1",
+            "name": "Valley Organics",
+            "town": "Chew Magna",
+            "postcode": "BS40 8SL",
+            "milesFromCentre": 8,
+            "offersDelivery": true,
+            "email": "orders@valley-organics.test",
+            "description": "Mixed organic farm in the Chew Valley"
+        },
+        {
+            "producerId": "P2",
+            "name": "Mendip Dairy",
+            "town": "Priddy",
+            "postcode": "BA5 3BB",
+            "milesFromCentre": 17,
+            "offersDelivery": false,
+            "email": "orders@mendip-dairy.test",
+            "description": "Family dairy on the Mendip Hills, collection only"
+        },
+        {
+            "producerId": "P3",
+            "name": "Avon Bakehouse",
+            "town": "Bedminster",
+            "postcode": "BS3 4LX",
+            "milesFromCentre": 1,
+            "offersDelivery": true,
+            "email": "orders@avon-bakehouse.test",
+            "description": "Craft bakery in south Bristol"
+        },
+        {
+            "producerId": "P4",
+            "name": "Severn Vale Growers",
+            "town": "Thornbury",
+            "postcode": "BS35 2EZ",
+            "milesFromCentre": 12,
+            "offersDelivery": true,
+            "email": "orders@severn-vale.test",
+            "description": "Market garden on the Severn Vale"
+        },
+        {
+            "producerId": "P5",
+            "name": "Cotswold Edge Preserves",
+            "town": "Wotton-under-Edge",
+            "postcode": "GL12 7AB",
+            "milesFromCentre": 19,
+            "offersDelivery": false,
+            "email": "orders@cotswold-edge.test",
+            "description": "Small-batch jams and chutneys, collection only"
+        },
+        {
+            "producerId": "P6",
+            "name": "Bath Hill Creamery",
+            "town": "Bathampton",
+            "postcode": "BA2 6SW",
+            "milesFromCentre": 12,
+            "offersDelivery": true,
+            "email": "orders@bath-hill.test",
+            "description": "Artisan cheesemaker near Bath"
+        },
+        {
+            "producerId": "P7",
+            "name": "Portishead Orchard Co.",
+            "town": "Portishead",
+            "postcode": "BS20 7AA",
+            "milesFromCentre": 9,
+            "offersDelivery": false,
+            "email": "orders@portishead-orchard.test",
+            "description": "Community orchard, collection only"
+        },
+        {
+            "producerId": "P8",
+            "name": "Stoke Gifford Hives",
+            "town": "Stoke Gifford",
+            "postcode": "BS34 8SR",
+            "milesFromCentre": 6,
+            "offersDelivery": true,
+            "email": "orders@sg-hives.test",
+            "description": "Urban beekeepers in north Bristol"
+        }
+    ],
+    "products": [
+        {
+            "productId": "carrots",
+            "name": "Organic Carrots 1kg",
+            "category": "Vegetables",
+            "producerId": "P1",
+            "unitPrice": 150,
+            "stock": 10,
+            "organic": true,
+            "allergens": [],
+            "harvestedDaysAgo": 2,
+            "bestBeforeDays": 14,
+            "seasonFromDaysAgo": 60,
+            "seasonToDays": 120,
+            "storage": "Keep in a cool, dark place"
+        },
+        {
+            "productId": "kale",
+            "name": "Curly Kale 200g",
+            "category": "Vegetables",
+            "producerId": "P1",
+            "unitPrice": 180,
+            "stock": 12,
+            "organic": true,
+            "allergens": [],
+            "harvestedDaysAgo": 1,
+            "bestBeforeDays": 5,
+            "seasonFromDaysAgo": 60,
+            "seasonToDays": 90,
+            "storage": "Refrigerate; use within 5 days"
+        },
+        {
+            "productId": "potatoes",
+            "name": "Maris Piper Potatoes 2.5kg",
+            "category": "Vegetables",
+            "producerId": "P1",
+            "unitPrice": 275,
+            "stock": 15,
+            "organic": true,
+            "allergens": [],
+            "harvestedDaysAgo": 7,
+            "bestBeforeDays": 30,
+            "seasonFromDaysAgo": 120,
+            "seasonToDays": 150,
+            "storage": "Store in a cool, dark, dry place"
+        },
+        {
+            "productId": "squash",
+            "name": "Crown Prince Squash",
+            "category": "Seasonal specialities",
+            "producerId": "P1",
+            "unitPrice": 320,
+            "stock": 6,
+            "organic": true,
+            "allergens": [],
+            "harvestedDaysAgo": 20,
+            "bestBeforeDays": 60,
+            "seasonFromDaysAgo": 60,
+            "seasonToDays": 45,
+            "storage": "Keep whole at room temperature"
+        },
+        {
+            "productId": "eggs",
+            "name": "Free-range Eggs x6",
+            "category": "Dairy",
+            "producerId": "P1",
+            "unitPrice": 280,
+            "stock": 1,
+            "organic": false,
+            "allergens": [
+                "eggs"
+            ],
+            "harvestedDaysAgo": 1,
+            "bestBeforeDays": 21,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Store in a cool place"
+        },
+        {
+            "productId": "cheddar",
+            "name": "Mature Cheddar 250g",
+            "category": "Dairy",
+            "producerId": "P2",
+            "unitPrice": 450,
+            "stock": 5,
+            "organic": false,
+            "allergens": [
+                "milk"
+            ],
+            "harvestedDaysAgo": 270,
+            "bestBeforeDays": 90,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate; eat within 5 days of opening"
+        },
+        {
+            "productId": "milk",
+            "name": "Whole Milk 1L",
+            "category": "Dairy",
+            "producerId": "P2",
+            "unitPrice": 120,
+            "stock": 20,
+            "organic": false,
+            "allergens": [
+                "milk"
+            ],
+            "harvestedDaysAgo": 1,
+            "bestBeforeDays": 7,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate below 5°C"
+        },
+        {
+            "productId": "yoghurt",
+            "name": "Natural Yoghurt 500g",
+            "category": "Dairy",
+            "producerId": "P2",
+            "unitPrice": 210,
+            "stock": 10,
+            "organic": false,
+            "allergens": [
+                "milk"
+            ],
+            "harvestedDaysAgo": 2,
+            "bestBeforeDays": 14,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate below 5°C"
+        },
+        {
+            "productId": "butter",
+            "name": "Salted Farmhouse Butter 250g",
+            "category": "Dairy",
+            "producerId": "P2",
+            "unitPrice": 330,
+            "stock": 8,
+            "organic": false,
+            "allergens": [
+                "milk"
+            ],
+            "harvestedDaysAgo": 5,
+            "bestBeforeDays": 45,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate"
+        },
+        {
+            "productId": "sourdough",
+            "name": "Sourdough Loaf",
+            "category": "Bakery",
+            "producerId": "P3",
+            "unitPrice": 400,
+            "stock": 8,
+            "organic": true,
+            "allergens": [
+                "wheat (gluten)"
+            ],
+            "harvestedDaysAgo": 0,
+            "bestBeforeDays": 4,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Store in a paper bag; freeze within 2 days"
+        },
+        {
+            "productId": "rye",
+            "name": "Seeded Rye Loaf",
+            "category": "Bakery",
+            "producerId": "P3",
+            "unitPrice": 420,
+            "stock": 6,
+            "organic": false,
+            "allergens": [
+                "rye (gluten)",
+                "sesame"
+            ],
+            "harvestedDaysAgo": 0,
+            "bestBeforeDays": 5,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Store in a paper bag"
+        },
+        {
+            "productId": "croissants",
+            "name": "Butter Croissants x4",
+            "category": "Bakery",
+            "producerId": "P3",
+            "unitPrice": 380,
+            "stock": 10,
+            "organic": false,
+            "allergens": [
+                "wheat (gluten)",
+                "milk",
+                "eggs"
+            ],
+            "harvestedDaysAgo": 0,
+            "bestBeforeDays": 2,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Best eaten on the day; can be frozen"
+        },
+        {
+            "productId": "mincepies",
+            "name": "Mince Pies x6",
+            "category": "Seasonal specialities",
+            "producerId": "P3",
+            "unitPrice": 450,
+            "stock": 12,
+            "organic": false,
+            "allergens": [
+                "wheat (gluten)",
+                "milk",
+                "sulphites"
+            ],
+            "harvestedDaysAgo": 0,
+            "bestBeforeDays": 10,
+            "seasonFromDaysAgo": 30,
+            "seasonToDays": 25,
+            "storage": "Store in an airtight tin"
+        },
+        {
+            "productId": "leeks",
+            "name": "Leeks 500g",
+            "category": "Vegetables",
+            "producerId": "P4",
+            "unitPrice": 160,
+            "stock": 14,
+            "organic": false,
+            "allergens": [],
+            "harvestedDaysAgo": 2,
+            "bestBeforeDays": 10,
+            "seasonFromDaysAgo": 90,
+            "seasonToDays": 90,
+            "storage": "Refrigerate"
+        },
+        {
+            "productId": "beetroot",
+            "name": "Beetroot 750g",
+            "category": "Vegetables",
+            "producerId": "P4",
+            "unitPrice": 140,
+            "stock": 10,
+            "organic": false,
+            "allergens": [],
+            "harvestedDaysAgo": 3,
+            "bestBeforeDays": 21,
+            "seasonFromDaysAgo": 120,
+            "seasonToDays": 90,
+            "storage": "Refrigerate, leaves removed"
+        },
+        {
+            "productId": "sprouts",
+            "name": "Brussels Sprouts 500g",
+            "category": "Seasonal specialities",
+            "producerId": "P4",
+            "unitPrice": 190,
+            "stock": 20,
+            "organic": false,
+            "allergens": [],
+            "harvestedDaysAgo": 1,
+            "bestBeforeDays": 7,
+            "seasonFromDaysAgo": 45,
+            "seasonToDays": 60,
+            "storage": "Refrigerate; use within a week"
+        },
+        {
+            "productId": "strawberries",
+            "name": "Strawberries 400g",
+            "category": "Seasonal specialities",
+            "producerId": "P4",
+            "unitPrice": 350,
+            "stock": 30,
+            "organic": false,
+            "allergens": [],
+            "harvestedDaysAgo": 1,
+            "bestBeforeDays": 4,
+            "seasonFromDaysAgo": -170,
+            "seasonToDays": 260,
+            "storage": "Refrigerate; eat within 3 days"
+        },
+        {
+            "productId": "asparagus",
+            "name": "Asparagus Bunch",
+            "category": "Seasonal specialities",
+            "producerId": "P4",
+            "unitPrice": 420,
+            "stock": 15,
+            "organic": false,
+            "allergens": [],
+            "harvestedDaysAgo": 1,
+            "bestBeforeDays": 4,
+            "seasonFromDaysAgo": -130,
+            "seasonToDays": 190,
+            "storage": "Stand in water in the fridge"
+        },
+        {
+            "productId": "strawberryjam",
+            "name": "Strawberry Jam 340g",
+            "category": "Preserves",
+            "producerId": "P5",
+            "unitPrice": 375,
+            "stock": 18,
+            "organic": false,
+            "allergens": [],
+            "harvestedDaysAgo": 150,
+            "bestBeforeDays": 365,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate after opening"
+        },
+        {
+            "productId": "marmalade",
+            "name": "Seville Orange Marmalade 340g",
+            "category": "Preserves",
+            "producerId": "P5",
+            "unitPrice": 395,
+            "stock": 12,
+            "organic": false,
+            "allergens": [],
+            "harvestedDaysAgo": 40,
+            "bestBeforeDays": 365,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate after opening"
+        },
+        {
+            "productId": "chutney",
+            "name": "Spiced Apple Chutney 300g",
+            "category": "Preserves",
+            "producerId": "P5",
+            "unitPrice": 350,
+            "stock": 9,
+            "organic": false,
+            "allergens": [
+                "mustard",
+                "sulphites"
+            ],
+            "harvestedDaysAgo": 60,
+            "bestBeforeDays": 300,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate after opening"
+        },
+        {
+            "productId": "piccalilli",
+            "name": "Piccalilli 300g",
+            "category": "Preserves",
+            "producerId": "P5",
+            "unitPrice": 340,
+            "stock": 0,
+            "organic": false,
+            "allergens": [
+                "mustard"
+            ],
+            "harvestedDaysAgo": 30,
+            "bestBeforeDays": 300,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate after opening"
+        },
+        {
+            "productId": "brie",
+            "name": "Somerset Brie 200g",
+            "category": "Dairy",
+            "producerId": "P6",
+            "unitPrice": 520,
+            "stock": 6,
+            "organic": false,
+            "allergens": [
+                "milk"
+            ],
+            "harvestedDaysAgo": 40,
+            "bestBeforeDays": 21,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate; serve at room temperature"
+        },
+        {
+            "productId": "bathblue",
+            "name": "Bath Blue 200g",
+            "category": "Dairy",
+            "producerId": "P6",
+            "unitPrice": 560,
+            "stock": 4,
+            "organic": true,
+            "allergens": [
+                "milk"
+            ],
+            "harvestedDaysAgo": 60,
+            "bestBeforeDays": 30,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate, wrapped in wax paper"
+        },
+        {
+            "productId": "cream",
+            "name": "Double Cream 300ml",
+            "category": "Dairy",
+            "producerId": "P6",
+            "unitPrice": 240,
+            "stock": 10,
+            "organic": false,
+            "allergens": [
+                "milk"
+            ],
+            "harvestedDaysAgo": 1,
+            "bestBeforeDays": 8,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate below 5°C"
+        },
+        {
+            "productId": "apples",
+            "name": "Cox Apples 1kg",
+            "category": "Seasonal specialities",
+            "producerId": "P7",
+            "unitPrice": 230,
+            "stock": 25,
+            "organic": true,
+            "allergens": [],
+            "harvestedDaysAgo": 14,
+            "bestBeforeDays": 28,
+            "seasonFromDaysAgo": 90,
+            "seasonToDays": 60,
+            "storage": "Keep cool; refrigerate to last longer"
+        },
+        {
+            "productId": "pears",
+            "name": "Conference Pears 1kg",
+            "category": "Seasonal specialities",
+            "producerId": "P7",
+            "unitPrice": 250,
+            "stock": 15,
+            "organic": true,
+            "allergens": [],
+            "harvestedDaysAgo": 10,
+            "bestBeforeDays": 21,
+            "seasonFromDaysAgo": 80,
+            "seasonToDays": 45,
+            "storage": "Ripen at room temperature, then refrigerate"
+        },
+        {
+            "productId": "applejuice",
+            "name": "Pressed Apple Juice 1L",
+            "category": "Preserves",
+            "producerId": "P7",
+            "unitPrice": 320,
+            "stock": 20,
+            "organic": false,
+            "allergens": [],
+            "harvestedDaysAgo": 30,
+            "bestBeforeDays": 180,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Refrigerate after opening; use within 5 days"
+        },
+        {
+            "productId": "honey",
+            "name": "Wildflower Honey 340g",
+            "category": "Preserves",
+            "producerId": "P8",
+            "unitPrice": 650,
+            "stock": 10,
+            "organic": false,
+            "allergens": [],
+            "harvestedDaysAgo": 90,
+            "bestBeforeDays": 700,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Store at room temperature"
+        },
+        {
+            "productId": "honeycomb",
+            "name": "Cut Comb Honey 200g",
+            "category": "Preserves",
+            "producerId": "P8",
+            "unitPrice": 750,
+            "stock": 3,
+            "organic": false,
+            "allergens": [],
+            "harvestedDaysAgo": 60,
+            "bestBeforeDays": 365,
+            "seasonFromDaysAgo": 365,
+            "seasonToDays": 365,
+            "storage": "Store at room temperature"
+        }
+    ],
+    "accounts": [
+        {
+            "email": "test@example.com",
+            "password": "Password1",
+            "customerId": "CUST-0001",
+            "name": "Test Customer"
+        }
+    ]
+}

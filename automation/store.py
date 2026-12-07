@@ -4,7 +4,7 @@ SQLite data store for the BRFN marketplace workers.
 Replaces the in-memory catalogue: stock, orders, payments, the commission ledger,
 simulated notifications and the audit trail now survive a worker restart.
 The database file is automation/data/marketplace.db (git-ignored). It is created
-from automation/data/seed.json the first time it is used, and rebuilt by
+from automation/seed.json the first time it is used, and rebuilt by
 `python automation/manage.py reset`.
 
 Every order carries a revision number. Each change to an order increases it by one,
@@ -26,8 +26,9 @@ from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
-SEED_FILE = DATA_DIR / "seed.json"
+DATA_DIR = Path(__file__).resolve().parent / "data"       # database lives here (git-ignored)
+SEED_FILE = Path(__file__).resolve().parent / "seed.json"  # committed starting data
+CATEGORY_ORDER = ["Vegetables", "Dairy", "Bakery", "Preserves", "Seasonal specialities"]
 DELIVERY_FEE = 350  # pence, charged per producer that delivers
 PBKDF2_ITERATIONS = 120_000
 
@@ -36,14 +37,14 @@ _initialised_path: str | None = None
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS producers (
-    producer_id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL,
-    postcode TEXT, offers_delivery INTEGER NOT NULL, description TEXT);
+    producer_id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, town TEXT,
+    postcode TEXT, miles_from_centre REAL, offers_delivery INTEGER NOT NULL, description TEXT);
 CREATE TABLE IF NOT EXISTS products (
     product_id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL,
     producer_id TEXT NOT NULL REFERENCES producers(producer_id),
     unit_price INTEGER NOT NULL, stock INTEGER NOT NULL CHECK (stock >= 0),
     organic INTEGER NOT NULL, allergens TEXT NOT NULL,
-    harvest_date TEXT, best_before TEXT, available_from TEXT, available_to TEXT);
+    harvest_date TEXT, best_before TEXT, available_from TEXT, available_to TEXT, storage TEXT);
 CREATE TABLE IF NOT EXISTS accounts (
     email TEXT PRIMARY KEY, customer_id TEXT UNIQUE NOT NULL, name TEXT,
     password_salt TEXT NOT NULL, password_hash TEXT NOT NULL, created_at TEXT NOT NULL);
@@ -149,6 +150,12 @@ def _ensure_initialised() -> None:
         conn = _connect()
         try:
             conn.execute("PRAGMA journal_mode = WAL")
+            # A database made by an older version of this file lacks the newer columns:
+            # rebuild it from the seed rather than fail half-way through a demo.
+            columns = {r[1] for r in conn.execute("PRAGMA table_info(products)")}
+            if columns and "storage" not in columns:
+                for table in TABLES:
+                    conn.execute(f"DROP TABLE IF EXISTS {table}")
             conn.executescript(SCHEMA)
             empty = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0] == 0
         finally:
@@ -163,18 +170,19 @@ def _seed() -> None:
     today = date.today()
     with transaction() as conn:
         for p in seed["producers"]:
-            conn.execute("INSERT INTO producers VALUES (?,?,?,?,?,?)",
-                         (p["producerId"], p["name"], p["email"], p.get("postcode"),
-                          int(p["offersDelivery"]), p.get("description")))
+            conn.execute("INSERT INTO producers VALUES (?,?,?,?,?,?,?,?)",
+                         (p["producerId"], p["name"], p["email"], p.get("town"), p.get("postcode"),
+                          p.get("milesFromCentre"), int(p["offersDelivery"]), p.get("description")))
         for p in seed["products"]:
             conn.execute(
-                "INSERT INTO products VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO products VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (p["productId"], p["name"], p["category"], p["producerId"], p["unitPrice"], p["stock"],
                  int(p["organic"]), json.dumps(p["allergens"]),
                  (today - timedelta(days=p["harvestedDaysAgo"])).isoformat(),
                  (today + timedelta(days=p["bestBeforeDays"])).isoformat(),
                  (today - timedelta(days=p["seasonFromDaysAgo"])).isoformat(),
-                 (today + timedelta(days=p["seasonToDays"])).isoformat()))
+                 (today + timedelta(days=p["seasonToDays"])).isoformat(),
+                 p.get("storage")))
         for a in seed["accounts"]:
             _insert_account(conn, a["email"], a["password"], a["name"], a["customerId"])
 
@@ -241,7 +249,8 @@ def _product(r: sqlite3.Row) -> dict:
             "producerId": r["producer_id"], "unitPrice": r["unit_price"], "stock": r["stock"],
             "organic": bool(r["organic"]), "allergens": json.loads(r["allergens"]),
             "harvestDate": r["harvest_date"], "bestBefore": r["best_before"],
-            "availableFrom": r["available_from"], "availableTo": r["available_to"]}
+            "availableFrom": r["available_from"], "availableTo": r["available_to"],
+            "storage": r["storage"]}
 
 
 def get_product(product_id: str) -> dict | None:
@@ -250,7 +259,10 @@ def get_product(product_id: str) -> dict | None:
 
 
 def list_products() -> list[dict]:
-    return [_product(r) for r in _read("SELECT * FROM products ORDER BY category, name")]
+    """All products, grouped in the case study's category order, then by name."""
+    products = [_product(r) for r in _read("SELECT * FROM products ORDER BY name")]
+    rank = {c: i for i, c in enumerate(CATEGORY_ORDER)}
+    return sorted(products, key=lambda p: (rank.get(p["category"], len(rank)), p["name"]))
 
 
 def get_producer(producer_id: str) -> dict | None:
@@ -259,7 +271,8 @@ def get_producer(producer_id: str) -> dict | None:
         return None
     r = rows[0]
     return {"producerId": r["producer_id"], "name": r["name"], "email": r["email"],
-            "postcode": r["postcode"], "offersDelivery": bool(r["offers_delivery"])}
+            "town": r["town"], "postcode": r["postcode"], "milesFromCentre": r["miles_from_centre"],
+            "offersDelivery": bool(r["offers_delivery"])}
 
 
 def not_sellable_reason(product: dict, on: date | None = None) -> str | None:

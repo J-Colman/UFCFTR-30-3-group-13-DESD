@@ -9,7 +9,16 @@
   "id": "form-amend-basket",
   "components": [
     {
-      "text": "## Your basket {{basketSummary}}\n\n### Some items are not available\n\n{{unavailableMessage}}\n\nChoose **continue** to carry on with the items that are available, or **cancel** to stop.",
+      "text": "## Your basket\n\n{{basketSummary}}\n",
+      "type": "text",
+      "layout": {
+        "row": "Row_1xumu6f",
+        "columns": null
+      },
+      "id": "Field_0wef2et"
+    },
+    {
+      "text": "### Some items are not available\n\n{{unavailableMessage}}\n\nChoose **continue** to carry on with the items that are available, or **cancel** to stop.",
       "type": "text",
       "layout": {
         "row": "Row_08wnsve",
