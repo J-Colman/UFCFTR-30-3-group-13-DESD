@@ -37,11 +37,18 @@ UFCFTR-30-3-group-13-DESD/
 ├── requirements.txt
 ├── .gitignore
 ├── automation/
-    ├── main.py
-    ├── test_workers.py
-    └── workers.py
+    ├── .env.example            (copy to .env with your own credentials; .env is never committed)
+    ├── check_connection.py     (tests the cluster address and credentials)
+    ├── main.py                 (starts the job workers)
+    ├── manage.py               (status, audit, set-stock and reset for the sandbox database)
+    ├── seed.json               (starting data: producers, products, test account)
+    ├── store.py                (SQLite sandbox database)
+    ├── test_workers.py         (34 automated tests)
+    ├── workers.py              (one handler per job type)
+    └── data/                   (created on first run, git-ignored)
 ├── docs/
     └── analysis/
+        ├── LESP analysis.pdf
         ├── stakeholder-analysis.docx
         └── traceability-matrix.docx
     └── assessment/
@@ -54,47 +61,48 @@ UFCFTR-30-3-group-13-DESD/
     └── planning/
         ├── gantt-chart.png
         ├── master-backlog-sprint-3.pdf
-        ├── major-processes-list.md
         ├── major-processes.md
         ├── moscow-prioritisation.md
         ├── scope.md
         ├── sprint-1-checklist.png
         ├── sprint-1-week-1-plan.md
         ├── sprint-2-checklist.png
+        ├── sprint-3-checklist.png
         ├── start on the requirements.docx
         ├── start_on_the_requirements_shortened.docx
         └── Whats to be done.txt
 └── models/
     └── camunda/
+        └── archive/
+            └── Operational BPMN (not split by Major functionality).bpmn   (earlier combined model, not deployed)
         └── bpmn/
             └── sub-processes/
                 ├── bpmn-authenticate-customer.bpmn
                 └── bpmn-authenticate-customer.png
-            ├── operational-bpmn-f1-checkout.bpmn
-            ├── operational-bpmn-f1-checkout.png
-            ├── operational-bpmn-f2-payment.bpmn
-            ├── operational-bpmn-f2-payment.png
+            ├── Operational BPMN 1 - Multi-Vendor Order Assembly, Stock Validation, and Checkout.bpmn
+            ├── Operational BPMN 1 - Multi-Vendor Order Assembly, Stock Validation, and Checkout.png
+            ├── Operational BPMN 2 - Payment, Commission and Producer Notification.bpmn
+            ├── Operational BPMN 2 - Payment, Commission and Producer Notification.png
             ├── strategic-bpmn.bpmn
             └── strategic-bpmn.png
         └── dmn/
             └── delivery-options-table.dmn
         └── forms/
-            ├── add-to-basket.form
-            ├── amend-basket.form
-            ├── browse-products.form
-            ├── choose-delivery-options.form
-            ├── enter-payment-details.form
-            ├── login-or-signup.form
-            ├── login.form
-            ├── proceed-to-checkout.form
-            ├── retry-or-cancel-payment.form
-            ├── review-order.form
-            └── sign-up.form
+            ├── Amend Basket.form
+            ├── Browse Products.form
+            ├── Choose Delivery Option.form
+            ├── Enter Payment Details.form
+            ├── Log In or Sign Up.form
+            ├── Log In.form
+            ├── Proceed to Checkout.form
+            ├── Retry or Cancel Payment.form
+            ├── Review Order.form
+            └── Sign Up.form
     └── istar
         ├── brfn-istar-SD1.text
         ├── brfn-istar-SR1.text
-        ├── Goal_Diagram_i*SD1_Model_Case_2.pdf
-        └── Goal_Diagram_i*SR1_Model_Case_2.pdf
+        ├── Goal_Diagram_istar_SD1_Model_Case_2.pdf
+        └── Goal_Diagram_istar_SR1_Model_Case_2.pdf
     └── uml
         ├── case-2-class-diagram.pdf
         ├── case-2-component-diagram.pdf
@@ -112,30 +120,34 @@ UFCFTR-30-3-group-13-DESD/
 | Assessment Brief | Module team | [docs/assessment/assessment-brief-task-1.pdf](docs/assessment/assessment-brief-task-1.pdf) | 📄 Reference copy |
 | Case Study | Module team | [docs/assessment/case-study.pdf](docs/assessment/case-study.pdf) | 📄 Reference copy |
 | Task 1 Use Cases | Module team | [docs/assessment/task-1-use-cases.pdf](docs/assessment/task-1-use-cases.pdf) | 📄 Reference copy |
+| LESP Analysis | Izzy | [docs/analysis/LESP analysis.pdf](<docs/analysis/LESP analysis.pdf>) | ✅ Complete |
 | Stakeholder Analysis | Izzy | [docs/analysis/stakeholder-analysis.docx](docs/analysis/stakeholder-analysis.docx) | ✅ Complete |
 | FR/NFR Analysis (draft) | Izzy | [docs/planning/start on the requirements.docx](<docs/planning/start on the requirements.docx>) | Superseded by the shortened version |
 | FR/NFR Analysis with Test Criteria | Izzy | [docs/planning/start_on_the_requirements_shortened.docx](docs/planning/start_on_the_requirements_shortened.docx) | ✅ Complete (#12) |
 | Scope and Functionality Confirmation | Joshua | [docs/planning/scope.md](docs/planning/scope.md) | Confirmed with module team (#11) |
 | Major Process List | Yonas | [docs/planning/major-processes.md](docs/planning/major-processes.md) | ✅ Complete (#5) |
-| Major Process List | Yonas | [docs/planning/major-processes.md](docs/planning/major-processes.md) | ✅ Complete (#5) |
 | Traceability Matrix | Joshua | [docs/analysis/traceability-matrix.docx](docs/analysis/traceability-matrix.docx) | Sprint 2 version (#20) |
-| i\* Strategic Dependency Model | Yonas | [models/istar/Goal_Diagram_i\*SD1_Model_Case_2.pdf](<models/istar/Goal_Diagram_i*SD1_Model_Case_2.pdf>) | ✅ Complete |
+| i\* Strategic Dependency Model | Yonas | [models/istar/Goal_Diagram_istar_SD1_Model_Case_2.pdf](<models/istar/Goal_Diagram_istar_SD1_Model_Case_2.pdf>) | ✅ Complete |
 | i\* Strategic Dependency Source (piStar) | Yonas | [models/istar/brfn-istar-SD1.text](models/istar/brfn-istar-SD1.text) | ✅ Complete |
-| i\* Strategic Rationale Model | Yonas | [models/istar/Goal_Diagram_i\*SR1_Model_Case_2.pdf](<models/istar/Goal_Diagram_i*SR1_Model_Case_2.pdf>) | ✅ Complete |
+| i\* Strategic Rationale Model | Yonas | [models/istar/Goal_Diagram_istar_SR1_Model_Case_2.pdf](<models/istar/Goal_Diagram_istar_SR1_Model_Case_2.pdf>) | ✅ Complete |
 | i\* Strategic Rationale Source (piStar) | Yonas | [models/istar/brfn-istar-SR1.text](models/istar/brfn-istar-SR1.text) | ✅ Complete |
 | Strategic BPMN | Ada | [models/camunda/bpmn/strategic-bpmn.bpmn](models/camunda/bpmn/strategic-bpmn.bpmn) | ✅ Complete (#4) |
 | Strategic BPMN Image | Ada | [models/camunda/bpmn/strategic-bpmn.png](models/camunda/bpmn/strategic-bpmn.png) | ✅ Complete |
-| Operational BPMN F1: Checkout | Joshua, Yonas, Aman | [models/camunda/bpmn/operational-bpmn-f1-checkout.bpmn](models/camunda/bpmn/operational-bpmn-f1-checkout.bpmn) | Deployed and tested in Camunda |
-| Operational BPMN F1 Image | Joshua, Yonas, Aman | [models/camunda/bpmn/operational-bpmn-f1-checkout.png](models/camunda/bpmn/operational-bpmn-f1-checkout.png) | ✅ Complete |
-| Operational BPMN F2: Payment | Joshua, Izzy | [models/camunda/bpmn/operational-bpmn-f2-payment.bpmn](models/camunda/bpmn/operational-bpmn-f2-payment.bpmn) | 🟡 Modelled; workers in progress |
-| Operational BPMN F2 Image | Joshua, Izzy | [models/camunda/bpmn/operational-bpmn-f2-payment.png](models/camunda/bpmn/operational-bpmn-f2-payment.png) | ✅ Complete |
+| Operational BPMN F1: Checkout | Joshua, Yonas, Aman | [models/camunda/bpmn/Operational BPMN 1 - Multi-Vendor Order Assembly, Stock Validation, and Checkout.bpmn](<models/camunda/bpmn/Operational BPMN 1 - Multi-Vendor Order Assembly, Stock Validation, and Checkout.bpmn>) | Deployed and tested in Camunda |
+| Operational BPMN F1 Image | Joshua, Yonas, Aman | [models/camunda/bpmn/Operational BPMN 1 - Multi-Vendor Order Assembly, Stock Validation, and Checkout.png](<models/camunda/bpmn/Operational BPMN 1 - Multi-Vendor Order Assembly, Stock Validation, and Checkout.png>) | ✅ Complete |
+| Operational BPMN F2: Payment | Joshua, Izzy | [models/camunda/bpmn/Operational BPMN 2 - Payment, Commission and Producer Notification.bpmn](<models/camunda/bpmn/Operational BPMN 2 - Payment, Commission and Producer Notification.bpmn>) | Deployed and tested in Camunda |
+| Operational BPMN F2 Image | Joshua, Izzy | [models/camunda/bpmn/Operational BPMN 2 - Payment, Commission and Producer Notification.png](<models/camunda/bpmn/Operational BPMN 2 - Payment, Commission and Producer Notification.png>) | ✅ Complete |
 | Authenticate Customer Sub-process | Joshua | [models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.bpmn](models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.bpmn) | Deployed and tested in Camunda |
 | Authenticate Customer Image | Joshua | [models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.png](models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.png) | ✅ Complete |
 | Delivery Options Decision (DMN) | Joshua | [models/camunda/dmn/delivery-options-table.dmn](models/camunda/dmn/delivery-options-table.dmn) | Deployed and tested in Camunda |
-| Camunda Forms (11) | Aman, Joshua | [models/camunda/forms/](models/camunda/forms/) | ✅ Complete |
-| Job Workers | Ada, Aman | [automation/workers.py](automation/workers.py) | 🟡 F1 and login in progress; 🟡 F2 in progress |
+| Camunda Forms (10) | Aman, Joshua | [models/camunda/forms/](models/camunda/forms/) | ✅ Complete, with validation |
+| Job Workers (18 job types) | Ada, Aman | [automation/workers.py](automation/workers.py) | ✅ Complete: login, F1 and F2 |
+| Sandbox Database | Aman | [automation/store.py](automation/store.py) | ✅ Complete |
+| Catalogue Seed Data | Aman | [automation/seed.json](automation/seed.json) | ✅ Complete (8 producers, 30 products) |
+| Database Admin Commands | Aman | [automation/manage.py](automation/manage.py) | ✅ Complete |
+| Connection Check | Aman | [automation/check_connection.py](automation/check_connection.py) | ✅ Complete |
 | Worker Entry Point | Ada, Aman, Joshua | [automation/main.py](automation/main.py) | ✅ Complete |
-| Worker Tests | Ada, Aman | [automation/test_workers.py](automation/test_workers.py) | 🟡 In progress |
+| Worker Tests | Ada, Aman | [automation/test_workers.py](automation/test_workers.py) | ✅ Complete (34 tests) |
 | Python Dependencies | Ada, Aman | [requirements.txt](requirements.txt) | ✅ Complete |
 | UML Use Case Diagram | Yonas | [models/uml/case-2-use-case-diagram.pdf](models/uml/case-2-use-case-diagram.pdf) | ✅ Complete |
 | UML Class Diagram | Yonas | [models/uml/case-2-class-diagram.pdf](models/uml/case-2-class-diagram.pdf) | ✅ Complete |
@@ -170,17 +182,17 @@ UFCFTR-30-3-group-13-DESD/
 ---
 
 ## Process Automation
- 
-F1 and F2 run on Camunda 8 SaaS cluster "UWE Frenchay 2026 : dev". User tasks are completed in *Tasklist* and service tasks are handled by Python job workers in `automation/`.
- 
+
+F1 and F2 run on Camunda 8 (SaaS cluster "UWE Frenchay 2026 : dev"). User tasks are completed in Tasklist and service tasks are handled by Python job workers in `automation/`.
+
 **How the processes connect.** F1 starts when a customer visits the site. The shop is one page: Load Catalogue -> Browse Products (every product, with a quantity box limited to its stock) -> Update Basket Summary -> Keep Shopping? (loop back, or go to checkout). Authenticate Customer is a call activity. At the end of F1, Publish Order Ready sends the `OrderReadyForPayment` message, which starts F2 through its message start event. Only one process may listen for that message, so older versions of F2 must be deleted in Operate.
- 
+
 **Deploy order** (Web Modeler, same cluster): Authenticate Customer sub-process -> delivery-options DMN -> forms -> F1 -> F2. Deploy each form before the process that uses it.
- 
+
 ### Running the job workers
- 
+
 Requires Python 3.12+ and client credentials for the cluster (Camunda Console -> cluster -> API -> Create client).
- 
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate                     # Windows: .venv\Scripts\activate
@@ -189,20 +201,20 @@ cp automation/.env.example automation/.env    # Windows: copy automation\.env.ex
 python automation/check_connection.py         # optional: checks the address and credentials
 python automation/main.py
 ```
- 
+
 Fill in `automation/.env` with the values from the credentials file downloaded when the API client was created: `CAMUNDA_REST_ADDRESS`, `CAMUNDA_CLIENT_ID`, `CAMUNDA_CLIENT_SECRET`, `CAMUNDA_OAUTH_URL`, `CAMUNDA_TOKEN_AUDIENCE`. For SaaS the REST address has the form `https://<region>.api.camunda.io/<cluster-id>` (or `https://<region>.zeebe.camunda.io/<cluster-id>`); `main.py` stops with a clear message if the cluster id is missing. Never commit `.env`.
- 
+
 On start-up the workers print the database path and the 18 job types they are listening for. A short burst of `Error polling: All connection attempts failed` at start-up is harmless if polling then continues.
- 
+
 ### Job types
- 
+
 Implemented in `automation/workers.py`. All data lives in a SQLite sandbox database (`automation/store.py`, file `automation/data/marketplace.db`), created from `automation/seed.json` on first run (the database itself is git-ignored). All money is in pence, and every change to an order increases its revision number, which the audit trail records.
- 
+
 | Process | Job type | Returns | Status |
 |---|---|---|---|
 | Login | `job-check-credentials` | `credentialsValid`, `loginAttempts`, `loggedIn`, `customerId`, `customerName`, `customerEmail`; clears `password` | ✅ |
 | Login | `job-create-account` | Same as above (or throws `AUTH_FAILED` if the email is taken) | ✅ |
-| F1 | `job-load-catalogue` | `catalogueItems` (one row per product for the Browse Products page: details, `available`, current `quantity`), `catalogueOrder` (the product of each row), `basketSummary` | ✅ |
+| F1 | `job-load-catalogue` | `catalogueItems` (one row per product for the Browse Products page: details, `available`, current `quantity`, and a category `heading` on the first product of each category), `catalogueOrder` (the product of each row), `basketSummary` | ✅ |
 | F1 | `job-update-basket-summary` | `basket` (built from the quantities chosen on Browse Products), `basketSummary` (shown on the later forms) | ✅ |
 | F1 | `job-check-stock` | `basket`, `stockStatus` (`EMPTY`, `PARTIAL`, `ALL_AVAILABLE`), `unavailableItems` | ✅ |
 | F1 | `job-show-unavailable-items` | `unavailableMessage` (shown on Amend Basket), `updatedBasket` | ✅ |
@@ -218,45 +230,45 @@ Implemented in `automation/workers.py`. All data lives in a SQLite sandbox datab
 | F2 | `job-confirm-order` | `orderStatus`, `customerNoticeQueued` (a simulated email is queued, never sent) | ✅ |
 | F2 | `job-notify-producers` | Nothing; queues one simulated notice per producer, including the 48-hour prepare-by time | ✅ |
 | F2 | `job-record-commission` | `totalCommission` (pence); one ledger entry per producer | ✅ |
- 
+
 Each worker fetches only the variables it needs (`fetch_variables`), so, for example, Notify Producers never receives card details.
- 
+
 ### Sandbox test data
- 
+
 | Login | Password |
 |---|---|
 | `test@example.com` | `Password1` |
- 
+
 | Card number | Behaviour |
 |---|---|
 | `4242 4242 4242 4242` | Approved |
 | `4000 0000 0000 0002` | Always declined (three times ends the order) |
 | `4000 0000 0000 9995` | Declined once (insufficient funds), approved on retry |
 | `4000 0000 0000 0119` | Payment service unavailable on the first two calls, then approved |
- 
+
 Any expiry in the future (`MM/YY`) and any 3-digit CVV. The payment form checks the format as the customer types; the worker checks the card number (Luhn), the expiry and the CVV again.
- 
-**Catalogue** (`automation/seed.json`, fictional, built from the case study): 8 producers within 20 miles of Bristol city centre, each with town, postcode and food miles, and 30 products across the five case-study categories (vegetables, dairy, bakery, preserves, seasonal specialities). Each product has price, stock, organic status, allergens, harvest or made date, best-before date, seasonal availability and storage guidance. Dates are relative to the day the database is built. Products that are out of season, past their best-before date or sold out are shown but cannot be chosen. Demo hooks: eggs (1 in stock) for partial stock, piccalilli (sold out), strawberries and asparagus (out of season). Producers that only offer collection: Mendip Dairy, Cotswold Edge Preserves and Portishead Orchard Co.
- 
+
+**Catalogue** (`automation/seed.json`, fictional, built from the case study): 8 producers within 20 miles of Bristol city centre, each with town, postcode and food miles, and 30 products across the five case-study categories (vegetables, dairy, bakery, preserves, seasonal specialities). Each product has price, stock, organic status, allergens, harvest or made date, best-before date, seasonal availability and storage guidance. Dates are relative to the day the database is built. Browse Products lists them under category headings. Products that are out of season, past their best-before date or sold out are shown but cannot be chosen. Demo hooks: eggs (1 in stock) for partial stock, piccalilli (sold out), strawberries and asparagus (out of season). Producers that only offer collection: Mendip Dairy, Cotswold Edge Preserves and Portishead Orchard Co.
+
 ### Running a demo
 1. Run `python automation/manage.py reset` to restore stock and move the harvest and best-before dates relative to today, then start the workers (`python automation/main.py`). Data now survives a restart.
 2. Start an instance of F1 from Web Modeler or Operate.
 3. Complete the user tasks in Tasklist. On Browse Products, set quantities and choose "keep browsing" to come back with the basket kept, or "go to checkout". Follow progress and variables in Operate.
 4. `python automation/manage.py status` shows stock, orders with their revision, the commission ledger and the simulated notices. `python automation/manage.py audit ORD-…` prints one order's audit trail. `python automation/manage.py set-stock eggs 0` while Review Order is open demonstrates "Stock changed, re-check".
- 
+
 ### Testing
 `python -m pytest automation/` runs the worker unit tests. They need no cluster: every handler is called with a fake job against a fresh temporary database. The 34 tests cover login, sign-up and password hashing, the shop page and basket, stock checks (partial, empty, sold out, past best-before), stock reservation and "Stock changed, re-check", order revisions, every sandbox payment outcome, stock release, commission and simulated notices on a complete order, retried jobs that must not repeat their work (idempotency) and a worker restart. Consistency tests read the model files and check that every job type in the BPMN files has a worker (and every worker a job type), that Browse Products is a one-page shop (a dynamic list over `catalogueItems` with a `quantity` field and a `nextStep` choice), and that the payment form accepts a 3-digit CVV.
- 
+
 ### Known limitations
-- Data is held in a local SQLite file (`automation/data/marketplace.db`). Task 2 will replace it with Django models and Postgres.
+- Data is held in a local SQLite file (`automation/data/marketplace.db`, not committed). Task 2 replaces it with Django models and Postgres.
 - Customer and producer emails are simulated: they are recorded as `QUEUED_SIMULATED`, never sent, and the system does not claim anyone received them.
 - Camunda Forms cannot mask passwords or card numbers, so use test data only. Card fields and passwords are overwritten with null as soon as they are used, but Operate's history may still show the earlier values. Production would tokenise cards in the browser, so card numbers never reach the process engine.
 - One delivery choice applies to the whole order. Producers that do not deliver stay on collection.
-- Browse Products lists every product on one page, sorted by category and then name. There is no category filter.
-- Camunda forms have no plus and minus buttons; the quantity box's arrows do that job, and its maximum is the product's available stock.
- 
+- Browse Products lists every product on one page, under category headings and then by name. There is no category filter: Camunda Forms does not submit fields hidden by a condition, so hiding the other categories would lose the quantities chosen there.
+- Camunda Forms has no plus and minus buttons; the quantity box's arrows do that job, and its maximum is the product's available stock.
+
 ---
- 
+
 ## Academic Integrity Note
- 
-No AI-generated BPMN or i* diagrams. AI may be used for code only if usage is disclosed and understood. The job workers in `automation/` were reviewed and written with assistance from Claude (Anthropic); every function has been read, tested and can be explained by its owner. 
+
+No AI-generated BPMN or i* diagrams. AI may be used for code only if usage is disclosed and understood. The job workers in `automation/` were reviewed and partly written with help from Claude (Anthropic); every function has been read, tested and can be explained by its owner. Work must be the group’s own, don’t share with other groups.
