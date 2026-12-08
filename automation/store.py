@@ -132,6 +132,12 @@ def _read(sql: str, params: tuple = ()) -> list[sqlite3.Row]:
         conn.close()
 
 
+def _one(sql: str, params: tuple = ()) -> sqlite3.Row | None:
+    """The first matching row, or None."""
+    rows = _read(sql, params)
+    return rows[0] if rows else None
+
+
 def init() -> str:
     """Create (and seed, if new) the database. Returns its path."""
     _ensure_initialised()
@@ -227,10 +233,9 @@ def _insert_account(conn, email, password, name, customer_id=None) -> dict:
 
 
 def get_account(email: str) -> dict | None:
-    rows = _read("SELECT * FROM accounts WHERE email = ?", (email,))
-    if not rows:
+    r = _one("SELECT * FROM accounts WHERE email = ?", (email,))
+    if r is None:
         return None
-    r = rows[0]
     return {"email": r["email"], "customerId": r["customer_id"], "name": r["name"],
             "passwordSalt": r["password_salt"], "passwordHash": r["password_hash"]}
 
@@ -254,8 +259,8 @@ def _product(r: sqlite3.Row) -> dict:
 
 
 def get_product(product_id: str) -> dict | None:
-    rows = _read("SELECT * FROM products WHERE product_id = ?", (product_id,))
-    return _product(rows[0]) if rows else None
+    r = _one("SELECT * FROM products WHERE product_id = ?", (product_id,))
+    return _product(r) if r else None
 
 
 def list_products() -> list[dict]:
@@ -266,10 +271,9 @@ def list_products() -> list[dict]:
 
 
 def get_producer(producer_id: str) -> dict | None:
-    rows = _read("SELECT * FROM producers WHERE producer_id = ?", (producer_id,))
-    if not rows:
+    r = _one("SELECT * FROM producers WHERE producer_id = ?", (producer_id,))
+    if r is None:
         return None
-    r = rows[0]
     return {"producerId": r["producer_id"], "name": r["name"], "email": r["email"],
             "town": r["town"], "postcode": r["postcode"], "milesFromCentre": r["miles_from_centre"],
             "offersDelivery": bool(r["offers_delivery"])}
@@ -321,10 +325,9 @@ def reserve(reservation_id: str, lines: list[dict]) -> bool:
 
 
 def get_reservation(reservation_id: str) -> dict | None:
-    rows = _read("SELECT * FROM reservations WHERE reservation_id = ?", (reservation_id or "",))
-    if not rows:
+    r = _one("SELECT * FROM reservations WHERE reservation_id = ?", (reservation_id or "",))
+    if r is None:
         return None
-    r = rows[0]
     return {"reservationId": r["reservation_id"], "status": r["status"],
             "lines": json.loads(r["lines"]), "reason": r["reason"]}
 
@@ -369,17 +372,12 @@ def create_order(order_id: str, **fields) -> int:
         row = conn.execute("SELECT revision FROM orders WHERE order_id = ?", (order_id,)).fetchone()
         if row:
             return row["revision"]
-        values = {col: None for col in _ORDER_COLUMNS.values()}
-        for key, value in fields.items():
-            values[_ORDER_COLUMNS[key]] = json.dumps(value) if key in _JSON_FIELDS else value
+        fields.setdefault("status", "PENDING_PAYMENT")
+        columns = [_ORDER_COLUMNS[k] for k in fields]
+        values = [json.dumps(v) if k in _JSON_FIELDS else v for k, v in fields.items()]
         ts = now_iso()
-        conn.execute(
-            "INSERT INTO orders (order_id, status, customer_id, reservation_id, delivery_choice, "
-            "total_amount, basket, producer_orders, transaction_id, failure_reason, revision, "
-            "created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,1,?,?)",
-            (order_id, values["status"] or "PENDING_PAYMENT", values["customer_id"], values["reservation_id"],
-             values["delivery_choice"], values["total_amount"], values["basket"], values["producer_orders"],
-             values["transaction_id"], values["failure_reason"], ts, ts))
+        conn.execute(f"INSERT INTO orders (order_id, {', '.join(columns)}, revision, created_at, updated_at) "
+                     f"VALUES (?, {', '.join('?' for _ in columns)}, 1, ?, ?)", (order_id, *values, ts, ts))
         return 1
 
 
@@ -397,10 +395,9 @@ def update_order(order_id: str, **fields) -> int | None:
 
 
 def get_order(order_id: str) -> dict | None:
-    rows = _read("SELECT * FROM orders WHERE order_id = ?", (order_id or "",))
-    if not rows:
+    r = _one("SELECT * FROM orders WHERE order_id = ?", (order_id or "",))
+    if r is None:
         return None
-    r = rows[0]
     order = {key: r[col] for key, col in _ORDER_COLUMNS.items()}
     for key in _JSON_FIELDS:
         order[key] = json.loads(order[key]) if order[key] else None
@@ -413,11 +410,10 @@ def get_order(order_id: str) -> dict | None:
 # ---------------------------------------------------------------------------
 
 def get_payment(order_id: str) -> dict:
-    rows = _read("SELECT * FROM payments WHERE order_id = ?", (order_id,))
-    if not rows:
+    r = _one("SELECT * FROM payments WHERE order_id = ?", (order_id,))
+    if r is None:  # no attempt yet
         return {"orderId": order_id, "status": None, "transactionId": None, "amount": None,
                 "maskedCard": None, "outageCalls": 0, "attempts": [], "approvedAt": None}
-    r = rows[0]
     return {"orderId": r["order_id"], "status": r["status"], "transactionId": r["transaction_id"],
             "amount": r["amount"], "maskedCard": r["masked_card"], "outageCalls": r["outage_calls"],
             "attempts": json.loads(r["attempts"]), "approvedAt": r["approved_at"]}
