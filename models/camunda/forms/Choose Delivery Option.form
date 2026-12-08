@@ -9,7 +9,7 @@
   "id": "form-choose-delivery-option",
   "components": [
     {
-      "text": "### Your basket {{basketSummary}}",
+      "text": "### Your basket\n\n{{basketSummary}}",
       "type": "text",
       "layout": {
         "row": "Row_1hugrch",

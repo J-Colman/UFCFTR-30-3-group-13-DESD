@@ -18,7 +18,7 @@
       "id": "Field_1mcp0rw"
     },
     {
-      "text": "### Your basket  {{basketSummary}}",
+      "text": "### Your basket \n\n{{basketSummary}}",
       "type": "text",
       "layout": {
         "row": "Row_04xe29w",

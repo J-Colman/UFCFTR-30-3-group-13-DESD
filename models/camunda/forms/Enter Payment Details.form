@@ -62,7 +62,7 @@
       "key": "cardExpiryDate",
       "validate": {
         "required": true,
-        "minLength": "4",
+        "minLength": "5",
         "maxLength": "5",
         "pattern": "^(0[1-9]|1[0-2])\\/\\d{2}$",
         "patternErrorMessage": "Enter the expiry date as MM/YY, for example 12/30."
@@ -83,7 +83,9 @@
       "validate": {
         "required": true,
         "minLength": "3",
-        "maxLength": "4"
+        "maxLength": "4",
+        "pattern": "^\\d{3,4}$",
+        "patternErrorMessage": "Enter the 3-digit code from the back of your card."
       }
     }
   ],
