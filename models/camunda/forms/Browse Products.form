@@ -268,18 +268,6 @@
         "columns": null
       },
       "id": "Field_1d3o3rh"
-    },
-    {
-      "text": "### In your basket \n\n{{basketSummary}}",
-      "type": "text",
-      "layout": {
-        "row": "Row_0k1w8hz",
-        "columns": null
-      },
-      "id": "Field_0xhb8pw",
-      "conditional": {
-        "hide": "=basketSummary = null"
-      }
     }
   ],
   "type": "default"
