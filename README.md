@@ -187,7 +187,7 @@ UFCFTR-30-3-group-13-DESD/
 
 F1 and F2 run on Camunda 8 (SaaS cluster "UWE Frenchay 2026 : dev"). User tasks are completed in Tasklist and service tasks are handled by Python job workers in `automation/`.
 
-**How the processes connect.** F1 starts when a customer visits the site. The shop is one page: Load Catalogue -> Browse Products (every product, with a quantity box limited to its stock) -> Update Basket Summary -> Keep Shopping? (loop back, or go to checkout). Authenticate Customer is a call activity. At the end of F1, Publish Order Ready sends the `OrderReadyForPayment` message, which starts F2 through its message start event. Only one process may listen for that message, so older versions of F2 must be deleted in Operate.
+**How the processes connect.** F1 starts when a customer visits the site. The shop is one page: Load Catalogue -> Browse Products (search, category filter, every product with a quantity to add, and the basket with editable quantities, Remove and a live total) -> Update Basket Summary -> Keep Shopping? (loop back, or go to checkout). Authenticate Customer is a call activity. At the end of F1, Publish Order Ready sends the `OrderReadyForPayment` message, which starts F2 through its message start event. Only one process may listen for that message, so older versions of F2 must be deleted in Operate.
 
 **Deploy order** (Web Modeler, same cluster): Authenticate Customer sub-process -> delivery-options DMN -> forms -> F1 -> F2. Deploy each form before the process that uses it.
 
@@ -216,8 +216,8 @@ Implemented in `automation/workers.py`. All data lives in a SQLite sandbox datab
 |---|---|---|---|
 | Login | `job-check-credentials` | `credentialsValid`, `loginAttempts`, `loggedIn`, `customerId`, `customerName`, `customerEmail`; clears `password` | ✅ |
 | Login | `job-create-account` | Same as above (or throws `AUTH_FAILED` if the email is taken) | ✅ |
-| F1 | `job-load-catalogue` | `catalogueItems` (one row per product for the Browse Products page: details, `available`, current `quantity`, and a category `heading` on the first product of each category), `catalogueOrder` (the product of each row), `basketSummary` | ✅ |
-| F1 | `job-update-basket-summary` | `basket` (built from the quantities chosen on Browse Products), `basketSummary` (shown on the later forms) | ✅ |
+| F1 | `job-load-catalogue` | `catalogueItems` (one row per product: details, `available`, `productCategory`, a `quantity` to add that starts at 0, and a category `heading` on the first product of each category), `catalogueOrder`, `categoryOptions` and `categoryFilter` (the Category dropdown), `productIndex` (for the "No products found" message), `basketItems`, `basketOrder` and `basketPrices` (the basket list and its live total), `basketTotal`, `basketSummary` | ✅ |
+| F1 | `job-update-basket-summary` | `basket` (the basket rows with their edited quantities, minus removed ones, plus anything added from the catalogue), `basketSummary` (shown on the later forms) | ✅ |
 | F1 | `job-check-stock` | `basket`, `stockStatus` (`EMPTY`, `PARTIAL`, `ALL_AVAILABLE`), `unavailableItems` | ✅ |
 | F1 | `job-show-unavailable-items` | `unavailableMessage` (shown on Amend Basket), `updatedBasket` | ✅ |
 | F1 | `job-identify-producers` | `producers` (with `offersDelivery`, `items`, `subtotal`; feeds the DMN), `basketSummary` | ✅ |
@@ -256,19 +256,21 @@ Any expiry in the future (`MM/YY`) and any 3-digit CVV. The payment form checks 
 ### Running a demo
 1. Run `python automation/manage.py reset` to restore stock and move the harvest and best-before dates relative to today, then start the workers (`python automation/main.py`). Data now survives a restart.
 2. Start an instance of F1 from Web Modeler or Operate.
-3. Complete the user tasks in Tasklist. On Browse Products, set quantities and choose "keep browsing" to come back with the basket kept, or "go to checkout". Follow progress and variables in Operate.
+3. Complete the user tasks in Tasklist. On Browse Products, search or pick a category, set quantities to add, edit or remove basket lines, and choose "Continue shopping" to come back with the basket updated, or "Go to checkout". Follow progress and variables in Operate.
 4. `python automation/manage.py status` shows stock, orders with their revision, the commission ledger and the simulated notices. `python automation/manage.py audit ORD-…` prints one order's audit trail. `python automation/manage.py set-stock eggs 0` while Review Order is open demonstrates "Stock changed, re-check".
 
 ### Testing
-`python -m pytest automation/` runs the worker unit tests. They need no cluster: every handler is called with a fake job against a fresh temporary database. The 35 tests cover login, sign-up and password hashing, the shop page and basket, stock checks (partial, empty, sold out, past best-before), stock reservation and "Stock changed, re-check", order revisions, every sandbox payment outcome, the operator alert when payment retries run out, stock release, commission and simulated notices on a complete order, retried jobs that must not repeat their work (idempotency) and a worker restart. Consistency tests read the model files and check that every job type in the BPMN files has a worker (and every worker a job type), that Browse Products is a one-page shop (a dynamic list over `catalogueItems` with a `quantity` field and a `nextStep` choice), and that the payment form accepts a 3-digit CVV.
+`python -m pytest automation/` runs the worker unit tests. They need no cluster: every handler is called with a fake job against a fresh temporary database. The 36 tests cover login, sign-up and password hashing, the shop page, the basket list (edit, remove, add more) and the category options, stock checks (partial, empty, sold out, past best-before), stock reservation and "Stock changed, re-check", order revisions, every sandbox payment outcome, the operator alert when payment retries run out, stock release, commission and simulated notices on a complete order, retried jobs that must not repeat their work (idempotency) and a worker restart. Consistency tests read the model files and check that every job type in the BPMN files has a worker (and every worker a job type), that Browse Products has its two dynamic lists (`catalogueItems` with a `quantity`, `basketItems` with `quantity` and `remove`, neither allowing rows to be added or deleted), the category dropdown and the `nextStep` choice, and that the payment form accepts a 3-digit CVV.
 
 ### Known limitations
 - Data is held in a local SQLite file (`automation/data/marketplace.db`, not committed). Task 2 replaces it with Django models and Postgres.
 - Customer and producer emails are simulated: they are recorded as `QUEUED_SIMULATED`, never sent, and the system does not claim anyone received them.
 - Camunda Forms cannot mask passwords or card numbers, so use test data only. Card fields and passwords are overwritten with null as soon as they are used, but Operate's history may still show the earlier values. Production would tokenise cards in the browser, so card numbers never reach the process engine.
 - One delivery choice applies to the whole order. Producers that do not deliver stay on collection.
-- Browse Products lists every product on one page, under category headings and then by name. There is no category filter: Camunda Forms does not submit fields hidden by a condition, so hiding the other categories would lose the quantities chosen there.
-- Camunda Forms has no plus and minus buttons; the quantity box's arrows do that job, and its maximum is the product's available stock.
+- Browse Products lists every product on one page under category headings. The search (name, category, producer or town) and the Category dropdown hide the rows that do not match, but never a row with a quantity typed in: Camunda Forms does not submit hidden fields, so hiding it would lose that quantity.
+- The basket list and the catalogue only change rows when the form is submitted ("Continue shopping"), because a form cannot run a worker. What updates as you type: the basket total, the "N available" stock (stock minus the basket minus what you are adding) and the quantity limits. That stock figure is only this customer's view; Check Stock and Reserve Stock are the real checks at checkout.
+- Removing a basket line is a Remove checkbox (or quantity 0), not a delete button: the worker matches rows to products by position, so deleting a row would shift the rows below it onto the wrong products.
+- Inside the form a dynamic list's variable holds only its input fields, so the form gets read-only copies (`productIndex`, `basketPrices`, `catalogueOrder`, `basketOrder`) for the expressions outside each list.
 
 ---
 

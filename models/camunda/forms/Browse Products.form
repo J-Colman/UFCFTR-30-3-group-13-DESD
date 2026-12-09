@@ -1,1 +1,286 @@
-{"executionPlatform":"Camunda Cloud","executionPlatformVersion":"8.10.0","exporter":{"name":"Camunda Web Modeler","version":"ea0e7cd"},"schemaVersion":19,"id":"form-browse-products","components":[{"text":"# Browse the Marketplace","type":"text","layout":{"row":"Row_0ccdlne","columns":null},"id":"Field_13w8uzp"},{"label":"Catalogue","components":[{"text":"### {{this.heading}}","type":"text","layout":{"row":"Row_01k5la5","columns":null},"id":"Field_0xzuhty"},{"text":"### {{this.category}}","type":"text","layout":{"row":"Row_0l4yitu","columns":null},"id":"Field_1aezoaq","conditional":{"hide":"=this.heading = null"}},{"text":"{{this.display}}","type":"text","layout":{"row":"Row_0o142md","columns":null},"id":"Field_0co8hqd"},{"label":"Quantity","type":"number","layout":{"row":"Row_0o142md","columns":null},"id":"Field_14a1ik8","key":"quantity","validate":{"min":"0","max":"=this.available"},"defaultValue":0,"increment":"1","decimalDigits":0}],"showOutline":true,"isRepeating":true,"allowAddRemove":false,"defaultRepetitions":1,"type":"dynamiclist","layout":{"row":"Row_1mww0ie","columns":null},"id":"Field_04bta8g","path":"catalogueItems","nonCollapsedItems":50},{"text":"### In your basket \n\n{{basketSummary}}","type":"text","layout":{"row":"Row_1mww0ie","columns":null},"id":"Field_0xhb8pw","conditional":{"hide":"=basketSummary = null"}},{"label":"Go to Checkout?","values":[{"label":"Go to checkout","value":"checkout"},{"label":"Continue shopping","value":"shop"}],"type":"radio","layout":{"row":"Row_13ypi3r","columns":null},"id":"Field_00204wv","key":"nextStep"}],"type":"default"}
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "ffa5534"
+  },
+  "schemaVersion": 19,
+  "id": "form-browse-products",
+  "components": [
+    {
+      "text": "# Browse the Marketplace",
+      "type": "text",
+      "layout": {
+        "row": "Row_0ccdlne",
+        "columns": null
+      },
+      "id": "Field_13w8uzp"
+    },
+    {
+      "label": "",
+      "components": [
+        {
+          "label": "Category",
+          "type": "select",
+          "layout": {
+            "row": "Row_0yhww9o",
+            "columns": null
+          },
+          "id": "Field_17kedg2",
+          "key": "categoryFilter",
+          "valuesKey": "categoryOptions"
+        },
+        {
+          "label": "Search Products",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_0yhww9o",
+            "columns": 12
+          },
+          "id": "Field_048lisp",
+          "key": "searchText"
+        },
+        {
+          "text": "**No products found.**",
+          "type": "text",
+          "layout": {
+            "row": "Row_18i5qg0",
+            "columns": null
+          },
+          "id": "Field_11nmp6l",
+          "conditional": {
+            "hide": "=(some p in productIndex satisfies ((searchText = null or searchText = \"\" or contains(lower case(p.display), lower case(searchText))) and (categoryFilter = null or categoryFilter = \"all\" or p.productCategory = categoryFilter))) or (some r in catalogueItems satisfies (r.quantity != null and r.quantity > 0))"
+          }
+        },
+        {
+          "label": "",
+          "components": [
+            {
+              "text": "### {{this.heading}}",
+              "type": "text",
+              "layout": {
+                "row": "Row_0yd78dz",
+                "columns": null
+              },
+              "id": "Field_0xzuhty",
+              "conditional": {
+                "hide": "=this.heading = null or (searchText != null and searchText != \"\") or (categoryFilter != null and categoryFilter != \"all\" and this.productCategory != categoryFilter)"
+              }
+            },
+            {
+              "label": "",
+              "components": [
+                {
+                  "text": "{{this.display}}",
+                  "type": "text",
+                  "layout": {
+                    "row": "Row_0qft7px",
+                    "columns": null
+                  },
+                  "id": "Field_0co8hqd"
+                },
+                {
+                  "label": "",
+                  "components": [
+                    {
+                      "label": "Quantity",
+                      "type": "number",
+                      "layout": {
+                        "row": "Row_15ahc0d",
+                        "columns": null
+                      },
+                      "id": "Field_14a1ik8",
+                      "key": "quantity",
+                      "validate": {
+                        "min": "0",
+                        "max": "=this.available - (if count(basketOrder) = 0 then 0 else sum(for i in 1..count(basketOrder) return if basketOrder[i] = this.productId and basketItems[i].remove != true and basketItems[i].quantity != null then basketItems[i].quantity else 0))"
+                      },
+                      "defaultValue": 0,
+                      "increment": "1",
+                      "decimalDigits": 0
+                    },
+                    {
+                      "text": "=if this.available = 0 then \"\" else {b: if count(basketOrder) = 0 then 0 else sum(for i in 1..count(basketOrder) return if basketOrder[i] = this.productId and basketItems[i].remove != true and basketItems[i].quantity != null then basketItems[i].quantity else 0), q: if this.quantity = null then 0 else this.quantity, left: this.available - b - q, r: if left <= 0 then \"**None left to add**\" else \"**\" + string(left) + \" available**\"}.r",
+                      "type": "text",
+                      "layout": {
+                        "row": "Row_1ej7bx1",
+                        "columns": null
+                      },
+                      "id": "Field_1ubj37v"
+                    }
+                  ],
+                  "showOutline": false,
+                  "type": "group",
+                  "layout": {
+                    "row": "Row_0qft7px",
+                    "columns": null
+                  },
+                  "id": "Field_011q4f2"
+                }
+              ],
+              "showOutline": false,
+              "type": "group",
+              "layout": {
+                "row": "Row_02ox9ye",
+                "columns": null
+              },
+              "id": "Field_1bejnj6",
+              "conditional": {
+                "hide": "=(searchText != null and searchText != \"\" and not(contains(lower case(this.display), lower case(searchText)))) or (categoryFilter != null and categoryFilter != \"all\" and this.productCategory != categoryFilter)"
+              }
+            }
+          ],
+          "showOutline": false,
+          "isRepeating": true,
+          "allowAddRemove": false,
+          "defaultRepetitions": 1,
+          "type": "dynamiclist",
+          "layout": {
+            "row": "Row_0kxiqfi",
+            "columns": null
+          },
+          "id": "Field_04bta8g",
+          "path": "catalogueItems",
+          "nonCollapsedItems": 50,
+          "disableCollapse": true
+        }
+      ],
+      "showOutline": true,
+      "type": "group",
+      "layout": {
+        "row": "Row_1cnpu4u",
+        "columns": null
+      },
+      "id": "Field_1yykkaz"
+    },
+    {
+      "label": "",
+      "components": [
+        {
+          "label": "",
+          "components": [
+            {
+              "text": "### In your basket",
+              "type": "text",
+              "layout": {
+                "row": "Row_1mifm5o",
+                "columns": null
+              },
+              "id": "Field_13orm0j"
+            },
+            {
+              "label": "",
+              "components": [
+                {
+                  "text": "{{this.display}}",
+                  "type": "text",
+                  "layout": {
+                    "row": "Row_1wjhzjz",
+                    "columns": null
+                  },
+                  "id": "Field_0c9ro1e"
+                },
+                {
+                  "label": "Quantity",
+                  "type": "number",
+                  "layout": {
+                    "row": "Row_1wjhzjz",
+                    "columns": null
+                  },
+                  "id": "Field_0dhirwr",
+                  "key": "quantity",
+                  "validate": {
+                    "min": "0",
+                    "max": "=this.available - (if count(catalogueOrder) = 0 then 0 else sum(for j in 1..count(catalogueOrder) return if catalogueOrder[j] = this.productId and catalogueItems[j] != null and catalogueItems[j].quantity != null then catalogueItems[j].quantity else 0))"
+                  }
+                },
+                {
+                  "label": "Remove",
+                  "type": "checkbox",
+                  "layout": {
+                    "row": "Row_1wjhzjz",
+                    "columns": null
+                  },
+                  "id": "Field_1occy0f",
+                  "key": "remove"
+                }
+              ],
+              "showOutline": false,
+              "isRepeating": true,
+              "allowAddRemove": false,
+              "defaultRepetitions": 1,
+              "type": "dynamiclist",
+              "layout": {
+                "row": "Row_10oeyfv",
+                "columns": null
+              },
+              "id": "Field_0m3sh5n",
+              "path": "basketItems",
+              "disableCollapse": true
+            },
+            {
+              "text": "=if count(basketPrices) = 0 then \"Your basket is empty.\" else {t: sum(for i in 1..count(basketPrices) return if basketItems[i].remove = true or basketItems[i].quantity = null then 0 else basketItems[i].quantity * basketPrices[i]), r: \"**Goods total: £\" + string(floor(t / 100)) + \".\" + (if modulo(t, 100) < 10 then \"0\" else \"\") + string(modulo(t, 100)) + \"**, before any delivery fees\"}.r",
+              "type": "text",
+              "layout": {
+                "row": "Row_02yhp6q",
+                "columns": null
+              },
+              "id": "Field_0aw84jn"
+            }
+          ],
+          "showOutline": true,
+          "type": "group",
+          "layout": {
+            "row": "Row_1u8t1j0",
+            "columns": null
+          },
+          "id": "Field_0jjr58w",
+          "conditional": {
+            "hide": "=basketOrder = null or count(basketOrder) = 0"
+          }
+        },
+        {
+          "label": "Go to Checkout?",
+          "values": [
+            {
+              "label": "Go to checkout",
+              "value": "checkout"
+            },
+            {
+              "label": "Continue shopping",
+              "value": "shop"
+            }
+          ],
+          "type": "radio",
+          "layout": {
+            "row": "Row_1l4fn6k",
+            "columns": null
+          },
+          "id": "Field_00204wv",
+          "key": "nextStep"
+        }
+      ],
+      "showOutline": false,
+      "type": "group",
+      "layout": {
+        "row": "Row_1cnpu4u",
+        "columns": null
+      },
+      "id": "Field_1d3o3rh"
+    },
+    {
+      "text": "### In your basket \n\n{{basketSummary}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_0k1w8hz",
+        "columns": null
+      },
+      "id": "Field_0xhb8pw",
+      "conditional": {
+        "hide": "=basketSummary = null"
+      }
+    }
+  ],
+  "type": "default"
+}

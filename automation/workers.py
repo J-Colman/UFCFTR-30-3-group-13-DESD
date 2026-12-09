@@ -180,14 +180,24 @@ async def load_catalogue(job: ConnectedJobContext) -> dict[str, object]:
 
     catalogueItems -> one row per product for the Browse Products dynamic list:
                       display (markdown shown in the row), available (the quantity limit,
-                      0 if sold out, out of season or past best-before) and quantity (what is
-                      already in the basket, so going back to the shop keeps the choices).
+                      0 if sold out, out of season or past best-before), quantity (how many to
+                      ADD to the basket, always 0 on arrival) and productCategory (used by the
+                      form's search and category filter).
+    basketItems    -> one row per basket line for the "In your basket" dynamic list: display,
+                      unitPrice (pence), available, quantity (editable) and remove (a checkbox).
+                      basketPrices repeats the unit prices for the live total under the list. basketOrder holds
+                      each row's product id, for the same reason as catalogueOrder below.
+    basketTotal    -> the goods total line shown under the basket list.
+    categoryOptions -> the Category dropdown's options, built from the categories on sale
+                      (in catalogue order), with "All categories" first.
+    productIndex   -> a read-only copy of each row's display and productCategory. Inside the
+                      form the dynamic list replaces catalogueItems with {quantity} rows, so the
+                      "no products match" message needs its own copy to test the filters on.
     catalogueOrder -> the product id of each row, in the same order. Camunda only submits the
                       input fields of a dynamic list (each row comes back as {quantity}), so
                       Update Basket Summary uses this to know which product each row was.
     """
     basket = _basket_from(get_vars(job))
-    in_basket = {line["productId"]: line["quantity"] for line in basket}
     items, order, on_sale = [], [], 0
     last_category = None
     for p in store.list_products():
@@ -199,7 +209,7 @@ async def load_catalogue(job: ConnectedJobContext) -> dict[str, object]:
         elif available == 0:
             status = "Sold out"
         else:
-            status = f"{available} available"
+            status = None
             on_sale += 1
         delivery = "delivery or collection" if producer["offersDelivery"] else "collection only"
         miles = producer.get("milesFromCentre")
@@ -209,16 +219,47 @@ async def load_catalogue(job: ConnectedJobContext) -> dict[str, object]:
             f'{f" ({miles:g} miles)" if miles is not None else ""} · {delivery}  \n'
             f'Allergens: {", ".join(p["allergens"]) or "none"} · Harvested or made {_short_date(p["harvestDate"])} · '
             f'Best before {_short_date(p["bestBefore"])}  \n'
-            f'{p.get("storage") or ""} · **{status}**'
+            f'{p.get("storage") or ""}{f" · **{status}**" if status else ""}'
         )
         items.append({"productId": p["productId"], "display": display, "available": available,
-                      "quantity": min(in_basket.get(p["productId"], 0), available),
+                      "quantity": 0,
+                      "productCategory": p["category"],
                       "heading": p["category"] if p["category"] != last_category else None})  # new
         last_category = p["category"] 
         order.append(p["productId"])
     audit(job, "CATALOGUE_LOADED", f"{on_sale} of {len(items)} product(s) on sale")
     return {"catalogueItems": items, "catalogueOrder": order,
-            "basketSummary": basket_summary(basket) if basket else None}
+            "categoryOptions": [{"label": "All categories", "value": "all"}] + [
+                {"label": c, "value": c} for c in dict.fromkeys(r["productCategory"] for r in items)],
+            "categoryFilter": "all",
+            "productIndex": [{"display": r["display"], "productCategory": r["productCategory"]}
+                             for r in items],
+            "basketSummary": basket_summary(basket) if basket else None,
+            **basket_rows(basket)}
+
+
+def basket_rows(basket: list[dict]) -> dict[str, object]:
+    """The basket as rows for the 'In your basket' dynamic list on Browse Products."""
+    rows, order = [], []
+    for line in basket:
+        product = store.get_product(line["productId"])
+        if product is None:
+            continue
+        producer = store.get_producer(product["producerId"])
+        reason = store.not_sellable_reason(product)
+        available = 0 if reason else product["stock"]
+        note = f" · **Unavailable: {reason}**" if reason else (" · **Sold out**" if available == 0 else "")
+        rows.append({
+            "productId": product["productId"],
+            "display": f'**{product["name"]}** · {gbp(product["unitPrice"])} each · {producer["name"]}{note}',
+            "unitPrice": product["unitPrice"],
+            "available": available, "quantity": min(line["quantity"], available), "remove": False})
+        order.append(product["productId"])
+    goods = sum(g["subtotal"] for g in group_by_producer(basket))
+    total = f"Goods total: {gbp(goods)}, before any delivery fees" if rows else "Your basket is empty."
+    # Inside the form the list replaces basketItems with {quantity, remove} rows, so the live total under the list reads the prices from this separate copy (same order).
+    return {"basketItems": rows, "basketOrder": order, "basketTotal": total,
+            "basketPrices": [r["unitPrice"] for r in rows]}
 
 
 def group_by_producer(basket: list[dict]) -> list[dict]:
@@ -258,18 +299,26 @@ def basket_summary(basket: list[dict]) -> str:
 
 
 async def update_basket_summary(job: ConnectedJobContext) -> dict[str, object]:
-    """Runs after Browse Products: turns the quantities the customer chose into the basket
-    and refreshes basketSummary, so every later form can show it."""
+    """Runs after Browse Products: the edited basket rows (minus removed ones) plus whatever
+    was added from the catalogue become the new basket, and basketSummary is refreshed so
+    every later form can show it."""
     v = get_vars(job)
+    lines = []
+    basket_rows_in, basket_order = v.get("basketItems"), v.get("basketOrder")
+    if basket_rows_in is not None and basket_order is not None:
+        if len(basket_rows_in) != len(basket_order):
+            raise ValueError("basketItems and basketOrder have different lengths")
+        lines += [{"productId": pid, "quantity": int((row or {}).get("quantity") or 0)}
+                  for pid, row in zip(basket_order, basket_rows_in) if not (row or {}).get("remove")]
+    else:  # no basket list submitted so keep the basket as it was
+        lines += v.get("basket") or []
     rows, order = v.get("catalogueItems"), v.get("catalogueOrder")
     if rows is not None and order:
         if len(rows) != len(order):  # should never happen: one row per catalogue product
             raise ValueError("catalogueItems and catalogueOrder have different lengths")
-        basket = [{"productId": pid, "quantity": int((row or {}).get("quantity") or 0)}
+        lines += [{"productId": pid, "quantity": int((row or {}).get("quantity") or 0)}
                   for pid, row in zip(order, rows)]
-        basket = _basket_from({"basket": basket}) 
-    else:
-        basket = _basket_from(v) 
+    basket = _basket_from({"basket": lines})
     audit(job, "BASKET_UPDATED", f"{len(basket)} line(s)")
     return {"basket": basket, "basketSummary": basket_summary(basket)}
 
@@ -627,7 +676,7 @@ WORKERS = {
     "job-create-account": (create_account, ["fname", "lname", "email", "password"]),
     # F1: Checkout
     "job-load-catalogue": (load_catalogue, ["basket"]),
-    "job-update-basket-summary": (update_basket_summary, ["catalogueItems", "catalogueOrder", "basket"]),
+    "job-update-basket-summary": (update_basket_summary, ["catalogueItems", "catalogueOrder", "basketItems", "basketOrder", "basket"]),
     "job-check-stock": (check_stock, ["basket", "basketDecision", "updatedBasket"]),
     "job-show-unavailable-items": (show_unavailable_items, ["basket", "unavailableItems"]),
     "job-identify-producers": (identify_producers, ["basket"]),

@@ -106,13 +106,19 @@ def _components(form):
 
 
 def test_browse_form_is_the_one_page_shop():
-    """Browse Products must have a dynamic list over catalogueItems with a quantity number field
-    in each row, plus the nextStep choice used by the Keep Shopping? gateway."""
+    """Browse Products must have a dynamic list over catalogueItems (a quantity to add per
+    product) and one over basketItems (quantity and a remove checkbox per basket line), plus
+    the nextStep choice used by the Keep Shopping? gateway. Neither list may let the customer
+    add or delete rows: the worker matches rows to products by position."""
     form = form_by_id("form-browse-products")
-    lists = [c for c in _components(form) if c.get("type") == "dynamiclist"]
-    assert [c.get("path") for c in lists] == ["catalogueItems"]
-    row_fields = {c.get("key"): c for c in _components(lists[0])}
-    assert row_fields["quantity"]["type"] == "number"
+    lists = {c.get("path"): c for c in _components(form) if c.get("type") == "dynamiclist"}
+    assert set(lists) == {"catalogueItems", "basketItems"}
+    assert not any(l.get("allowAddRemove") for l in lists.values())
+    catalogue_fields = {c.get("key"): c for c in _components(lists["catalogueItems"])}
+    assert catalogue_fields["quantity"]["type"] == "number"
+    basket_fields = {c.get("key"): c for c in _components(lists["basketItems"])}
+    assert basket_fields["quantity"]["type"] == "number" and basket_fields["remove"]["type"] == "checkbox"
+    assert field(form, "categoryFilter")["valuesKey"] == "categoryOptions"
     assert {v["value"] for v in field(form, "nextStep")["values"]} == {"shop", "checkout"}
 
 
@@ -125,17 +131,32 @@ def test_catalogue_matches_the_case_study():
     assert all(p["bestBefore"] and p["harvestDate"] and p["storage"] for p in products)
 
 
-def test_load_catalogue_rows_show_live_data_and_keep_basket_quantities():
+def test_load_catalogue_rows_show_live_data_and_the_basket_as_its_own_list():
     out = run(w.load_catalogue, {"basket": [{"productId": "carrots", "quantity": 4}]})
     rows = dict(zip(out["catalogueOrder"], out["catalogueItems"]))
     assert len(rows) == len(store.list_products())
-    assert rows["carrots"]["quantity"] == 4 and rows["carrots"]["available"] == 10
+    assert rows["carrots"]["quantity"] == 0 and rows["carrots"]["available"] == 10  # catalogue only adds
+    assert out["basketOrder"] == ["carrots"] and out["basketItems"][0]["productId"] == "carrots"
+    assert out["basketItems"][0]["quantity"] == 4 and out["basketItems"][0]["remove"] is False
+    assert out["basketItems"][0]["unitPrice"] == store.get_product("carrots")["unitPrice"]
+    assert out["basketPrices"] == [r["unitPrice"] for r in out["basketItems"]]
+    assert out["basketTotal"].startswith("Goods total")
     assert "Valley Organics, Chew Magna (8 miles)" in rows["carrots"]["display"]
     assert rows["strawberries"]["available"] == 0 and "not in season yet" in rows["strawberries"]["display"]
     assert rows["piccalilli"]["available"] == 0 and "Sold out" in rows["piccalilli"]["display"]
+    assert "available" not in rows["carrots"]["display"]  # the form shows live stock instead
+    assert rows["carrots"]["productCategory"] == "Vegetables"
+    assert {r["productCategory"] for r in rows.values()} == set(store.CATEGORY_ORDER)
+    assert out["categoryOptions"][0] == {"label": "All categories", "value": "all"}
+    assert [o["value"] for o in out["categoryOptions"][1:]] == store.CATEGORY_ORDER
+    assert out["categoryFilter"] == "all"
+    assert out["productIndex"] == [{"display": r["display"], "productCategory": r["productCategory"]}
+                                   for r in out["catalogueItems"]]
     assert "Allergens: milk" in rows["cheddar"]["display"]
     assert "Organic Carrots 1kg x4" in out["basketSummary"]
-    assert run(w.load_catalogue, {})["basketSummary"] is None  # nothing chosen yet: box stays hidden
+    empty = run(w.load_catalogue, {})
+    assert empty["basketSummary"] is None and empty["basketItems"] == []  # nothing chosen yet
+    assert empty["basketTotal"] == "Your basket is empty."
 
 
 def test_past_best_before_product_cannot_be_chosen():
@@ -248,9 +269,32 @@ def test_repeated_basket_lines_are_merged():
 def test_keep_browsing_round_trip_keeps_the_basket():
     basket = [{"productId": "carrots", "quantity": 2}, {"productId": "honey", "quantity": 1}]
     page = run(w.load_catalogue, {"basket": basket})
-    submitted = [{"quantity": row["quantity"]} for row in page["catalogueItems"]]  # submitted unchanged
-    out = run(w.update_basket_summary, {"catalogueItems": submitted, "catalogueOrder": page["catalogueOrder"]})
+    out = run(w.update_basket_summary, submit_unchanged(page))
     assert sorted(out["basket"], key=lambda line: line["productId"]) == basket
+
+
+def submit_unchanged(page, **changes):
+    """What Browse Products submits: only each row's input fields, plus the order lists."""
+    return {"catalogueItems": [{"quantity": r["quantity"]} for r in page["catalogueItems"]],
+            "catalogueOrder": page["catalogueOrder"],
+            "basketItems": [{"quantity": r["quantity"], "remove": r["remove"]} for r in page["basketItems"]],
+            "basketOrder": page["basketOrder"], **changes}
+
+
+def test_basket_list_edits_removes_and_catalogue_adds():
+    page = run(w.load_catalogue, {"basket": [{"productId": "carrots", "quantity": 2},
+                                             {"productId": "honey", "quantity": 1}]})
+    v = submit_unchanged(page)
+    v["basketItems"][page["basketOrder"].index("carrots")]["quantity"] = 5       # edit
+    v["basketItems"][page["basketOrder"].index("honey")]["remove"] = True        # remove
+    v["catalogueItems"][page["catalogueOrder"].index("carrots")]["quantity"] = 1  # add more
+    v["catalogueItems"][page["catalogueOrder"].index("cheddar")]["quantity"] = 2  # add new
+    out = run(w.update_basket_summary, v)
+    assert sorted(out["basket"], key=lambda l: l["productId"]) == [
+        {"productId": "carrots", "quantity": 6}, {"productId": "cheddar", "quantity": 2}]
+    v = submit_unchanged(page)
+    v["basketItems"][page["basketOrder"].index("honey")]["quantity"] = 0         # 0 also removes
+    assert run(w.update_basket_summary, v)["basket"] == [{"productId": "carrots", "quantity": 2}]
 
 
 def test_empty_basket():
