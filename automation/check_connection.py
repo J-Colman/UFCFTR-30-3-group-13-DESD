@@ -1,9 +1,9 @@
 """
-Checks the Camunda SaaS connection step by step without starting the workers.
+Checks the Camunda SaaS connection without starting the workers.
 
 Run from the repository root:   python automation/check_connection.py
 Prints the address being used, whether a token was issued, and what the cluster
-answered. The client secret is never printed.
+answered. The client secret is never printed out.
 """
 import os
 import sys

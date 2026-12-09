@@ -1,12 +1,12 @@
 """
-Entry point for the BRFN Camunda 8 job workers.
+Entry point for the Camunda 8 job workers.
 
 Run from the repository root:
     python automation/main.py           start the workers
     python automation/main.py --check   only test the connection (token + cluster), then stop
 
 Credentials come from the environment or from automation/.env (copy
-automation/.env.example). Never commit either file.
+automation/.env.example).
 """
 import asyncio
 import os
@@ -20,10 +20,9 @@ from dotenv import load_dotenv
 # Load automation/.env if it exists. Variables already exported in the shell win.
 load_dotenv(Path(__file__).with_name(".env"))
 
-from camunda_orchestration_sdk import CamundaAsyncClient  # noqa: E402
-
-import store  # noqa: E402
-from workers import WORKERS, register_workers  # noqa: E402
+from camunda_orchestration_sdk import CamundaAsyncClient 
+import store  
+from workers import WORKERS, register_workers 
 
 
 def rest_address() -> str:
@@ -68,8 +67,8 @@ def check_connection(address: str) -> None:
 
 
 async def main() -> None:
-    # Reads the cluster address and OAuth credentials from the environment.
-    # The async context manager closes the client when the program exits.
+    # Reads the cluster address and OAuth credentials from the environment
+    # The async context manager closes the client when the program exits
     async with CamundaAsyncClient() as client:
         register_workers(client)
         print(f"Sandbox database: {store.init()}")
@@ -77,7 +76,7 @@ async def main() -> None:
         print(f"{len(WORKERS)} workers registered, waiting for Camunda jobs... (Ctrl+C to stop)")
         for job_type in WORKERS:
             print(f"  - {job_type}")
-        await client.run_workers()  # keeps running so the workers can receive jobs
+        await client.run_workers()  # Keeps running so the workers can receive jobs actively
 
 
 if __name__ == "__main__":

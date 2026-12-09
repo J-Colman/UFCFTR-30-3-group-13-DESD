@@ -34,9 +34,7 @@ CARD_FIELDS = ("cardNumber", "cardCvvCode", "cardExpiryDate")
 PRODUCER_LEAD_TIME = timedelta(hours=48)  # case study: producers need at least 48 hours
 
 
-# ---------------------------------------------------------------------------
 # Helpers
-# ---------------------------------------------------------------------------
 
 def get_vars(job: ConnectedJobContext) -> dict:
     return job.variables.to_dict()
@@ -53,7 +51,7 @@ def gbp(value_in_pence) -> str:
 
 def audit(job: ConnectedJobContext, event: str, detail: str = "",
           order_id: str | None = None, revision: int | None = None) -> None:
-    """Append-only audit trail in SQLite (backlog R15). No card numbers or passwords ever go in here."""
+    """Append-only audit trail in SQLite (backlog R15). No card numbers or passwords go in here."""
     store.add_audit(str(job.process_instance_key), job.element_id, event, detail, order_id, revision)
     rev = f" (order r{revision})" if revision else ""
     job.log.info(f"[audit] {event} {detail}{rev}")
@@ -98,12 +96,10 @@ def mask(card: str) -> str:
     return f"**** **** **** {card[-4:]}" if len(card) >= 4 else "****"
 
 
-# ---------------------------------------------------------------------------
 # Authenticate Customer sub-process (process-auth-customer)
 # Forms: form-login-or-signup (accountChoice), form-login (email, password),
 #        form-signup (fname, lname, email, password)
 # Gateways: Valid? (=credentialsValid = true), Too many attempts? (=loginAttempts >= 3)
-# ---------------------------------------------------------------------------
 
 def _logged_in(account: dict, attempts: int) -> dict:
     return {
@@ -147,8 +143,7 @@ async def create_account(job: ConnectedJobContext) -> dict[str, object]:
 
     existing = store.get_account(email)
     if existing:
-        # The model goes straight from Create Account to "Authenticated", so a duplicate
-        # can only continue if it is really the same person; otherwise stop the checkout.
+        # The model goes straight from Create Account to "Authenticated", so a duplicate can only continue if it is really the same person; otherwise stop the checkout.
         if store.password_matches(existing, v.get("password") or ""):
             audit(job, "LOGIN_SUCCEEDED", f'{existing["customerId"]} (signed up again)')
             return _logged_in(existing, 0)
@@ -161,9 +156,8 @@ async def create_account(job: ConnectedJobContext) -> dict[str, object]:
     return _logged_in(account, 0)
 
 
-# ---------------------------------------------------------------------------
+
 # F1: Multi-vendor order assembly, stock validation and checkout (process-f1-checkout)
-# ---------------------------------------------------------------------------
 
 def _basket_from(v: dict) -> list[dict]:
     """The basket variable, cleaned: repeated products merged, empty lines dropped."""
@@ -232,7 +226,7 @@ def group_by_producer(basket: list[dict]) -> list[dict]:
     groups: dict[str, dict] = {}
     for line in basket:
         product = store.get_product(line["productId"])
-        if product is None:  # no longer listed: Check Stock reports it, nothing to group
+        if product is None: 
             continue
         producer = store.get_producer(product["producerId"])
         group = groups.setdefault(producer["producerId"], {
@@ -272,9 +266,9 @@ async def update_basket_summary(job: ConnectedJobContext) -> dict[str, object]:
             raise ValueError("catalogueItems and catalogueOrder have different lengths")
         basket = [{"productId": pid, "quantity": int((row or {}).get("quantity") or 0)}
                   for pid, row in zip(order, rows)]
-        basket = _basket_from({"basket": basket})  # drops the rows left at 0
+        basket = _basket_from({"basket": basket}) 
     else:
-        basket = _basket_from(v)  # shop page not submitted: keep the existing basket
+        basket = _basket_from(v) 
     audit(job, "BASKET_UPDATED", f"{len(basket)} line(s)")
     return {"basket": basket, "basketSummary": basket_summary(basket)}
 
@@ -286,7 +280,7 @@ async def check_stock(job: ConnectedJobContext) -> dict[str, object]:
     basket = _basket_from(v)
     # After 'Continue' on Amend Basket, use the cut-down basket. This stops the PARTIAL loop.
     if v.get("basketDecision") == "continue" and v.get("updatedBasket") is not None:
-        basket = v["updatedBasket"]  # may be [] if nothing is left -> EMPTY -> 'Basket Empty' end
+        basket = v["updatedBasket"] 
 
     unavailable = []
     for line in basket:
@@ -313,7 +307,7 @@ async def check_stock(job: ConnectedJobContext) -> dict[str, object]:
         "stockStatus": status,
         "unavailableItems": unavailable,
         "updatedBasket": None,
-        "basketDecision": None,      # so an old 'continue' is not reused on a later loop
+        "basketDecision": None,  
         "unavailableMessage": None,  # show_unavailable_items sets it again if needed
         "basketSummary": basket_summary(basket),
     }
@@ -390,7 +384,7 @@ async def reserve_stock(job: ConnectedJobContext) -> dict[str, object]:
 
 async def create_order(job: ConnectedJobContext) -> dict[str, object]:
     v = get_vars(job)
-    order_id = f"ORD-{job.process_instance_key}"  # idempotent: a retry returns the same order
+    order_id = f"ORD-{job.process_instance_key}"  # a retry returns the same order
     revision = store.create_order(
         order_id,
         status="PENDING_PAYMENT",
@@ -457,7 +451,7 @@ async def publish_order_ready(job: ConnectedJobContext) -> dict[str, object]:
     return {"orderPublished": True}
 
 
-# ---------------------------------------------------------------------------
+
 # F2: Payment, 5% commission and producer notification (process-f2-payment)
 # Form: form-enter-payment-details (cardholderName, cardNumber, cardExpiryDate, cardCvvCode)
 #       form-retry-or-cancel (paymentDecision), shows {{paymentFailureReason}}
@@ -465,7 +459,6 @@ async def publish_order_ready(job: ConnectedJobContext) -> dict[str, object]:
 # Sandbox cards: 4242 4242 4242 4242 approved, 4000 0000 0000 0002 always declined,
 #                4000 0000 0000 9995 declined once then approved,
 #                4000 0000 0000 0119 gateway outage on the first 2 calls, then approved
-# ---------------------------------------------------------------------------
 
 async def submit_payment(job: ConnectedJobContext) -> dict[str, object]:
     v = get_vars(job)
@@ -474,7 +467,7 @@ async def submit_payment(job: ConnectedJobContext) -> dict[str, object]:
     masked = mask(card)
     record = store.get_payment(order_id)
 
-    # Idempotent: if this order was already approved, never charge again
+    # If this order was already approved, never charge again
     if record["status"] == "APPROVED":
         return {"paymentStatus": "APPROVED", "transactionId": record["transactionId"],
                 **{field: None for field in CARD_FIELDS}}
@@ -610,11 +603,10 @@ async def record_commission(job: ConnectedJobContext) -> dict[str, object]:
     return {"totalCommission": total_commission, "commissionRecorded": True}
 
 
-# ---------------------------------------------------------------------------
+
 # Registration: job type -> (handler, variables the job is allowed to fetch)
 # fetch_variables keeps each job to the data it needs (data minimisation), so for
 # example Notify Producers never receives the card number.
-# ---------------------------------------------------------------------------
 
 WORKERS = {
     # Authenticate Customer sub-process
