@@ -8,11 +8,11 @@ The Bristol Regional Food Network is a community digital marketplace connecting 
 
 | Name | GitHub Handle | Role |
 | --- | --- | --- |
-| Joshua | [@J-Colman](https://github.com/J-Colman) | Lead / Integration / BPMN |
+| Joshua | [@J-Colman](https://github.com/J-Colman) | Lead / Integration / BPMN / Camunda forms and Automation |
 | Izzy | [@Awesometeapot1](https://github.com/Awesometeapot1) | Business Analyst / Requirements / F2 BPMN|
 | Ada | [@aido77](https://github.com/aido77) | BPMN Modeller / Camunda Automation |
-| Aman | [@N30NW1LD-2005](https://github.com/N30NW1LD-2005) | Product Owner / Planning, Camunda Forms |
-| Yonas | [@yonas1212](https://github.com/yonas1212) | Modelling / Analysis |
+| Aman | [@N30NW1LD-2005](https://github.com/N30NW1LD-2005) | Product Owner / Planning / Camunda Forms / Camunda Automation |
+| Yonas | [@yonas1212](https://github.com/yonas1212) | Modelling / Analysis / Camunda Automation|
 
 ---
 
@@ -126,7 +126,7 @@ UFCFTR-30-3-group-13-DESD/
 | FR/NFR Analysis with Test Criteria | Izzy | [docs/planning/start_on_the_requirements_shortened.docx](docs/planning/start_on_the_requirements_shortened.docx) | ✅ Complete (#12) |
 | Scope and Functionality Confirmation | Joshua | [docs/planning/scope.md](docs/planning/scope.md) | Confirmed with module team (#11) |
 | Major Process List | Yonas | [docs/planning/major-processes.md](docs/planning/major-processes.md) | ✅ Complete (#5) |
-| Traceability Matrix | Joshua | [docs/analysis/traceability-matrix.docx](docs/analysis/traceability-matrix.docx) | Sprint 2 version (#20) |
+| Traceability Matrix | Joshua | [docs/analysis/traceability-matrix.docx](docs/analysis/traceability-matrix.docx) | ✅ Complete (#20) |
 | i\* Strategic Dependency Model | Yonas | [models/istar/Goal_Diagram_istar_SD1_Model_Case_2.pdf](<models/istar/Goal_Diagram_istar_SD1_Model_Case_2.pdf>) | ✅ Complete |
 | i\* Strategic Dependency Source (piStar) | Yonas | [models/istar/brfn-istar-SD1.text](models/istar/brfn-istar-SD1.text) | ✅ Complete |
 | i\* Strategic Rationale Model | Yonas | [models/istar/Goal_Diagram_istar_SR1_Model_Case_2.pdf](<models/istar/Goal_Diagram_istar_SR1_Model_Case_2.pdf>) | ✅ Complete |
@@ -140,8 +140,8 @@ UFCFTR-30-3-group-13-DESD/
 | Authenticate Customer Sub-process | Joshua | [models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.bpmn](models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.bpmn) | Deployed and tested in Camunda |
 | Authenticate Customer Image | Joshua | [models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.png](models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.png) | ✅ Complete |
 | Delivery Options Decision (DMN) | Joshua | [models/camunda/dmn/delivery-options-table.dmn](models/camunda/dmn/delivery-options-table.dmn) | Deployed and tested in Camunda |
-| Camunda Forms (10) | Aman, Joshua | [models/camunda/forms/](models/camunda/forms/) | ✅ Complete, with validation |
-| Job Workers (18 job types) | Ada, Aman | [automation/workers.py](automation/workers.py) | ✅ Complete: login, F1 and F2 |
+| Camunda Forms (10) | Aman, Joshua, Yonas | [models/camunda/forms/](models/camunda/forms/) | ✅ Complete, with validation |
+| Job Workers (18 job types) | Ada, Aman, Yonas | [automation/workers.py](automation/workers.py) | ✅ Complete: login, F1 and F2 |
 | Sandbox Database | Aman | [automation/store.py](automation/store.py) | ✅ Complete |
 | Catalogue Seed Data | Aman | [automation/seed.json](automation/seed.json) | ✅ Complete (8 producers, 30 products) |
 | Database Admin Commands | Aman | [automation/manage.py](automation/manage.py) | ✅ Complete |
@@ -153,7 +153,7 @@ UFCFTR-30-3-group-13-DESD/
 | UML Class Diagram | Yonas | [models/uml/case-2-class-diagram.pdf](models/uml/case-2-class-diagram.pdf) | ✅ Complete |
 | UML Component Diagram | Yonas | [models/uml/case-2-component-diagram.pdf](models/uml/case-2-component-diagram.pdf) | ✅ Complete |
 | UML Sequence Diagram | Yonas | [models/uml/case-2-sequence-diagram.pdf](models/uml/case-2-sequence-diagram.pdf) | ✅ Complete |
-| Master Backlog | Aman, Joshua | [docs/planning/master-backlog-sprint-3.pdf](docs/planning/master-backlog-sprint-3.pdf) | Sprint 3 version |
+| Master Backlog | Aman, Joshua | [docs/planning/master-backlog-sprint-3.pdf](docs/planning/master-backlog-sprint-3.pdf) | ✅ Complete |
 | MoSCoW Prioritisation | Aman | [docs/planning/moscow-prioritisation.md](docs/planning/moscow-prioritisation.md) | ✅ Complete |
 | Sprint 1 Plan | Ada | [docs/planning/sprint-1-week-1-plan.md](docs/planning/sprint-1-week-1-plan.md) | ✅ Complete |
 | Gantt Chart | Aman | [docs/planning/gantt-chart.png](docs/planning/gantt-chart.png) | ✅ Complete |
@@ -165,7 +165,7 @@ UFCFTR-30-3-group-13-DESD/
 | Kanban Board: Sprint 1 | Joshua | [GitHub Project 4](https://github.com/users/J-Colman/projects/4) | ✅ Complete |
 | Kanban Board: Sprint 2 | Joshua, Ada | [GitHub Project 6](https://github.com/users/J-Colman/projects/6) | ✅ Complete |
 | Kanban Board: Sprint 3 | Joshua, Ada | [GitHub Project 7](https://github.com/users/J-Colman/projects/7) | 🟡 In progress |
-| README | Joshua | [README.md](README.md) | Updated |
+| README | Joshua, Aman | [README.md](README.md) | Updated |
 
 ---
 
@@ -271,4 +271,4 @@ Any expiry in the future (`MM/YY`) and any 3-digit CVV. The payment form checks 
 
 ## Academic Integrity Note
 
-No AI-generated BPMN or i* diagrams. AI may be used for code only if usage is disclosed and understood. The job workers in `automation/` were reviewed and partly written with help from Claude (Anthropic); every function has been read, tested and can be explained by its owner. Work must be the group’s own, don’t share with other groups.
+No AI-generated BPMN or i* diagrams. AI may be used for code only if usage is disclosed and understood. The job workers in `automation/` were reviewed and partly written with help from Claude (Anthropic); every function has been read, tested and can be explained by its owner.
