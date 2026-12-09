@@ -41,7 +41,7 @@ UFCFTR-30-3-group-13-DESD/
     ├── check_connection.py     (tests the cluster address and credentials)
     ├── main.py                 (starts the job workers)
     ├── manage.py               (status, audit, set-stock and reset for the sandbox database)
-    ├── seed.json               (starting data: producers, products, test account)
+    ├── seed.json               (starting data: producers, products, test account) (AI assistance from Claude used here for filling in the catalogue data)
     ├── store.py                (SQLite sandbox database)
     ├── test_workers.py         (34 automated tests)
     ├── workers.py              (one handler per job type)
@@ -271,4 +271,4 @@ Any expiry in the future (`MM/YY`) and any 3-digit CVV. The payment form checks 
 
 ## Academic Integrity Note
 
-No AI-generated BPMN or i* diagrams. AI may be used for code only if usage is disclosed and understood. The job workers in `automation/` were reviewed and partly written with help from Claude (Anthropic); every function has been read, tested and can be explained by its owner.
+No AI-generated BPMN or i* diagrams. AI may be used for code only if usage is disclosed and understood. The job workers in `automation/` were reviewed and partly written with help from Claude (Anthropic); every function has been read, tested and can be explained by its owner. We also had AI assistance in filling in the marketplace catalogue items and their prices, allergens and basically all of the product information.
