@@ -43,7 +43,7 @@ UFCFTR-30-3-group-13-DESD/
     ├── manage.py               (status, audit, set-stock and reset for the sandbox database)
     ├── seed.json               (starting data: producers, products, test account) (AI assistance from Claude used here for filling in the catalogue data)
     ├── store.py                (SQLite sandbox database)
-    ├── test_workers.py         (34 automated tests)
+    ├── test_workers.py         (35 automated tests)
     ├── workers.py              (one handler per job type)
     └── data/                   (created on first run, git-ignored)
 ├── docs/
@@ -143,13 +143,13 @@ UFCFTR-30-3-group-13-DESD/
 | Authenticate Customer Image | Joshua | [models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.png](models/camunda/bpmn/sub-processes/bpmn-authenticate-customer.png) | ✅ Complete |
 | Delivery Options Decision (DMN) | Joshua | [models/camunda/dmn/delivery-options-table.dmn](models/camunda/dmn/delivery-options-table.dmn) | Deployed and tested in Camunda |
 | Camunda Forms (10) | Aman, Joshua, Yonas | [models/camunda/forms/](models/camunda/forms/) | ✅ Complete, with validation |
-| Job Workers (18 job types) | Ada, Aman, Yonas | [automation/workers.py](automation/workers.py) | ✅ Complete: login, F1 and F2 |
+| Job Workers (19 job types) | Ada, Aman, Yonas | [automation/workers.py](automation/workers.py) | ✅ Complete: login, F1 and F2 |
 | Sandbox Database | Aman | [automation/store.py](automation/store.py) | ✅ Complete |
 | Catalogue Seed Data | Aman | [automation/seed.json](automation/seed.json) | ✅ Complete (8 producers, 30 products) |
 | Database Admin Commands | Aman | [automation/manage.py](automation/manage.py) | ✅ Complete |
 | Connection Check | Aman | [automation/check_connection.py](automation/check_connection.py) | ✅ Complete |
 | Worker Entry Point | Ada, Aman, Joshua | [automation/main.py](automation/main.py) | ✅ Complete |
-| Worker Tests | Ada, Aman | [automation/test_workers.py](automation/test_workers.py) | ✅ Complete (34 tests) |
+| Worker Tests | Ada, Aman | [automation/test_workers.py](automation/test_workers.py) | ✅ Complete (35 tests) |
 | Python Dependencies | Ada, Aman | [requirements.txt](requirements.txt) | ✅ Complete |
 | UML Use Case Diagram | Yonas | [models/uml/case-2-use-case-diagram.pdf](models/uml/case-2-use-case-diagram.pdf) | ✅ Complete |
 | UML Class Diagram | Yonas | [models/uml/case-2-class-diagram.pdf](models/uml/case-2-class-diagram.pdf) | ✅ Complete |
@@ -206,7 +206,7 @@ python automation/main.py
 
 Fill in `automation/.env` with the values from the credentials file downloaded when the API client was created: `CAMUNDA_REST_ADDRESS`, `CAMUNDA_CLIENT_ID`, `CAMUNDA_CLIENT_SECRET`, `CAMUNDA_OAUTH_URL`, `CAMUNDA_TOKEN_AUDIENCE`. For SaaS the REST address has the form `https://<region>.api.camunda.io/<cluster-id>` (or `https://<region>.zeebe.camunda.io/<cluster-id>`); `main.py` stops with a clear message if the cluster id is missing. Never commit `.env`.
 
-On start-up the workers print the database path and the 18 job types they are listening for. A short burst of `Error polling: All connection attempts failed` at start-up is harmless if polling then continues.
+On start-up the workers print the database path and the 19 job types they are listening for. A short burst of `Error polling: All connection attempts failed` at start-up is harmless if polling then continues.
 
 ### Job types
 
@@ -232,6 +232,7 @@ Implemented in `automation/workers.py`. All data lives in a SQLite sandbox datab
 | F2 | `job-confirm-order` | `orderStatus`, `customerNoticeQueued` (a simulated email is queued, never sent) | ✅ |
 | F2 | `job-notify-producers` | Nothing; queues one simulated notice per producer, including the 48-hour prepare-by time | ✅ |
 | F2 | `job-record-commission` | `totalCommission` (pence); one ledger entry per producer | ✅ |
+| F2 | `job-alert-operator` | `operatorAlerted`; queues one simulated alert to the Marketplace Operator when payment retries run out | ✅ |
 
 Each worker fetches only the variables it needs (`fetch_variables`), so, for example, Notify Producers never receives card details.
 
@@ -259,7 +260,7 @@ Any expiry in the future (`MM/YY`) and any 3-digit CVV. The payment form checks 
 4. `python automation/manage.py status` shows stock, orders with their revision, the commission ledger and the simulated notices. `python automation/manage.py audit ORD-…` prints one order's audit trail. `python automation/manage.py set-stock eggs 0` while Review Order is open demonstrates "Stock changed, re-check".
 
 ### Testing
-`python -m pytest automation/` runs the worker unit tests. They need no cluster: every handler is called with a fake job against a fresh temporary database. The 34 tests cover login, sign-up and password hashing, the shop page and basket, stock checks (partial, empty, sold out, past best-before), stock reservation and "Stock changed, re-check", order revisions, every sandbox payment outcome, stock release, commission and simulated notices on a complete order, retried jobs that must not repeat their work (idempotency) and a worker restart. Consistency tests read the model files and check that every job type in the BPMN files has a worker (and every worker a job type), that Browse Products is a one-page shop (a dynamic list over `catalogueItems` with a `quantity` field and a `nextStep` choice), and that the payment form accepts a 3-digit CVV.
+`python -m pytest automation/` runs the worker unit tests. They need no cluster: every handler is called with a fake job against a fresh temporary database. The 35 tests cover login, sign-up and password hashing, the shop page and basket, stock checks (partial, empty, sold out, past best-before), stock reservation and "Stock changed, re-check", order revisions, every sandbox payment outcome, the operator alert when payment retries run out, stock release, commission and simulated notices on a complete order, retried jobs that must not repeat their work (idempotency) and a worker restart. Consistency tests read the model files and check that every job type in the BPMN files has a worker (and every worker a job type), that Browse Products is a one-page shop (a dynamic list over `catalogueItems` with a `quantity` field and a `nextStep` choice), and that the payment form accepts a 3-digit CVV.
 
 ### Known limitations
 - Data is held in a local SQLite file (`automation/data/marketplace.db`, not committed). Task 2 replaces it with Django models and Postgres.
