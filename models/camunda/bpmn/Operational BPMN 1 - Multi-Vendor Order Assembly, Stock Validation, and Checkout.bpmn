@@ -339,7 +339,6 @@
   </bpmn:process>
   <bpmn:error id="Error_0pnkihc" name="Auth Failed" errorCode="AUTH_FAILED" />
   <bpmn:error id="Error_1cfac5g" name="Stock Unavailable" errorCode="STOCK_UNAVAILABLE" />
-  <bpmn:error id="Error_0uclrtc" name="Payment Failed" errorCode="PAYMENT_FAILED" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="f1-checkout">
       <bpmndi:BPMNShape id="Participant_0odpotz_di" bpmnElement="participant-f1-checkout" isHorizontal="true">
