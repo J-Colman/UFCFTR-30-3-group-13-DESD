@@ -447,8 +447,8 @@
           "id": "7720ab3f-6def-52f9-a3ca-9c636dedb510",
           "text": "Notify Producers",
           "type": "istar.Task",
-          "x": 3067,
-          "y": 370,
+          "x": 3038,
+          "y": 401,
           "customProperties": {
             "Description": ""
           }
@@ -712,8 +712,8 @@
       "id": "bb8a5e80-88c6-569a-9fbc-98db84c1b47f",
       "text": "Marketplace Operator",
       "type": "istar.Actor",
-      "x": 2429,
-      "y": 1112,
+      "x": 2432,
+      "y": 1111,
       "customProperties": {
         "Description": ""
       },
@@ -734,8 +734,8 @@
       "id": "cb3843ee-3718-50ce-911c-35a95ce5e67c",
       "text": "Organic Certification Body",
       "type": "istar.Actor",
-      "x": 3608,
-      "y": 974,
+      "x": 3643,
+      "y": 981,
       "customProperties": {
         "Description": ""
       },
@@ -976,8 +976,8 @@
       "id": "e3228ddf-70b6-5afb-af19-9657473182c1",
       "text": "Resolve payment outages",
       "type": "istar.Task",
-      "x": 2719,
-      "y": 1075,
+      "x": 2709,
+      "y": 1066,
       "customProperties": {
         "Description": ""
       },
@@ -998,10 +998,10 @@
     },
     {
       "id": "44107914-0f38-5190-9329-5976875a9c83",
-      "text": "BRFN I*Star SR diagram",
+      "text": "",
       "type": "istar.Goal",
-      "x": 3389,
-      "y": 962,
+      "x": 3387,
+      "y": 935,
       "customProperties": {
         "Description": "Strategic Rationale (SR) Model – Local Food Marketplace\n\nThe SR model was built in the piStar tool using the iStar 2.0 notation. It shows why each actor acts as it does: their goals, the tasks that achieve them, the qualities they care about, and how they depend on each other.\n\nActors. Three actors are expanded to show their internal reasoning: Customer, Marketplace Platform and Producer. Four external actors are shown collapsed: Payment Service, Marketplace Operator, Delivery Partner and Organic Certification Body.\n\nCustomer. The main goal, Fresh local food bought, is AND-refined into Build basket, Order placed and Food received. Order paid has two alternatives (OR): enter card details, or retry with another card. Food received also has two alternatives: collect from the producer, or receive home delivery. Qualities such as Convenient shopping, Card data kept secure and Low food miles show how these choices affect the customer.\n\nMarketplace Platform. The main goal, Local orders fulfilled, is refined into Checkout completed (F1), Payment settled (F2), Order confirmed to all parties, Commission recorded and Trusted organic catalogue. Each platform task matches an activity in the BPMN processes (e.g. Check Stock, Reserve Stock, Submit Payment, Release Stock), which links the goal model directly to the operational processes. Payment failure is handled either by retrying after a one-minute back-off or by releasing the reserved stock.\n\nProducer. The main goal, Products sold locally, is achieved by producing food, getting organic certification, listing products, preparing orders within 48 hours, and receiving a weekly payout with a fair 5% commission.\n\nDependencies. Customer and Platform depend on each other for sign-in codes, basket and delivery choices, card tokens and order confirmation. Platform and Producer depend on each other for product listings, order notifications and payouts. The Platform also depends on the Payment Service for payment authorisation, on the Certification Body to verify organic claims, and on the Delivery Partner for home delivery.\n\nLayout. The Platform sits at the top, with the Customer and Producer below it. Each customer and producer task is placed under the platform task it works with, so dependency links are short and easy to follow. Every element also has a short description in piStar's properties panel.",
         "newProperty": ""
@@ -1032,765 +1032,816 @@
       },
       "source": "cb3843ee-3718-50ce-911c-35a95ce5e67c",
       "target": "089446ef-7fc8-5861-85a6-27d1e0cb7481"
+    },
+    {
+      "id": "2806df3a-f9a4-4f07-9c58-e55a50baafe5",
+      "text": "Food incident report",
+      "type": "istar.Resource",
+      "x": 3266,
+      "y": 1078,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "cb3843ee-3718-50ce-911c-35a95ce5e67c",
+      "target": "bb8a5e80-88c6-569a-9fbc-98db84c1b47f"
+    },
+    {
+      "id": "756669bd-79ac-4e3a-9f76-eaded20e7fe3",
+      "text": "Contact produce by phone",
+      "type": "istar.Task",
+      "x": 2549,
+      "y": 845,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "7720ab3f-6def-52f9-a3ca-9c636dedb510",
+      "target": "bb8a5e80-88c6-569a-9fbc-98db84c1b47f"
     }
   ],
   "links": [
     {
-      "id": "8a18a68c-6a95-4969-a61f-8c1eff4640a0",
+      "id": "13b8a126-1903-42f6-ac47-91213c58501b",
+      "type": "istar.DependencyLink",
+      "source": "756669bd-79ac-4e3a-9f76-eaded20e7fe3",
+      "target": "bb8a5e80-88c6-569a-9fbc-98db84c1b47f"
+    },
+    {
+      "id": "0fc2d80a-a1ab-4687-b6f2-da953d68e76d",
+      "type": "istar.DependencyLink",
+      "source": "7720ab3f-6def-52f9-a3ca-9c636dedb510",
+      "target": "756669bd-79ac-4e3a-9f76-eaded20e7fe3"
+    },
+    {
+      "id": "9d55f9de-8aec-4221-a029-3ede92b390e6",
+      "type": "istar.DependencyLink",
+      "source": "2806df3a-f9a4-4f07-9c58-e55a50baafe5",
+      "target": "bb8a5e80-88c6-569a-9fbc-98db84c1b47f"
+    },
+    {
+      "id": "3b57ba6d-8608-454a-a3cb-77410c8a9555",
+      "type": "istar.DependencyLink",
+      "source": "cb3843ee-3718-50ce-911c-35a95ce5e67c",
+      "target": "2806df3a-f9a4-4f07-9c58-e55a50baafe5"
+    },
+    {
+      "id": "973c570e-27c4-4f63-bad0-c7aea45f70b2",
       "type": "istar.DependencyLink",
       "source": "b35ea811-ad87-5f28-8b06-9a5c30346146",
       "target": "089446ef-7fc8-5861-85a6-27d1e0cb7481"
     },
     {
-      "id": "124267c6-ff90-4e51-94ad-880b9f562836",
+      "id": "a8ea780b-608c-49fb-8243-4fa7c1e5bd59",
       "type": "istar.DependencyLink",
       "source": "cb3843ee-3718-50ce-911c-35a95ce5e67c",
       "target": "b35ea811-ad87-5f28-8b06-9a5c30346146"
     },
     {
-      "id": "daf6c65a-bd89-43a7-8793-9e2315803a83",
+      "id": "3534847d-1d4c-4311-9951-9964f2f6f368",
       "type": "istar.DependencyLink",
       "source": "b137adad-5723-5bb8-86b2-de253e4e963f",
       "target": "cb3843ee-3718-50ce-911c-35a95ce5e67c"
     },
     {
-      "id": "5834ad5c-3fe4-4d82-9427-0532e6e56afc",
+      "id": "2f528805-fae2-401b-a6df-6ee5116a7cf6",
       "type": "istar.DependencyLink",
       "source": "089446ef-7fc8-5861-85a6-27d1e0cb7481",
       "target": "b137adad-5723-5bb8-86b2-de253e4e963f"
     },
     {
-      "id": "127e52d7-93a6-4efd-9db0-a57a2e9a347c",
+      "id": "3883bd24-e332-4c0b-a1f0-40136bda20c3",
       "type": "istar.DependencyLink",
       "source": "44107914-0f38-5190-9329-5976875a9c83",
       "target": "cb3843ee-3718-50ce-911c-35a95ce5e67c"
     },
     {
-      "id": "a12ed5cf-daaf-4092-ab38-a42ac971a22a",
+      "id": "fc75eea4-7596-4549-942a-c773412b6c69",
       "type": "istar.DependencyLink",
       "source": "b478b2c6-41f7-553f-a80b-5ed0a8aebf39",
       "target": "44107914-0f38-5190-9329-5976875a9c83"
     },
     {
-      "id": "c319982e-e965-4b9b-ba82-80b294d6885d",
+      "id": "7294ec37-fc0f-44c0-be31-5381cf805ec1",
       "type": "istar.DependencyLink",
       "source": "eb621309-5105-5dbe-bff9-d1f24efab803",
       "target": "382bf136-a433-5673-9af7-e4376e3928e5"
     },
     {
-      "id": "8aea869a-200a-4bcc-a673-75316260445d",
+      "id": "c9a0d4b7-2aed-44d8-9da2-e4a82f76a1ea",
       "type": "istar.DependencyLink",
       "source": "bb8a5e80-88c6-569a-9fbc-98db84c1b47f",
       "target": "eb621309-5105-5dbe-bff9-d1f24efab803"
     },
     {
-      "id": "c6a6fe1c-5d5e-4108-bd31-ce4f384bde88",
+      "id": "f47a880c-c642-48c1-aaf8-6a13ed90c77b",
       "type": "istar.DependencyLink",
       "source": "e3228ddf-70b6-5afb-af19-9657473182c1",
       "target": "bb8a5e80-88c6-569a-9fbc-98db84c1b47f"
     },
     {
-      "id": "bcc0899b-6e31-4c33-8a82-9d338c35c5d6",
+      "id": "27ae8950-fc0f-49c4-b61d-58d75823f5cb",
       "type": "istar.DependencyLink",
       "source": "dd674188-da32-5aa1-9a92-fa3c29dd73f2",
       "target": "e3228ddf-70b6-5afb-af19-9657473182c1"
     },
     {
-      "id": "a94c3964-df71-431b-9b51-23b42e2267e2",
+      "id": "c0b2e048-b7c7-4985-afdf-9326e818774d",
       "type": "istar.DependencyLink",
       "source": "bdabc230-7603-5d3b-946c-e773280ad93e",
       "target": "e38c13a5-52c6-567d-a87f-8a4fcc3ee259"
     },
     {
-      "id": "c2e61268-b176-49c4-9df3-8759570e76d2",
+      "id": "47a5a5a5-d5d0-402b-a308-6d44469c5f0c",
       "type": "istar.DependencyLink",
       "source": "ec600875-6305-509a-bb02-3baedcdf7700",
       "target": "bdabc230-7603-5d3b-946c-e773280ad93e"
     },
     {
-      "id": "d0e3dc2f-4e58-421f-a60b-6299ded3ab5d",
+      "id": "74e13b8e-3579-4c77-83d7-f56371410385",
       "type": "istar.DependencyLink",
       "source": "f51c15f1-a189-5a0a-a090-50767dcbdf2a",
       "target": "ec600875-6305-509a-bb02-3baedcdf7700"
     },
     {
-      "id": "7fe65bbb-11f4-4bea-863f-58249af87c81",
+      "id": "266f8289-fbf2-420a-b353-6c17c17996ca",
       "type": "istar.DependencyLink",
       "source": "ff8e35d2-5a11-54f1-ab0b-4e1383bc9f2b",
       "target": "f51c15f1-a189-5a0a-a090-50767dcbdf2a"
     },
     {
-      "id": "8b9330da-7f4a-433e-8486-ff405f51c986",
+      "id": "34600824-514b-4b4b-b6b1-77a49dbbfe46",
       "type": "istar.DependencyLink",
       "source": "e302a3c8-221d-5654-a973-5c3bf84d3ff2",
       "target": "ec600875-6305-509a-bb02-3baedcdf7700"
     },
     {
-      "id": "b49cc2f0-5eab-4c51-93ef-4eb60e9b3912",
+      "id": "e7d7fa23-7e97-4f38-9ad9-066cb5ea3eae",
       "type": "istar.DependencyLink",
       "source": "e38c13a5-52c6-567d-a87f-8a4fcc3ee259",
       "target": "e302a3c8-221d-5654-a973-5c3bf84d3ff2"
     },
     {
-      "id": "e7a0ee53-bf3c-4eed-8859-f34b1d7dd401",
+      "id": "cf2fbd56-9056-47f5-9efe-5f16563d4a94",
       "type": "istar.DependencyLink",
       "source": "7214bd8b-d8f7-5acb-93e1-44db2e91849d",
       "target": "f8d3aa4a-1eb1-5f17-b8a9-817029210257"
     },
     {
-      "id": "e3c88b5b-9611-4673-9ed4-c0f1a959e059",
+      "id": "ec11cb36-a35d-488f-b03c-f98640369eb5",
       "type": "istar.DependencyLink",
       "source": "25e71f14-1602-5060-8b90-5c0e6a6b34dc",
       "target": "7214bd8b-d8f7-5acb-93e1-44db2e91849d"
     },
     {
-      "id": "14e31fc8-7283-452d-9cb8-942b7fc3847b",
+      "id": "a3aa9d25-5b7b-4249-8323-f4c8481c32c8",
       "type": "istar.DependencyLink",
       "source": "b9376f8d-36d6-57f6-930f-ad52d7ab47a6",
       "target": "f8d3aa4a-1eb1-5f17-b8a9-817029210257"
     },
     {
-      "id": "cb671f9f-29b2-487b-be7c-5aebdbd808b1",
+      "id": "210ffa2c-ac7a-4b53-a0fc-8f1f993eef17",
       "type": "istar.DependencyLink",
       "source": "92c96023-5063-5397-9bcf-41cf9367c044",
       "target": "b9376f8d-36d6-57f6-930f-ad52d7ab47a6"
     },
     {
-      "id": "5152a7a6-2972-4239-a405-8f5d69e60fe7",
+      "id": "08647a29-39ca-4d47-a907-dc015732e1fd",
       "type": "istar.DependencyLink",
       "source": "beb6147b-b87b-53ff-ae80-9b194278a3c8",
       "target": "b7a451ed-7549-5856-9045-ee9a501f3d75"
     },
     {
-      "id": "488491f8-809f-460f-8b40-4b55c1f93a70",
+      "id": "8f9e6cee-af99-449c-8a90-82d5b910ddfb",
       "type": "istar.DependencyLink",
       "source": "bb69446f-2d20-5301-8b7e-33bde60faea6",
       "target": "beb6147b-b87b-53ff-ae80-9b194278a3c8"
     },
     {
-      "id": "2dcb0452-a8cb-4ae6-8515-6288ffe39b7f",
+      "id": "f6976c43-099a-420a-8864-5180f5432c1b",
       "type": "istar.DependencyLink",
       "source": "6b56a5fb-688d-54ce-89d7-6445fd030220",
       "target": "886f5a15-acc6-5b3e-852c-5515d561ce2f"
     },
     {
-      "id": "2302e592-d06c-4696-8bac-f18156f468d2",
+      "id": "73d06975-b84a-4c0e-ad2f-5341f740ed27",
       "type": "istar.DependencyLink",
       "source": "cfcf0680-145e-571c-8cf5-06952e4980c8",
       "target": "6b56a5fb-688d-54ce-89d7-6445fd030220"
     },
     {
-      "id": "bce1d35e-41c3-4a11-b5e3-372fe3bf3194",
+      "id": "dcc717c2-fea3-46bd-aafc-738892334e6f",
       "type": "istar.DependencyLink",
       "source": "2b71d844-ce65-589e-be32-049514695a1a",
       "target": "382bf136-a433-5673-9af7-e4376e3928e5"
     },
     {
-      "id": "228d32f5-58c0-4068-b564-cbb5fceee55e",
+      "id": "09230a80-754c-4cd9-9870-b6c337b06234",
       "type": "istar.DependencyLink",
       "source": "cfcf0680-145e-571c-8cf5-06952e4980c8",
       "target": "2b71d844-ce65-589e-be32-049514695a1a"
     },
     {
-      "id": "f68345e3-c0d5-428e-86d7-c9d7e5324d99",
+      "id": "4a2c045a-6f27-40e7-8612-b5348f7f11e8",
       "type": "istar.DependencyLink",
       "source": "24603168-6285-583f-97d6-89b17d7124b1",
       "target": "7720ab3f-6def-52f9-a3ca-9c636dedb510"
     },
     {
-      "id": "7836e0a7-658d-4c9b-988e-394613f2b17d",
+      "id": "cc4089a2-f2de-463a-bb61-792607244f89",
       "type": "istar.DependencyLink",
       "source": "25e71f14-1602-5060-8b90-5c0e6a6b34dc",
       "target": "24603168-6285-583f-97d6-89b17d7124b1"
     },
     {
-      "id": "2295ce61-d371-40d2-93ff-2214bd9f3a8e",
+      "id": "9d7367f2-8798-4afa-aa25-e173373a86b6",
       "type": "istar.DependencyLink",
       "source": "d4fe6164-ffa7-5970-8183-ca2b69209749",
       "target": "25e71f14-1602-5060-8b90-5c0e6a6b34dc"
     },
     {
-      "id": "37d5dbbe-382d-4e82-8ee5-92f435663582",
+      "id": "6a8636f8-ed4e-4933-9592-5f9ad9ebae7d",
       "type": "istar.DependencyLink",
       "source": "7720ab3f-6def-52f9-a3ca-9c636dedb510",
       "target": "d4fe6164-ffa7-5970-8183-ca2b69209749"
     },
     {
-      "id": "08990c8c-ba01-4bf5-ad0f-a434f71a8be3",
+      "id": "b882a4be-adbd-4926-97d0-a6eab50ded94",
       "type": "istar.DependencyLink",
       "source": "66d9f5f9-c502-5159-8724-67775518d969",
       "target": "22cb6fd5-6632-541c-aa01-d3a0788e4d06"
     },
     {
-      "id": "79cd2ba7-0e4c-4e36-adb2-2c582c714bfe",
+      "id": "10c4bf2f-ce21-4676-aaee-1859b6b0c872",
       "type": "istar.DependencyLink",
       "source": "b478b2c6-41f7-553f-a80b-5ed0a8aebf39",
       "target": "66d9f5f9-c502-5159-8724-67775518d969"
     },
     {
-      "id": "4d32a070-5317-4eea-90e5-b9804640f123",
+      "id": "b35bb1f1-ac1c-4036-8e22-5e721a195016",
       "type": "istar.DependencyLink",
       "source": "79f1caff-c646-561e-bae1-a172e4d713b6",
       "target": "1a631a2f-bb09-5896-b749-586ab91debef"
     },
     {
-      "id": "a20d449e-190c-419c-a9ad-1c5b18f54e12",
+      "id": "707084c2-da64-4d49-bca6-ab9373cd7c75",
       "type": "istar.DependencyLink",
       "source": "3fac6be0-ee6f-5ec6-8558-11683039d60a",
       "target": "79f1caff-c646-561e-bae1-a172e4d713b6"
     },
     {
-      "id": "f7c1d010-ec48-445e-b41a-e5bd562b2f08",
+      "id": "c5b2818f-d884-49a1-a062-756100955285",
       "type": "istar.DependencyLink",
       "source": "2f67efed-dab7-5c24-ab1b-ffd587555ea2",
       "target": "df603674-9c91-5d11-a686-2865ded7a169"
     },
     {
-      "id": "9e078f9f-017f-4c71-a491-625be200602c",
+      "id": "18710211-8bfa-4331-b3aa-d16b0ceb9043",
       "type": "istar.DependencyLink",
       "source": "c603c224-15ee-5b32-af2d-7ae7ad1767d6",
       "target": "2f67efed-dab7-5c24-ab1b-ffd587555ea2"
     },
     {
-      "id": "c444a81f-029e-4de9-9d91-40301ca24834",
+      "id": "2f42512b-a5f1-48d0-ba13-a0ede85b9d2c",
       "type": "istar.DependencyLink",
       "source": "01bd1d80-4837-5b05-a34a-6dd3a0d85f0a",
       "target": "c603c224-15ee-5b32-af2d-7ae7ad1767d6"
     },
     {
-      "id": "86f779f7-1e9b-407f-86fb-ddcf59df4809",
+      "id": "89c9bfc1-34ae-4afd-aef4-672c8c5b6ce6",
       "type": "istar.DependencyLink",
       "source": "e38c13a5-52c6-567d-a87f-8a4fcc3ee259",
       "target": "01bd1d80-4837-5b05-a34a-6dd3a0d85f0a"
     },
     {
-      "id": "84c23cca-731f-4435-90be-5ee44924485c",
+      "id": "4850a1f3-1a0c-47e7-8883-df896d349a2b",
       "type": "istar.DependencyLink",
       "source": "66ed51bd-badb-5116-9fa1-10abfc7e8078",
       "target": "3578ebf5-d328-50c1-a0de-d4ae57041239"
     },
     {
-      "id": "3a9f7970-3b8d-45d0-a8e9-c43d487f961c",
+      "id": "31643bd7-37dd-472e-8aba-7dd7d052c00a",
       "type": "istar.DependencyLink",
       "source": "bb0de7d2-1952-5149-afea-0c0a9e539aa8",
       "target": "66ed51bd-badb-5116-9fa1-10abfc7e8078"
     },
     {
-      "id": "dea4cb65-5b3d-4bf5-a8a3-b55db8d597b6",
+      "id": "8576805a-e310-4e5f-a1d5-b8bc4c6698e9",
       "type": "istar.DependencyLink",
       "source": "3914cff9-d3e6-5c39-b52d-7a355e29dbb5",
       "target": "d9bdd2c6-52c3-5c7e-ac57-c72f68acfc93"
     },
     {
-      "id": "4cc007f4-92f1-4b8a-8a41-d3541814078d",
+      "id": "ae4b1f4a-e6e9-4919-a7b8-c8aab3259674",
       "type": "istar.DependencyLink",
       "source": "4a4314bf-c4b3-5ed3-9c93-50b0323ebc66",
       "target": "3914cff9-d3e6-5c39-b52d-7a355e29dbb5"
     },
     {
-      "id": "5c27761a-0a0a-4980-83ef-a4b7ceed6e43",
+      "id": "39060c1e-f619-4a80-86aa-f81dbaa3e513",
       "type": "istar.DependencyLink",
       "source": "dfe4571f-0fe9-5efe-a281-d6c6c7e647cd",
       "target": "ed11f311-4d3e-5479-9df5-98e5b0346c51"
     },
     {
-      "id": "de3f5f1f-df71-49a9-8c51-0075db400c19",
+      "id": "21bb2de4-7a7a-4849-a41b-8ca3fbe07181",
       "type": "istar.DependencyLink",
       "source": "f8d410ad-0779-5d61-8f1d-e78637970b38",
       "target": "dfe4571f-0fe9-5efe-a281-d6c6c7e647cd"
     },
     {
-      "id": "17c280ba-2c44-43da-a78f-3a226eb63e53",
+      "id": "f49c9e02-b940-4f60-901b-58bf3e03fcf8",
       "type": "istar.DependencyLink",
       "source": "99e27886-eb3b-5c6c-a756-6f4c780e6000",
       "target": "60148816-82e6-55e3-af77-a1cd84c32d7f"
     },
     {
-      "id": "478c9882-bd0f-44f0-ae49-3bb20949107b",
+      "id": "bc49e096-a087-4fee-b5be-0e75dd853a19",
       "type": "istar.DependencyLink",
       "source": "ed11f311-4d3e-5479-9df5-98e5b0346c51",
       "target": "99e27886-eb3b-5c6c-a756-6f4c780e6000"
     },
     {
-      "id": "5d431b57-9b93-4dde-8cc4-631da52b30e1",
+      "id": "67cfb34d-e2b8-410f-a340-bfb177f24864",
       "type": "istar.DependencyLink",
       "source": "165f5624-7bfe-57e7-9e0d-0f4bdf7325ad",
       "target": "9fd702e1-5ed8-5d96-b571-48e6109e0f9a"
     },
     {
-      "id": "6ab1d811-6dfa-4a30-8ce6-ef6ce185de68",
+      "id": "58d8743b-7d0a-4696-85dc-350a1c7c5fdf",
       "type": "istar.DependencyLink",
       "source": "ed11f311-4d3e-5479-9df5-98e5b0346c51",
       "target": "165f5624-7bfe-57e7-9e0d-0f4bdf7325ad"
     },
     {
-      "id": "ce80459d-8ee1-4176-950c-58136a3ec876",
+      "id": "a387dbc5-0dcb-4545-be14-4d06e34270c8",
       "type": "istar.AndRefinementLink",
       "source": "8d750fc0-9d21-5237-89de-d6199e69d44b",
       "target": "f9a98443-aa61-52be-ae23-539d1f375b19"
     },
     {
-      "id": "48568702-95ed-4799-896a-1eda8b100713",
+      "id": "07133469-d517-4ccf-afe2-5a53bf175917",
       "type": "istar.AndRefinementLink",
       "source": "d9bdd2c6-52c3-5c7e-ac57-c72f68acfc93",
       "target": "f9a98443-aa61-52be-ae23-539d1f375b19"
     },
     {
-      "id": "fc7cb126-90f6-4bbb-a44e-935648db5a24",
+      "id": "c2c81dd5-ddff-4254-9180-7adac16a7662",
       "type": "istar.OrRefinementLink",
       "source": "c603c224-15ee-5b32-af2d-7ae7ad1767d6",
       "target": "846f5d11-b924-5f32-a262-c490ec4acbbd"
     },
     {
-      "id": "01006109-f960-48a0-8f2f-792b387f3bd0",
+      "id": "e60a8a2d-143c-4c18-b898-83e38414b260",
       "type": "istar.OrRefinementLink",
       "source": "974c91fc-25a6-5dff-ba91-28f92122a183",
       "target": "846f5d11-b924-5f32-a262-c490ec4acbbd"
     },
     {
-      "id": "052f5d23-54c9-417b-8fa7-806ebd2e74ae",
+      "id": "907efea1-21de-4adb-a08d-0f9528a16ec1",
       "type": "istar.AndRefinementLink",
       "source": "3578ebf5-d328-50c1-a0de-d4ae57041239",
       "target": "d5e26c31-3aba-5bc4-8a00-1e954358fdf7"
     },
     {
-      "id": "cbfc7cf9-ff2e-4e74-ab45-1952a3f6bd96",
+      "id": "0ec2f187-123c-41ea-8996-2ab6292b20fa",
       "type": "istar.AndRefinementLink",
       "source": "39233206-9360-59f2-a307-5ece1205201c",
       "target": "d5e26c31-3aba-5bc4-8a00-1e954358fdf7"
     },
     {
-      "id": "89d002f6-b6be-47ad-90c3-f07b1ba5f96f",
+      "id": "dee3fdba-bdc7-4ebe-b56f-4f92bae91ca1",
       "type": "istar.AndRefinementLink",
       "source": "ed11f311-4d3e-5479-9df5-98e5b0346c51",
       "target": "d5e26c31-3aba-5bc4-8a00-1e954358fdf7"
     },
     {
-      "id": "2f69b1f5-5451-4883-8a35-958bf165be14",
+      "id": "a81c9db8-c832-4784-b45d-890afa2ff7d3",
       "type": "istar.AndRefinementLink",
       "source": "846f5d11-b924-5f32-a262-c490ec4acbbd",
       "target": "d5e26c31-3aba-5bc4-8a00-1e954358fdf7"
     },
     {
-      "id": "2d072461-2731-47b5-a509-7c7b5b2a9fb4",
+      "id": "4477f4cf-b606-431f-ad9c-5108196a934e",
       "type": "istar.OrRefinementLink",
       "source": "248c2496-8e80-53b6-b63b-7349c4d1c5a8",
       "target": "8df212ca-81f8-5f9c-bfbd-561a3855a359"
     },
     {
-      "id": "8deee62f-3895-448a-a2db-526f919d25ca",
+      "id": "ff223b4a-58de-446f-ad23-41109f05a13c",
       "type": "istar.OrRefinementLink",
       "source": "92c96023-5063-5397-9bcf-41cf9367c044",
       "target": "8df212ca-81f8-5f9c-bfbd-561a3855a359"
     },
     {
-      "id": "04384208-4abf-43b8-9228-1c88f26de4f4",
+      "id": "d87b26d4-a849-4356-9bfb-4b10fdba1e54",
       "type": "istar.AndRefinementLink",
       "source": "f9a98443-aa61-52be-ae23-539d1f375b19",
       "target": "d218884c-1121-5bf7-8d03-65a41e4f191d"
     },
     {
-      "id": "c1cd05a8-5d2c-4b1f-9403-0077b06e0e5c",
+      "id": "d4de9145-5661-477b-9e22-9dacbb37868e",
       "type": "istar.AndRefinementLink",
       "source": "d5e26c31-3aba-5bc4-8a00-1e954358fdf7",
       "target": "d218884c-1121-5bf7-8d03-65a41e4f191d"
     },
     {
-      "id": "c57b0d9c-9bb4-4013-8b15-f72300ef8513",
+      "id": "ded460fa-2070-407b-a9c2-52f920ec7e40",
       "type": "istar.AndRefinementLink",
       "source": "8df212ca-81f8-5f9c-bfbd-561a3855a359",
       "target": "d218884c-1121-5bf7-8d03-65a41e4f191d"
     },
     {
-      "id": "14620eac-fea6-478c-b972-c3b6a4805ee6",
+      "id": "a1f95a2d-e673-498c-8838-dbf85295083f",
       "type": "istar.ContributionLink",
       "source": "ed11f311-4d3e-5479-9df5-98e5b0346c51",
       "target": "467575e2-7d9a-58bd-84e6-3d2fb386c4fa",
       "label": "help"
     },
     {
-      "id": "8e6673ef-7080-44bd-b545-37d4c8d57418",
+      "id": "6cb427d4-4ead-4d80-992c-a80f70a18ce1",
       "type": "istar.ContributionLink",
       "source": "3578ebf5-d328-50c1-a0de-d4ae57041239",
       "target": "467575e2-7d9a-58bd-84e6-3d2fb386c4fa",
       "label": "hurt"
     },
     {
-      "id": "acbe9a8d-04b3-4b74-994f-41dd063742ee",
+      "id": "99a4437c-8d14-4bf1-8656-3636fd0c82e5",
       "type": "istar.ContributionLink",
       "source": "974c91fc-25a6-5dff-ba91-28f92122a183",
       "target": "467575e2-7d9a-58bd-84e6-3d2fb386c4fa",
       "label": "help"
     },
     {
-      "id": "fa79ce37-cb53-4755-a826-f47a79a751b2",
+      "id": "ee0647b4-acee-4d58-b5c3-0f568249e33c",
       "type": "istar.ContributionLink",
       "source": "3fac6be0-ee6f-5ec6-8558-11683039d60a",
       "target": "467575e2-7d9a-58bd-84e6-3d2fb386c4fa",
       "label": "help"
     },
     {
-      "id": "0c10f63f-74a3-453c-9ce2-73edaedabeca",
+      "id": "0ac897fe-3635-4f75-8e02-b147ad99d0e0",
       "type": "istar.ContributionLink",
       "source": "c603c224-15ee-5b32-af2d-7ae7ad1767d6",
       "target": "2716c4dc-484f-56e6-b884-54c11de1e38a",
       "label": "make"
     },
     {
-      "id": "d4954489-cd0a-44c9-924f-bd005d7ca78c",
+      "id": "413058bd-30a1-49b7-b64e-09797ff3d4ac",
       "type": "istar.ContributionLink",
       "source": "248c2496-8e80-53b6-b63b-7349c4d1c5a8",
       "target": "bed26854-ca14-518f-a913-d7ed011b4d65",
       "label": "help"
     },
     {
-      "id": "e5d7ad7a-c7a8-43b8-b369-d37414e7d02e",
+      "id": "41262cfa-c43b-4312-968a-2c31f44947eb",
       "type": "istar.ContributionLink",
       "source": "92c96023-5063-5397-9bcf-41cf9367c044",
       "target": "bed26854-ca14-518f-a913-d7ed011b4d65",
       "label": "hurt"
     },
     {
-      "id": "0d901f3f-1998-418f-80b5-f188f7ccb080",
+      "id": "0b7b78dd-33d3-402f-9b94-625702bb7934",
       "type": "istar.QualificationLink",
       "source": "bb69446f-2d20-5301-8b7e-33bde60faea6",
       "target": "8df212ca-81f8-5f9c-bfbd-561a3855a359"
     },
     {
-      "id": "eb2031d5-f574-4f1e-90b5-26af064f7ed5",
+      "id": "6f683fb4-0c36-4f15-98e9-4a601f5ac78b",
       "type": "istar.AndRefinementLink",
       "source": "b478b2c6-41f7-553f-a80b-5ed0a8aebf39",
       "target": "ed14526f-1077-5e16-ac51-a8405b146015"
     },
     {
-      "id": "cd459105-b197-4e7f-bf28-9246d2ff931e",
+      "id": "8342089a-3706-4eca-98b6-b20d2b9d9218",
       "type": "istar.OrRefinementLink",
       "source": "b39bd0b9-06c7-5bf4-81f6-eb13c01a3b30",
       "target": "d201aa4b-fbc2-5390-9321-9d2acc4fa21d"
     },
     {
-      "id": "f54e3894-a3ab-4934-b973-e9b22af9a892",
+      "id": "7d31926c-b74f-4042-8d22-3dc23124f434",
       "type": "istar.OrRefinementLink",
       "source": "bb0de7d2-1952-5149-afea-0c0a9e539aa8",
       "target": "d201aa4b-fbc2-5390-9321-9d2acc4fa21d"
     },
     {
-      "id": "b9ce0923-aa3d-4053-b7d7-2a87f8d91070",
+      "id": "9c90c6f3-bf6b-4cda-bdfb-09e822e63339",
       "type": "istar.AndRefinementLink",
       "source": "4a4314bf-c4b3-5ed3-9c93-50b0323ebc66",
       "target": "912ad345-4a6a-5685-8cf0-389b315c27c3"
     },
     {
-      "id": "b74b605e-86fb-456b-b854-012e5e0e24f4",
+      "id": "ae9c4e48-98a2-4453-b518-66285ebe286f",
       "type": "istar.AndRefinementLink",
       "source": "12a8df38-727c-5601-a3e2-31a0c64df586",
       "target": "912ad345-4a6a-5685-8cf0-389b315c27c3"
     },
     {
-      "id": "6b2998b4-ffe0-435a-ab43-f95ad2ab223a",
+      "id": "2ddd2cda-3736-41a6-9a01-2a1c2b62963c",
       "type": "istar.AndRefinementLink",
       "source": "cee2bf2b-64b8-5633-b173-4a4c28a06d5b",
       "target": "b6d6b746-3602-5cc6-87ce-8f161c7afc5d"
     },
     {
-      "id": "1783f616-b82e-4dc0-9418-60ffb75fddd1",
+      "id": "8c1cf898-3ead-4362-850d-faac5ccf5b16",
       "type": "istar.AndRefinementLink",
       "source": "4d8d1847-d767-55d8-8390-b4128a43f414",
       "target": "b6d6b746-3602-5cc6-87ce-8f161c7afc5d"
     },
     {
-      "id": "b3fc54b1-8ea7-4573-9f3a-62c6980317bf",
+      "id": "2613f5c5-fa29-493d-959d-c7beedaaf3d1",
       "type": "istar.AndRefinementLink",
       "source": "f8d410ad-0779-5d61-8f1d-e78637970b38",
       "target": "e2c43c3b-8530-5aed-8dc0-0ffafb7b5236"
     },
     {
-      "id": "42613db4-c8d7-426f-be79-b1faf9875b77",
+      "id": "cdfd6533-c7b0-454b-a3a9-53f39eaa2d6c",
       "type": "istar.AndRefinementLink",
       "source": "6ef2b1f7-4361-5da4-833c-1a71aab05826",
       "target": "e2c43c3b-8530-5aed-8dc0-0ffafb7b5236"
     },
     {
-      "id": "90b31c68-096d-4377-9169-850d2a553cc5",
+      "id": "c265b34e-7f26-4595-a87f-a417ace73eea",
       "type": "istar.AndRefinementLink",
       "source": "29109ac9-2d10-5a74-9fd7-83b52e45cae6",
       "target": "e2c43c3b-8530-5aed-8dc0-0ffafb7b5236"
     },
     {
-      "id": "8c7a6796-db00-4345-8ecc-dac4adf6f735",
+      "id": "f8d2509c-46b9-40c5-a386-4845edde9f3b",
       "type": "istar.AndRefinementLink",
       "source": "d201aa4b-fbc2-5390-9321-9d2acc4fa21d",
       "target": "9fd702e1-5ed8-5d96-b571-48e6109e0f9a"
     },
     {
-      "id": "831056e0-f942-42b0-9918-881c5c1d22e8",
+      "id": "5193d7cb-e801-4552-a342-77aa810f9a87",
       "type": "istar.AndRefinementLink",
       "source": "912ad345-4a6a-5685-8cf0-389b315c27c3",
       "target": "9fd702e1-5ed8-5d96-b571-48e6109e0f9a"
     },
     {
-      "id": "e61bd604-cc7a-4da0-aef4-3eb78a7962bc",
+      "id": "d8380c3b-1663-446d-bcdc-417d7bb8ed50",
       "type": "istar.AndRefinementLink",
       "source": "b6d6b746-3602-5cc6-87ce-8f161c7afc5d",
       "target": "9fd702e1-5ed8-5d96-b571-48e6109e0f9a"
     },
     {
-      "id": "53fcb420-a7fe-4eba-bb2d-d0f5c1385d91",
+      "id": "26fdc36c-3a64-4183-a6fb-f9e0b6fb4004",
       "type": "istar.AndRefinementLink",
       "source": "e2c43c3b-8530-5aed-8dc0-0ffafb7b5236",
       "target": "9fd702e1-5ed8-5d96-b571-48e6109e0f9a"
     },
     {
-      "id": "a68e03fd-49d1-426a-9825-eed1f8b081cc",
+      "id": "ac0cd71e-2233-4e46-9eef-63f06ae58226",
       "type": "istar.OrRefinementLink",
       "source": "ff8e35d2-5a11-54f1-ab0b-4e1383bc9f2b",
       "target": "4f611113-5fee-5358-8918-e38118496e7c"
     },
     {
-      "id": "ccc31ebc-f857-4a3e-8cc2-7038439d18aa",
+      "id": "f507e8d4-1632-43f8-9afd-9b65bb338a60",
       "type": "istar.OrRefinementLink",
       "source": "dd674188-da32-5aa1-9a92-fa3c29dd73f2",
       "target": "4f611113-5fee-5358-8918-e38118496e7c"
     },
     {
-      "id": "4d07fab9-e43b-48d8-973f-a2ca1d0d168b",
+      "id": "b14e445f-37ff-47a7-9556-4cb558bd9bf9",
       "type": "istar.AndRefinementLink",
       "source": "e38c13a5-52c6-567d-a87f-8a4fcc3ee259",
       "target": "bd67b917-78a0-59e2-b7ba-e432fe34140e"
     },
     {
-      "id": "0a8509dd-c25a-4bce-acee-c6d56f339877",
+      "id": "ce32e19d-2b30-483d-8c85-8e18a2b9e67b",
       "type": "istar.AndRefinementLink",
       "source": "4f611113-5fee-5358-8918-e38118496e7c",
       "target": "bd67b917-78a0-59e2-b7ba-e432fe34140e"
     },
     {
-      "id": "c00115a1-6146-492f-af8d-047c56b8d5b6",
+      "id": "a9e0079b-3fdd-4bc6-bb7d-d3843e7f5816",
       "type": "istar.AndRefinementLink",
       "source": "8f707b73-ebcb-55b6-8496-b867171f9707",
       "target": "bd67b917-78a0-59e2-b7ba-e432fe34140e"
     },
     {
-      "id": "689d0246-f34b-4d1d-a492-9fafff876412",
+      "id": "2c1980af-10da-4518-b86b-707b1d7f96c6",
       "type": "istar.AndRefinementLink",
       "source": "60148816-82e6-55e3-af77-a1cd84c32d7f",
       "target": "b44ccd11-659b-5b43-bbd5-00a1ec11d32e"
     },
     {
-      "id": "d1f1f8b7-ecd3-45d1-8141-7bfd819b5b04",
+      "id": "94b03b0e-908c-4c0c-9228-126f7d9e40d2",
       "type": "istar.AndRefinementLink",
       "source": "7720ab3f-6def-52f9-a3ca-9c636dedb510",
       "target": "b44ccd11-659b-5b43-bbd5-00a1ec11d32e"
     },
     {
-      "id": "a1945631-57c4-48c5-bf5d-7efd4f1527e2",
+      "id": "c43ddf40-ffbb-453c-8854-b4c7f6a067b7",
       "type": "istar.AndRefinementLink",
       "source": "1b7bbe0d-b17d-5aea-a56d-7eb790f4b7d8",
       "target": "a76e7d77-0438-5efe-bfc6-dde2325df339"
     },
     {
-      "id": "27232244-3022-4470-be41-586dbbd43c25",
+      "id": "048a0057-f852-48af-adf0-aa91b47d9629",
       "type": "istar.AndRefinementLink",
       "source": "382bf136-a433-5673-9af7-e4376e3928e5",
       "target": "a76e7d77-0438-5efe-bfc6-dde2325df339"
     },
     {
-      "id": "a75bf82f-b9ca-4579-bd89-1d6733e69b67",
+      "id": "e1e9fded-dda6-4955-ab2e-820b11ca6806",
       "type": "istar.AndRefinementLink",
       "source": "ed14526f-1077-5e16-ac51-a8405b146015",
       "target": "9641c6e2-d26c-5e55-b229-e10f661112c1"
     },
     {
-      "id": "28c16d63-99a1-4c5d-a52e-a18b604bb9b5",
+      "id": "1b6d0b19-712e-417d-bea7-2fc71c40d540",
       "type": "istar.AndRefinementLink",
       "source": "9fd702e1-5ed8-5d96-b571-48e6109e0f9a",
       "target": "9641c6e2-d26c-5e55-b229-e10f661112c1"
     },
     {
-      "id": "7d8a12cd-1f1b-43d0-aa6b-bc47a8065141",
+      "id": "a576ab19-815b-41f0-9162-e625ec457b20",
       "type": "istar.AndRefinementLink",
       "source": "bd67b917-78a0-59e2-b7ba-e432fe34140e",
       "target": "9641c6e2-d26c-5e55-b229-e10f661112c1"
     },
     {
-      "id": "fa268158-0b6e-4c30-879a-716373354bf2",
+      "id": "e747b3ef-0ea0-4847-b01d-ff824571ac7b",
       "type": "istar.AndRefinementLink",
       "source": "b44ccd11-659b-5b43-bbd5-00a1ec11d32e",
       "target": "9641c6e2-d26c-5e55-b229-e10f661112c1"
     },
     {
-      "id": "6d739319-af95-4055-9fec-0b7767376288",
+      "id": "e8745a1e-d031-4389-909e-96f44336b172",
       "type": "istar.AndRefinementLink",
       "source": "a76e7d77-0438-5efe-bfc6-dde2325df339",
       "target": "9641c6e2-d26c-5e55-b229-e10f661112c1"
     },
     {
-      "id": "b96482c7-5379-4ceb-9817-229527c31ba5",
+      "id": "10d41191-97d7-436f-832f-cad2466c52ec",
       "type": "istar.NeededByLink",
       "source": "ef3bf1ca-68fc-5875-9993-17efd7129d0c",
       "target": "4d8d1847-d767-55d8-8390-b4128a43f414"
     },
     {
-      "id": "23c4073d-b58c-4b2c-8980-c690171513f7",
+      "id": "689caead-925d-4ded-918d-d8ddb60c94bd",
       "type": "istar.NeededByLink",
       "source": "2b49774c-e68b-51ef-9205-3f8cf7a62656",
       "target": "4a4314bf-c4b3-5ed3-9c93-50b0323ebc66"
     },
     {
-      "id": "45da4d65-2888-486b-9abf-25a4f736b166",
+      "id": "85326472-a6f5-4228-a0dd-1c91a396a6c1",
       "type": "istar.ContributionLink",
       "source": "b39bd0b9-06c7-5bf4-81f6-eb13c01a3b30",
       "target": "1a631a2f-bb09-5896-b749-586ab91debef",
       "label": "help"
     },
     {
-      "id": "773c2fee-011c-4880-b541-0c6e5d49366f",
+      "id": "3130dfa6-b01c-43e9-9a49-cba1bb123388",
       "type": "istar.ContributionLink",
       "source": "bb0de7d2-1952-5149-afea-0c0a9e539aa8",
       "target": "1a631a2f-bb09-5896-b749-586ab91debef",
       "label": "hurt"
     },
     {
-      "id": "6050ddfd-6518-402f-80f4-ac5e2c7af59c",
+      "id": "abf075ef-8e62-41b9-b9af-d209f337c815",
       "type": "istar.ContributionLink",
       "source": "f8d410ad-0779-5d61-8f1d-e78637970b38",
       "target": "1a631a2f-bb09-5896-b749-586ab91debef",
       "label": "help"
     },
     {
-      "id": "d72def78-68ae-425b-9ad0-cb419de5e43d",
+      "id": "10804d47-2d40-4ddf-b17b-0770bd56121d",
       "type": "istar.ContributionLink",
       "source": "4a4314bf-c4b3-5ed3-9c93-50b0323ebc66",
       "target": "7f1e8638-5bac-509d-98f0-417002910cac",
       "label": "help"
     },
     {
-      "id": "b334dae1-b4b1-4fd4-b408-5502da4d1dd7",
+      "id": "96df8089-8aa2-4d0a-b4e5-9143beb5d66a",
       "type": "istar.ContributionLink",
       "source": "6ef2b1f7-4361-5da4-833c-1a71aab05826",
       "target": "7f1e8638-5bac-509d-98f0-417002910cac",
       "label": "make"
     },
     {
-      "id": "ea3b174e-2ce6-44f5-a4a4-d2441aaca8fc",
+      "id": "a87c41d4-3b18-46b0-8846-49efd7db3450",
       "type": "istar.ContributionLink",
       "source": "dd674188-da32-5aa1-9a92-fa3c29dd73f2",
       "target": "7f1e8638-5bac-509d-98f0-417002910cac",
       "label": "help"
     },
     {
-      "id": "c00d700c-c07a-47ea-a10b-74c8ff729c96",
+      "id": "2a750862-3e74-4bc5-b4c0-767b0cf6d9ad",
       "type": "istar.ContributionLink",
       "source": "4d8d1847-d767-55d8-8390-b4128a43f414",
       "target": "0511218b-a0ca-5f75-b551-4cc79cfe49ef",
       "label": "help"
     },
     {
-      "id": "f5c42b71-e45a-49ec-9780-ebea7601a125",
+      "id": "cbd5ac70-9060-4ff0-a951-7986ea94f70e",
       "type": "istar.ContributionLink",
       "source": "e38c13a5-52c6-567d-a87f-8a4fcc3ee259",
       "target": "df603674-9c91-5d11-a686-2865ded7a169",
       "label": "help"
     },
     {
-      "id": "ef22ee40-22b2-4435-820a-efa0969cfbd6",
+      "id": "1d540f23-84e4-4e3f-b82a-0f41fd169309",
       "type": "istar.ContributionLink",
       "source": "bb0de7d2-1952-5149-afea-0c0a9e539aa8",
       "target": "df603674-9c91-5d11-a686-2865ded7a169",
       "label": "help"
     },
     {
-      "id": "b7a94be2-6ff3-41f3-a725-6e3ecc6f7316",
+      "id": "87548700-c58b-4ad8-a346-463cfe3ad1eb",
       "type": "istar.ContributionLink",
       "source": "ff8e35d2-5a11-54f1-ab0b-4e1383bc9f2b",
       "target": "110a2afe-d884-52a8-9567-d7a5ef9e8325",
       "label": "help"
     },
     {
-      "id": "6fc8c41e-8730-475d-9c7c-636174696102",
+      "id": "5156ac16-c5e8-4ed9-ae6e-020fc478cfc1",
       "type": "istar.ContributionLink",
       "source": "1b7bbe0d-b17d-5aea-a56d-7eb790f4b7d8",
       "target": "886f5a15-acc6-5b3e-852c-5515d561ce2f",
       "label": "make"
     },
     {
-      "id": "12bb11b9-43fc-42dd-afd1-f9fbe443569e",
+      "id": "de671796-b596-46ad-a477-f9a4be24cca7",
       "type": "istar.ContributionLink",
       "source": "382bf136-a433-5673-9af7-e4376e3928e5",
       "target": "886f5a15-acc6-5b3e-852c-5515d561ce2f",
       "label": "help"
     },
     {
-      "id": "c66293a2-86ce-4d52-9970-172f8b4ab10e",
+      "id": "1036ed98-d2d3-4b33-aa8c-7cfeb961ae01",
       "type": "istar.AndRefinementLink",
       "source": "089446ef-7fc8-5861-85a6-27d1e0cb7481",
       "target": "3998f1ac-c756-5a4c-9af8-fcba5177ea42"
     },
     {
-      "id": "5842cdb8-5e9a-4215-bd8e-0e9b044f7b48",
+      "id": "eb64acca-09c1-4b7d-9836-a236b6954222",
       "type": "istar.AndRefinementLink",
       "source": "22cb6fd5-6632-541c-aa01-d3a0788e4d06",
       "target": "3998f1ac-c756-5a4c-9af8-fcba5177ea42"
     },
     {
-      "id": "6a517eda-e723-48d3-b7a7-e818d2f09b7f",
+      "id": "5c14cc6a-1f03-45c3-89c9-c18b58134dda",
       "type": "istar.AndRefinementLink",
       "source": "cfcf0680-145e-571c-8cf5-06952e4980c8",
       "target": "6ead995d-1364-589b-a61c-8ebf1219b869"
     },
     {
-      "id": "4c11bd82-7f6a-4c31-a8bc-f80bbbca9e45",
+      "id": "c4f1aca3-8d80-43dc-a6dc-b5fa7784415c",
       "type": "istar.AndRefinementLink",
       "source": "4810e349-59c1-5be8-b08d-d9efc01c4659",
       "target": "7586bee7-fac0-563e-886a-dc74945f6e93"
     },
     {
-      "id": "24d944cc-dac1-43e7-8dc0-7aea55a083e2",
+      "id": "7cdd6a01-49c0-4aef-a509-450c5e0f9b34",
       "type": "istar.AndRefinementLink",
       "source": "3998f1ac-c756-5a4c-9af8-fcba5177ea42",
       "target": "7586bee7-fac0-563e-886a-dc74945f6e93"
     },
     {
-      "id": "956e06e5-f8c3-4e11-ad11-d7d6ea54cf91",
+      "id": "1fd9bdef-3db1-4e2c-95b8-6d8f710c3baa",
       "type": "istar.AndRefinementLink",
       "source": "25e71f14-1602-5060-8b90-5c0e6a6b34dc",
       "target": "7586bee7-fac0-563e-886a-dc74945f6e93"
     },
     {
-      "id": "7bc5ea8e-f617-42cf-b722-685b6d941081",
+      "id": "266159a9-34e7-47cd-88ad-15ff2a9289a6",
       "type": "istar.AndRefinementLink",
       "source": "6ead995d-1364-589b-a61c-8ebf1219b869",
       "target": "7586bee7-fac0-563e-886a-dc74945f6e93"
     },
     {
-      "id": "d16b45b4-fe1d-4a11-bb6f-416d95cc1494",
+      "id": "222bf6d2-8cd9-4149-ac02-8191f79196cb",
       "type": "istar.ContributionLink",
       "source": "4810e349-59c1-5be8-b08d-d9efc01c4659",
       "target": "b7a451ed-7549-5856-9045-ee9a501f3d75",
       "label": "help"
     },
     {
-      "id": "49768cc7-19b9-4b12-8dae-6c4741db5c92",
+      "id": "aa10eaaf-124f-4ac9-bed6-f21c47255816",
       "type": "istar.ContributionLink",
       "source": "25e71f14-1602-5060-8b90-5c0e6a6b34dc",
       "target": "b7a451ed-7549-5856-9045-ee9a501f3d75",
       "label": "help"
     },
     {
-      "id": "256c7a2b-cad8-4380-b0f1-6fe5546f25ab",
+      "id": "773fb8eb-5f30-4627-9172-773a9645971a",
       "type": "istar.ContributionLink",
       "source": "cfcf0680-145e-571c-8cf5-06952e4980c8",
       "target": "a913f081-800d-5e35-9ee2-04ab82cca7fa",
       "label": "help"
     },
     {
-      "id": "7cfe7c6d-e6a5-4cb3-9951-f619f5a31ed2",
+      "id": "69efc277-defb-47d1-a83d-a572dfc3ab6b",
       "type": "istar.QualificationLink",
       "source": "a913f081-800d-5e35-9ee2-04ab82cca7fa",
       "target": "6ead995d-1364-589b-a61c-8ebf1219b869"
     }
   ],
   "display": {
+    "7f5e0df8-9a81-551e-ba34-5c4731cf5827": {
+      "backgroundColor": "#04FA60"
+    },
     "8d750fc0-9d21-5237-89de-d6199e69d44b": {
       "width": 115,
       "height": 48
@@ -1861,6 +1912,9 @@
     },
     "bed26854-ca14-518f-a913-d7ed011b4d65": {
       "width": 120
+    },
+    "a201c1a1-3cd4-5d2e-9793-066945e7cdd6": {
+      "backgroundColor": "#07F0FA"
     },
     "b478b2c6-41f7-553f-a80b-5ed0a8aebf39": {
       "width": 115,
@@ -2004,6 +2058,9 @@
     "886f5a15-acc6-5b3e-852c-5515d561ce2f": {
       "width": 120
     },
+    "ffc961d1-edb0-5df2-a5ba-0d0462a16f47": {
+      "backgroundColor": "#04FA91"
+    },
     "4810e349-59c1-5be8-b08d-d9efc01c4659": {
       "width": 115,
       "height": 48
@@ -2041,6 +2098,18 @@
     },
     "a913f081-800d-5e35-9ee2-04ab82cca7fa": {
       "width": 120
+    },
+    "ec600875-6305-509a-bb02-3baedcdf7700": {
+      "collapsed": true
+    },
+    "bb8a5e80-88c6-569a-9fbc-98db84c1b47f": {
+      "collapsed": true
+    },
+    "f8d3aa4a-1eb1-5f17-b8a9-817029210257": {
+      "collapsed": true
+    },
+    "cb3843ee-3718-50ce-911c-35a95ce5e67c": {
+      "collapsed": true
     },
     "165f5624-7bfe-57e7-9e0d-0f4bdf7325ad": {
       "width": 110,
@@ -2133,7 +2202,7 @@
       "width": 115,
       "height": 50
     },
-    "c1cd05a8-5d2c-4b1f-9403-0077b06e0e5c": {
+    "d4de9145-5661-477b-9e22-9dacbb37868e": {
       "vertices": [
         {
           "x": 536,
@@ -2141,36 +2210,24 @@
         }
       ]
     },
-    "eb2031d5-f574-4f1e-90b5-26af064f7ed5": {
+    "6f683fb4-0c36-4f15-98e9-4a601f5ac78b": {
       "vertices": [
         {
           "x": 1452,
           "y": 413
         }
       ]
-    },
-    "ec600875-6305-509a-bb02-3baedcdf7700": {
-      "collapsed": true
-    },
-    "bb8a5e80-88c6-569a-9fbc-98db84c1b47f": {
-      "collapsed": true
-    },
-    "f8d3aa4a-1eb1-5f17-b8a9-817029210257": {
-      "collapsed": true
-    },
-    "cb3843ee-3718-50ce-911c-35a95ce5e67c": {
-      "collapsed": true
     }
   },
   "tool": "pistar.2.1.0",
   "istar": "2.0",
-  "saveDate": "Wed, 09 Dec 2026 18:22:09 GMT",
+  "saveDate": "Wed, 09 Dec 2026 19:55:58 GMT",
   "diagram": {
     "width": 5050,
     "height": 1750,
     "name": "Local Food Marketplace - SR model",
     "customProperties": {
-       "Description": "Welcome to the piStar tool version 2.1.0, released on November, 2021! This model describes some of the recent improvements in the tool. Click on the purple elements for further info.\n\nFor help using this tool, please check the Help menu above"
+      "Description": "Welcome to the piStar tool version 2.1.0, released on November, 2021! This model describes some of the recent improvements in the tool. Click on the purple elements for further info.\n\nFor help using this tool, please check the Help menu above"
     }
   }
 }
