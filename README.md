@@ -25,7 +25,7 @@ The two major functionalities are confirmed with the module team (Dr Khoa Phung,
 - **F1 — Multi-vendor order assembly, stock validation and checkout**
 - **F2 — Payment, 5% commission and producer notification**
 
-Both functionalities are scoped from Case 2. See [docs/planning/scope.md](docs/planning/scope.md) for the boundaries and assumptions.
+Both functionalities are scoped from Case 2. See [docs/planning/scope.docx](docs/planning/scope.docx) for the boundaries and assumptions.
 
 ---
 
@@ -62,8 +62,8 @@ UFCFTR-30-3-group-13-DESD/
         ├── gantt-chart.png
         ├── master-backlog-sprint-3.pdf
         ├── major-processes.md
-        ├── moscow-prioritisation.md
-        ├── scope.md
+        ├── moscow-prioritisation.docx
+        ├── scope.docx
         ├── sprint-1-checklist.png
         ├── sprint-1-week-1-plan.md
         ├── sprint-2-checklist.png
@@ -125,7 +125,7 @@ UFCFTR-30-3-group-13-DESD/
 | Stakeholder Analysis | Izzy | [docs/analysis/stakeholder-analysis.docx](docs/analysis/stakeholder-analysis.docx) | ✅ Complete |
 | FR/NFR Analysis (draft) | Izzy | [docs/planning/start on the requirements.docx](<docs/planning/start on the requirements.docx>) | Superseded by the shortened version |
 | FR/NFR Analysis with Test Criteria | Izzy | [docs/planning/start_on_the_requirements_shortened.docx](docs/planning/start_on_the_requirements_shortened.docx) | ✅ Complete (#12) |
-| Scope and Functionality Confirmation | Joshua | [docs/planning/scope.md](docs/planning/scope.md) | Confirmed with module team (#11) |
+| Scope and Functionality Confirmation | Joshua | [docs/planning/scope.docx](docs/planning/scope.docx) | Confirmed with module team (#11) |
 | Major Process List | Yonas | [docs/planning/major-processes.md](docs/planning/major-processes.md) | ✅ Complete (#5) |
 | Traceability Matrix | Joshua | [docs/analysis/traceability-matrix.docx](docs/analysis/traceability-matrix.docx) | ✅ Complete (#20) |
 | i\* Strategic Dependency Model | Yonas | [models/istar/istar-sd-use-case-2.pdf](models/istar/istar-sd-use-case-2.pdf) | ✅ Complete |
@@ -156,7 +156,7 @@ UFCFTR-30-3-group-13-DESD/
 | UML Component Diagram | Yonas | [models/uml/case-2-component-diagram.pdf](models/uml/case-2-component-diagram.pdf) | ✅ Complete |
 | UML Sequence Diagram | Yonas | [models/uml/case-2-sequence-diagram.pdf](models/uml/case-2-sequence-diagram.pdf) | ✅ Complete |
 | Master Backlog | Aman, Joshua | [docs/planning/master-backlog-sprint-3.pdf](docs/planning/master-backlog-sprint-3.pdf) | ✅ Complete |
-| MoSCoW Prioritisation | Aman | [docs/planning/moscow-prioritisation.md](docs/planning/moscow-prioritisation.md) | ✅ Complete |
+| MoSCoW Prioritisation | Aman | [docs/planning/moscow-prioritisation.docx](docs/planning/moscow-prioritisation.docx) | ✅ Complete |
 | Sprint 1 Plan | Ada | [docs/planning/sprint-1-week-1-plan.md](docs/planning/sprint-1-week-1-plan.md) | ✅ Complete |
 | Gantt Chart | Aman | [docs/planning/gantt-chart.png](docs/planning/gantt-chart.png) | ✅ Complete |
 | Sprint 1 Checklist | Aman | [docs/planning/sprint-1-checklist.png](docs/planning/sprint-1-checklist.png) | ✅ Complete |
