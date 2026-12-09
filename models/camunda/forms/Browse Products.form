@@ -258,7 +258,10 @@
             "columns": null
           },
           "id": "Field_00204wv",
-          "key": "nextStep"
+          "key": "nextStep",
+          "validate": {
+            "required": true
+          }
         }
       ],
       "showOutline": false,
