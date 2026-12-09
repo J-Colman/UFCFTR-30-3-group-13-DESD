@@ -25,7 +25,7 @@ The two major functionalities are confirmed with the module team (Dr Khoa Phung,
 - **F1 — Multi-vendor order assembly, stock validation and checkout**
 - **F2 — Payment, 5% commission and producer notification**
 
-Both functionalities are scoped from Case 2. See [docs/planning/scope.docx](docs/planning/scope.docx) for the boundaries and assumptions.
+Both functionalities are scoped from Case 2. See [docs/planning/scope.pdf](docs/planning/scope.pdf) ([docx](docs/planning/scope.docx)) for the boundaries and assumptions.
 
 ---
 
@@ -43,33 +43,41 @@ UFCFTR-30-3-group-13-DESD/
     ├── manage.py               (status, audit, set-stock and reset for the sandbox database)
     ├── seed.json               (starting data: producers, products, test account) (AI assistance from Claude used here for filling in the catalogue data)
     ├── store.py                (SQLite sandbox database)
-    ├── test_workers.py         (35 automated tests)
+    ├── test_workers.py         (36 automated tests)
     ├── workers.py              (one handler per job type)
     └── data/                   (created on first run, git-ignored)
 ├── docs/
     └── analysis/
         ├── LESP analysis.pdf
         ├── stakeholder-analysis.docx
-        └── traceability-matrix.docx
+        ├── stakeholder-analysis.pdf
+        ├── traceability-matrix.docx
+        └── traceability-matrix.pdf
     └── assessment/
         ├── assessment-brief-task-1.pdf
         ├── case-study.pdf
         ├── contributions-matrix-draft.docx
+        ├── contributions-matrix-draft.pdf
         └── task-1-use-cases.pdf
     └── meetings/
-        └── meeting-notes-04-11-2026.docx
+        ├── meeting-notes-04-11-2026.docx
+        └── meeting-notes-04-11-2026.pdf
     └── planning/
         ├── gantt-chart.png
         ├── master-backlog-sprint-3.pdf
         ├── major-processes.md
         ├── moscow-prioritisation.docx
+        ├── moscow-prioritisation.pdf
         ├── scope.docx
+        ├── scope.pdf
         ├── sprint-1-checklist.png
         ├── sprint-1-week-1-plan.md
         ├── sprint-2-checklist.png
         ├── sprint-3-checklist.png
         ├── start on the requirements.docx
+        ├── start on the requirements.pdf
         ├── start_on_the_requirements_shortened.docx
+        ├── start_on_the_requirements_shortened.pdf
         └── Whats to be done.txt
 └── models/
     └── camunda/
@@ -122,12 +130,12 @@ UFCFTR-30-3-group-13-DESD/
 | Case Study | Module team | [docs/assessment/case-study.pdf](docs/assessment/case-study.pdf) | 📄 Reference copy |
 | Task 1 Use Cases | Module team | [docs/assessment/task-1-use-cases.pdf](docs/assessment/task-1-use-cases.pdf) | 📄 Reference copy |
 | LESP Analysis | Izzy | [docs/analysis/LESP analysis.pdf](<docs/analysis/LESP analysis.pdf>) | ✅ Complete |
-| Stakeholder Analysis | Izzy | [docs/analysis/stakeholder-analysis.docx](docs/analysis/stakeholder-analysis.docx) | ✅ Complete |
-| FR/NFR Analysis (draft) | Izzy | [docs/planning/start on the requirements.docx](<docs/planning/start on the requirements.docx>) | Superseded by the shortened version |
-| FR/NFR Analysis with Test Criteria | Izzy | [docs/planning/start_on_the_requirements_shortened.docx](docs/planning/start_on_the_requirements_shortened.docx) | ✅ Complete (#12) |
-| Scope and Functionality Confirmation | Joshua | [docs/planning/scope.docx](docs/planning/scope.docx) | Confirmed with module team (#11) |
+| Stakeholder Analysis | Izzy | [docs/analysis/stakeholder-analysis.pdf](docs/analysis/stakeholder-analysis.pdf) ([docx](docs/analysis/stakeholder-analysis.docx)) | ✅ Complete |
+| FR/NFR Analysis (draft) | Izzy | [docs/planning/start on the requirements.pdf](<docs/planning/start on the requirements.pdf>) ([docx](<docs/planning/start on the requirements.docx>)) | Superseded by the shortened version |
+| FR/NFR Analysis with Test Criteria | Izzy | [docs/planning/start_on_the_requirements_shortened.pdf](docs/planning/start_on_the_requirements_shortened.pdf) ([docx](docs/planning/start_on_the_requirements_shortened.docx)) | ✅ Complete (#12) |
+| Scope and Functionality Confirmation | Joshua | [docs/planning/scope.pdf](docs/planning/scope.pdf) ([docx](docs/planning/scope.docx)) | Confirmed with module team (#11) |
 | Major Process List | Yonas | [docs/planning/major-processes.md](docs/planning/major-processes.md) | ✅ Complete (#5) |
-| Traceability Matrix | Joshua | [docs/analysis/traceability-matrix.docx](docs/analysis/traceability-matrix.docx) | ✅ Complete (#20) |
+| Traceability Matrix | Joshua | [docs/analysis/traceability-matrix.pdf](docs/analysis/traceability-matrix.pdf) ([docx](docs/analysis/traceability-matrix.docx)) | ✅ Complete (#20) |
 | i\* Strategic Dependency Model | Yonas | [models/istar/istar-sd-use-case-2.pdf](models/istar/istar-sd-use-case-2.pdf) | ✅ Complete |
 | i\* Strategic Dependency Source (piStar) | Yonas | [models/istar/istar-sd-use-case-2.txt](models/istar/istar-sd-use-case-2.txt) | ✅ Complete |
 | i\* Strategic Rationale Model | Yonas | [models/istar/istar-sr-use-case-2.pdf](models/istar/istar-sr-use-case-2.pdf) | ✅ Complete |
@@ -149,21 +157,21 @@ UFCFTR-30-3-group-13-DESD/
 | Database Admin Commands | Aman | [automation/manage.py](automation/manage.py) | ✅ Complete |
 | Connection Check | Aman | [automation/check_connection.py](automation/check_connection.py) | ✅ Complete |
 | Worker Entry Point | Ada, Aman, Joshua | [automation/main.py](automation/main.py) | ✅ Complete |
-| Worker Tests | Ada, Aman | [automation/test_workers.py](automation/test_workers.py) | ✅ Complete (35 tests) |
+| Worker Tests | Ada, Aman | [automation/test_workers.py](automation/test_workers.py) | ✅ Complete (36 tests) |
 | Python Dependencies | Ada, Aman | [requirements.txt](requirements.txt) | ✅ Complete |
 | UML Use Case Diagram | Yonas | [models/uml/case-2-use-case-diagram.pdf](models/uml/case-2-use-case-diagram.pdf) | ✅ Complete |
 | UML Class Diagram | Yonas | [models/uml/case-2-class-diagram.pdf](models/uml/case-2-class-diagram.pdf) | ✅ Complete |
 | UML Component Diagram | Yonas | [models/uml/case-2-component-diagram.pdf](models/uml/case-2-component-diagram.pdf) | ✅ Complete |
 | UML Sequence Diagram | Yonas | [models/uml/case-2-sequence-diagram.pdf](models/uml/case-2-sequence-diagram.pdf) | ✅ Complete |
 | Master Backlog | Aman, Joshua | [docs/planning/master-backlog-sprint-3.pdf](docs/planning/master-backlog-sprint-3.pdf) | ✅ Complete |
-| MoSCoW Prioritisation | Aman | [docs/planning/moscow-prioritisation.docx](docs/planning/moscow-prioritisation.docx) | ✅ Complete |
+| MoSCoW Prioritisation | Aman | [docs/planning/moscow-prioritisation.pdf](docs/planning/moscow-prioritisation.pdf) ([docx](docs/planning/moscow-prioritisation.docx)) | ✅ Complete |
 | Sprint 1 Plan | Ada | [docs/planning/sprint-1-week-1-plan.md](docs/planning/sprint-1-week-1-plan.md) | ✅ Complete |
 | Gantt Chart | Aman | [docs/planning/gantt-chart.png](docs/planning/gantt-chart.png) | ✅ Complete |
 | Sprint 1 Checklist | Aman | [docs/planning/sprint-1-checklist.png](docs/planning/sprint-1-checklist.png) | ✅ Complete |
 | Sprint 2 Checklist | Aman | [docs/planning/sprint-2-checklist.png](docs/planning/sprint-2-checklist.png) | ✅ Complete |
 | Sprint 3 Checklist | Aman | [docs/planning/sprint-3-checklist.png](docs/planning/sprint-3-checklist.png) | ✅ Complete |
-| Meeting Notes (4 Nov) | Joshua | [docs/meetings/meeting-notes-04-11-2026.docx](docs/meetings/meeting-notes-04-11-2026.docx) | ✅ Complete |
-| Contribution Matrix | Joshua | [docs/assessment/contributions-matrix-draft.docx](docs/assessment/contributions-matrix-draft.docx) | Pending group agreement and signatures (#9) |
+| Meeting Notes (4 Nov) | Joshua | [docs/meetings/meeting-notes-04-11-2026.pdf](docs/meetings/meeting-notes-04-11-2026.pdf) ([docx](docs/meetings/meeting-notes-04-11-2026.docx)) | ✅ Complete |
+| Contribution Matrix | Joshua | [docs/assessment/contributions-matrix-draft.pdf](docs/assessment/contributions-matrix-draft.pdf) ([docx](docs/assessment/contributions-matrix-draft.docx)) | Pending group agreement and signatures (#9) |
 | Kanban Board: Sprint 1 | Joshua | [GitHub Project 4](https://github.com/users/J-Colman/projects/4) | ✅ Complete |
 | Kanban Board: Sprint 2 | Joshua, Ada | [GitHub Project 6](https://github.com/users/J-Colman/projects/6) | ✅ Complete |
 | Kanban Board: Sprint 3 | Joshua, Ada | [GitHub Project 7](https://github.com/users/J-Colman/projects/7) | 🟡 In progress |
@@ -176,8 +184,8 @@ UFCFTR-30-3-group-13-DESD/
 - [Kanban Board - Sprint 1](https://github.com/users/J-Colman/projects/4)
 - [Kanban Board - Sprint 2](https://github.com/users/J-Colman/projects/6)
 - [Kanban Board - Sprint 3](https://github.com/users/J-Colman/projects/7)
-- [Traceability Matrix](docs/analysis/traceability-matrix.docx)
-- [Contribution Matrix](docs/assessment/contributions-matrix-draft.docx)
+- [Traceability Matrix](docs/analysis/traceability-matrix.pdf) ([docx](docs/analysis/traceability-matrix.docx))
+- [Contribution Matrix](docs/assessment/contributions-matrix-draft.pdf) ([docx](docs/assessment/contributions-matrix-draft.docx))
 - [Gantt Chart](docs/planning/gantt-chart.png)
 - [Master Backlog](docs/planning/master-backlog-sprint-3.pdf)
 
