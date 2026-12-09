@@ -180,6 +180,32 @@ def test_basket_built_from_the_shop_page_quantities():
     assert "Stoke Gifford Hives" in out["basketSummary"]
 
 
+def test_basket_from_a_filtered_shop_page():
+    page = run(w.load_catalogue, {})
+    order = page["catalogueOrder"]
+    dairy = [pid for pid, r in zip(order, page["catalogueItems"]) if r["productCategory"] == "Dairy"]
+    # What Camunda sent in incident 2251799873021025: hidden rows cleared, visible rows shifted
+    submitted = [None] * 4 + [{"quantity": 0} for _ in dairy]
+    submitted[4 + dairy.index("cheddar")] = {"quantity": 2}
+    v = {"catalogueItems": submitted, "catalogueOrder": order, "productIndex": page["productIndex"],
+         "categoryFilter": "Dairy", "searchText": None}
+    assert run(w.update_basket_summary, v)["basket"] == [{"productId": "cheddar", "quantity": 2}]
+    # Search works the same way, and keeps the existing basket
+    v |= {"categoryFilter": "all", "searchText": "HONEY",  # shows honeycomb, then honey
+          "catalogueItems": [None, {"quantity": 0}, {"quantity": 1}],
+          "basketItems": [{"quantity": 1, "remove": False}], "basketOrder": ["kale"]}
+    assert sorted(run(w.update_basket_summary, v)["basket"], key=lambda l: l["productId"]) == [
+        {"productId": "honey", "quantity": 1}, {"productId": "kale", "quantity": 1}]
+
+
+def test_filtered_shop_page_with_a_row_count_mismatch_raises():
+    page = run(w.load_catalogue, {})
+    v = {"catalogueItems": [{"quantity": 1}], "catalogueOrder": page["catalogueOrder"],
+         "productIndex": page["productIndex"], "categoryFilter": "Dairy"}
+    with pytest.raises(ValueError, match="products were visible"):
+        run(w.update_basket_summary, v)
+
+
 def test_payment_form_accepts_a_three_digit_cvv():
     rules = field(form_by_id("form-enter-payment-details"), "cardCvvCode").get("validate", {})
     assert int(rules.get("minLength", 0)) <= 3 <= int(rules.get("maxLength", 99))

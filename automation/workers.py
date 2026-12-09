@@ -298,6 +298,31 @@ def basket_summary(basket: list[dict]) -> str:
     return "\n".join(lines) + f"\n\nGoods total: {gbp(goods)}, before any delivery fees"
 
 
+def _catalogue_rows(rows: list, order: list, v: dict) -> list[tuple]:
+    """Pairs each submitted catalogue row with its productId.
+
+    With no filter every row is submitted, one per product, in catalogue order. With a
+    category or search filter the form clears the hidden rows on submit and the visible
+    ones lose their positions, so the visible products are worked out here with the same
+    rules as the form and matched, in order, to the rows that came back."""
+    search = (v.get("searchText") or "").lower()
+    category = v.get("categoryFilter")
+    if not search and category in (None, "all"):
+        if len(rows) != len(order):
+            raise ValueError("catalogueItems and catalogueOrder have different lengths")
+        return list(zip(order, rows))
+    index = v.get("productIndex") or []
+    if len(index) != len(order):
+        raise ValueError("productIndex and catalogueOrder have different lengths")
+    visible = [pid for pid, p in zip(order, index)
+               if (not search or search in (p.get("display") or "").lower())
+               and (category in (None, "all") or p.get("productCategory") == category)]
+    submitted = [row for row in rows if row is not None]
+    if len(submitted) != len(visible):
+        raise ValueError(f"{len(submitted)} catalogue rows submitted but {len(visible)} products were visible")
+    return list(zip(visible, submitted))
+
+
 async def update_basket_summary(job: ConnectedJobContext) -> dict[str, object]:
     """Runs after Browse Products: the edited basket rows (minus removed ones) plus whatever
     was added from the catalogue become the new basket, and basketSummary is refreshed so
@@ -314,10 +339,8 @@ async def update_basket_summary(job: ConnectedJobContext) -> dict[str, object]:
         lines += v.get("basket") or []
     rows, order = v.get("catalogueItems"), v.get("catalogueOrder")
     if rows is not None and order:
-        if len(rows) != len(order):  # should never happen: one row per catalogue product
-            raise ValueError("catalogueItems and catalogueOrder have different lengths")
         lines += [{"productId": pid, "quantity": int((row or {}).get("quantity") or 0)}
-                  for pid, row in zip(order, rows)]
+                  for pid, row in _catalogue_rows(rows, order, v)]
     basket = _basket_from({"basket": lines})
     audit(job, "BASKET_UPDATED", f"{len(basket)} line(s)")
     return {"basket": basket, "basketSummary": basket_summary(basket)}
@@ -676,7 +699,8 @@ WORKERS = {
     "job-create-account": (create_account, ["fname", "lname", "email", "password"]),
     # F1: Checkout
     "job-load-catalogue": (load_catalogue, ["basket"]),
-    "job-update-basket-summary": (update_basket_summary, ["catalogueItems", "catalogueOrder", "basketItems", "basketOrder", "basket"]),
+    "job-update-basket-summary": (update_basket_summary, ["catalogueItems", "catalogueOrder", "productIndex",
+                                                           "categoryFilter", "searchText", "basketItems", "basketOrder", "basket"]),
     "job-check-stock": (check_stock, ["basket", "basketDecision", "updatedBasket"]),
     "job-show-unavailable-items": (show_unavailable_items, ["basket", "unavailableItems"]),
     "job-identify-producers": (identify_producers, ["basket"]),
