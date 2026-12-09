@@ -2,7 +2,7 @@
   "actors": [
     {
       "id": "581dbc88-7e75-415f-90d1-85a3b11edc6a",
-      "text": "Marketplcae Operstor",
+      "text": "Marketplace Operator",
       "type": "istar.Actor",
       "x": 1054,
       "y": 796,
