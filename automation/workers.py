@@ -32,6 +32,7 @@ import store
 
 CARD_FIELDS = ("cardNumber", "cardCvvCode", "cardExpiryDate")
 PRODUCER_LEAD_TIME = timedelta(hours=48)  # case study: producers need at least 48 hours
+OPERATOR_EMAIL = "operations@brfn.example"  # Marketplace Operator in the i* models (simulated)
 
 
 # Helpers
@@ -589,6 +590,18 @@ async def notify_producers(job: ConnectedJobContext) -> dict[str, object]:
     return {}
 
 
+async def alert_operator(job: ConnectedJobContext) -> dict[str, object]:
+    """Send task on the 'no retries left' path: the payment service stayed down, so the Marketplace Operator is told."""
+    v = get_vars(job)
+    order_id = v.get("orderId")
+    attempts = int(v.get("retryCount") or 0)
+    body = (f"Payment service unavailable for order {order_id} after {attempts} attempt(s). "
+            "The customer's stock reservation is being released. Please check the payment service.")
+    queue_notice(job, order_id, OPERATOR_EMAIL, "OPERATOR_ALERT", body)
+    audit(job, "OPERATOR_ALERTED", f"{order_id} payment service down after {attempts} attempt(s)", order_id)
+    return {"operatorAlerted": True}
+
+
 async def record_commission(job: ConnectedJobContext) -> dict[str, object]:
     """Writes one ledger entry per producer, rounded to whole pence."""
     v = get_vars(job)
@@ -634,6 +647,7 @@ WORKERS = {
     "job-confirm-order": (confirm_order, [
         "orderId", "customerEmail", "totalAmount", "transactionId", "orderSummary"]),
     "job-notify-producers": (notify_producers, ["orderId", "settlement"]),
+    "job-alert-operator": (alert_operator, ["orderId", "retryCount"]),
     "job-record-commission": (record_commission, ["orderId", "producerSettlements"]),
 }
 

@@ -354,6 +354,16 @@ def test_outage_raises_bpmn_error_then_recovers():
     assert pay("4000000000000119")["paymentStatus"] == "APPROVED"
 
 
+def test_operator_is_alerted_once_when_retries_run_out():
+    v = {"orderId": "ORD-1001", "retryCount": 4}
+    assert run(w.alert_operator, v) == {"operatorAlerted": True}
+    run(w.alert_operator, v)  # a retried job must not queue a second alert
+    alerts = [n for n in store.notifications() if n["kind"] == "OPERATOR_ALERT"]
+    assert len(alerts) == 1
+    assert alerts[0]["recipient"] == w.OPERATOR_EMAIL and "4 attempt(s)" in alerts[0]["body"]
+    assert any(e["event"] == "OPERATOR_ALERTED" for e in store.audit_trail("ORD-1001"))
+
+
 @pytest.mark.parametrize("card,expiry,cvv", [
     ("1234", VALID_EXPIRY, "123"), ("4242424242424241", VALID_EXPIRY, "123"),
     ("4242424242424242", "01/20", "123"), ("4242424242424242", VALID_EXPIRY, "1")])
