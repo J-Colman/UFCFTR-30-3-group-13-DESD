@@ -99,10 +99,10 @@ UFCFTR-30-3-group-13-DESD/
             ├── Review Order.form
             └── Sign Up.form
     └── istar
-        ├── brfn-istar-SD1.text
-        ├── brfn-istar-SR1.text
-        ├── Goal_Diagram_istar_SD1_Model_Case_2.pdf
-        └── Goal_Diagram_istar_SR1_Model_Case_2.pdf
+        ├── goalModel i*Star-SD-UseCase-2.text
+        ├── goalModel i*Star-SR-UseCase-2.text
+        ├── goalDiagram i*Star-SD-UseCase-2.pdf
+        └── goalDiagram i*Star-SR-UseCase-2.pdf
     └── uml
         ├── case-2-class-diagram.pdf
         ├── case-2-component-diagram.pdf
