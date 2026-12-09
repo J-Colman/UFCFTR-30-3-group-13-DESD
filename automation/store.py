@@ -1,9 +1,9 @@
 """
 SQLite data store for the BRFN marketplace workers.
 
-Replaces the in-memory catalogue: stock, orders, payments, the commission ledger,
+Replaces the previously hard coded catalogue: stock, orders, payments, the commission ledger,
 simulated notifications and the audit trail now survive a worker restart.
-The database file is automation/data/marketplace.db (git-ignored). It is created
+The database file is automation/data/marketplace.db (git-ignored). Its created
 from automation/seed.json the first time it is used, and rebuilt by
 `python automation/manage.py reset`.
 
@@ -13,7 +13,6 @@ an order can be followed step by step (e.g. created r1 -> split r2 -> paid r3 ..
 
 All money is in pence (integers). No real customer or payment data is ever stored:
 passwords are salted PBKDF2 hashes and only masked card numbers are kept.
-In Task 2 this module is replaced by Django models on Postgres.
 """
 import base64
 import hashlib
@@ -85,9 +84,9 @@ class StockShortError(Exception):
         self.short = short
 
 
-# ---------------------------------------------------------------------------
+
+
 # Connection handling
-# ---------------------------------------------------------------------------
 
 def db_path() -> str:
     return os.getenv("BRFN_DB_PATH") or str(DATA_DIR / "marketplace.db")
@@ -156,8 +155,6 @@ def _ensure_initialised() -> None:
         conn = _connect()
         try:
             conn.execute("PRAGMA journal_mode = WAL")
-            # A database made by an older version of this file lacks the newer columns:
-            # rebuild it from the seed rather than fail half-way through a demo.
             columns = {r[1] for r in conn.execute("PRAGMA table_info(products)")}
             if columns and "storage" not in columns:
                 for table in TABLES:
@@ -206,9 +203,8 @@ def reset() -> None:
     _seed()
 
 
-# ---------------------------------------------------------------------------
-# Accounts (passwords are never stored in plain text)
-# ---------------------------------------------------------------------------
+
+# Accounts 
 
 def hash_password(password: str, salt: bytes | None = None) -> tuple[str, str]:
     salt = salt or os.urandom(16)
@@ -245,9 +241,8 @@ def add_account(email: str, password: str, name: str) -> dict:
         return _insert_account(conn, email, password, name)
 
 
-# ---------------------------------------------------------------------------
+
 # Catalogue
-# ---------------------------------------------------------------------------
 
 def _product(r: sqlite3.Row) -> dict:
     return {"productId": r["product_id"], "name": r["name"], "category": r["category"],
@@ -296,9 +291,8 @@ def set_stock(product_id: str, stock: int) -> None:
         conn.execute("UPDATE products SET stock = ? WHERE product_id = ?", (stock, product_id))
 
 
-# ---------------------------------------------------------------------------
-# Reservations (all-or-nothing)
-# ---------------------------------------------------------------------------
+
+# Reservations
 
 def reserve(reservation_id: str, lines: list[dict]) -> bool:
     """Take every line out of stock in one transaction. Returns False if this reservation
@@ -355,9 +349,8 @@ def release_reservation(reservation_id: str, reason: str) -> bool:
         return True
 
 
-# ---------------------------------------------------------------------------
-# Orders (every change bumps the revision)
-# ---------------------------------------------------------------------------
+
+# Orders
 
 _ORDER_COLUMNS = {"status": "status", "customerId": "customer_id", "reservationId": "reservation_id",
                   "deliveryChoice": "delivery_choice", "totalAmount": "total_amount",
@@ -405,9 +398,7 @@ def get_order(order_id: str) -> dict | None:
     return order
 
 
-# ---------------------------------------------------------------------------
-# Payments (masked card only)
-# ---------------------------------------------------------------------------
+# Payments 
 
 def get_payment(order_id: str) -> dict:
     r = _one("SELECT * FROM payments WHERE order_id = ?", (order_id,))
@@ -426,9 +417,8 @@ def save_payment(p: dict) -> None:
                       p["outageCalls"], json.dumps(p["attempts"]), p["approvedAt"]))
 
 
-# ---------------------------------------------------------------------------
-# Commission ledger, simulated notifications, audit trail
-# ---------------------------------------------------------------------------
+
+# Commission ledger, simulated notifications and audit trail
 
 def record_commission(order_id: str, producer_id: str, producer_name: str,
                       order_value: int, commission: int) -> bool:

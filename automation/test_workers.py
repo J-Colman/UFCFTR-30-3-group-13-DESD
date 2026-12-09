@@ -1,5 +1,5 @@
 """
-Unit tests for the job workers. They need no Camunda cluster: each handler is
+Unit tests for the job workers. They dont need a Camunda cluster: each handler is
 called with a FakeJob that behaves like the SDK's ConnectedJobContext, and each
 test gets its own fresh SQLite database.
 
@@ -52,12 +52,10 @@ def run(handler, variables, **kwargs):
 
 
 def dmn_delivery_options(producers):
-    """Same rules as models/camunda/dmn/delivery-options-table.dmn (COLLECT hit policy)."""
     return [["collection"] + (["delivery"] if p["offersDelivery"] else []) for p in producers]
 
 
 def f2_settlements(producer_orders):
-    """Same calculation as F2's 'Calculate Producer Amounts and Commission' script task."""
     return [{"producer": po["producer"], "total": po["total"],
              "commission": po["total"] * 0.05, "producerAmount": po["total"] * 0.95}
             for po in producer_orders]
@@ -90,8 +88,6 @@ def fresh_store(tmp_path, monkeypatch):
     monkeypatch.setenv("BRFN_DB_PATH", str(tmp_path / "test.db"))
     store.reset()
 
-
-# ---------- model <-> code consistency ----------
 
 def test_every_bpmn_job_type_has_a_worker_and_vice_versa():
     ns = {"zeebe": "http://camunda.org/schema/zeebe/1.0"}
@@ -168,7 +164,7 @@ def test_payment_form_accepts_a_three_digit_cvv():
     assert int(rules.get("minLength", 0)) <= 3 <= int(rules.get("maxLength", 99))
 
 
-# ---------- authentication ----------
+# Authentication
 
 def test_login_with_test_account():
     out = run(w.check_credentials, {"email": "Test@Example.com ", "password": "Password1"})
@@ -181,7 +177,7 @@ def test_three_failed_logins_reach_the_gateway_threshold():
     for _ in range(3):
         v |= run(w.check_credentials, v)
         v["password"] = "wrong"
-    assert v["credentialsValid"] is False and v["loginAttempts"] >= 3  # =loginAttempts >= 3
+    assert v["credentialsValid"] is False and v["loginAttempts"] >= 3  # = loginAttempts >= 3
 
 
 def test_signup_then_login_and_duplicate_rejected():
@@ -199,7 +195,7 @@ def test_passwords_are_stored_hashed():
     assert "Secret!23" not in json.dumps(dict(raw))
 
 
-# ---------- F1 ----------
+# F1
 
 def checkout(basket, delivery="delivery", instance_key=1001):
     """Runs the F1 service tasks in model order and returns the process variables."""
@@ -322,7 +318,7 @@ def test_publish_order_ready_message():
     assert message.variables.to_dict()["declineCount"] == 0
 
 
-# ---------- F2 ----------
+# F2
 
 def pay(card, order_id="ORD-1", **extra):
     v = {"orderId": order_id, "cardNumber": card, "cardExpiryDate": VALID_EXPIRY,
@@ -390,7 +386,6 @@ def test_successful_order_end_to_end_commission_and_simulated_notices():
     for settlement in v["producerSettlements"]:
         run(w.notify_producers, {**v, "settlement": settlement})
     commission = run(w.record_commission, v)
-    # 5% of 650p = 32.5 -> 33p; 5% of 450p = 22.5 -> 23p
     assert commission["totalCommission"] == 56
     entries = store.ledger()
     assert sorted(e["commission"] for e in entries) == [23, 33]

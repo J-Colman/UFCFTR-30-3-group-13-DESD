@@ -6,10 +6,10 @@ Run from the repository root:
     python automation/manage.py audit [ORDER_ID]  the audit trail, optionally for one order
     python automation/manage.py set-stock eggs 0  change one product's stock (e.g. to demo
                                                   'Stock changed, re-check' while Review Order is open)
-    python automation/manage.py reset             delete everything and rebuild from automation/seed.json
+    python automation/manage.py reset             Rebuild the database from automation/seed.json
 
 Run `reset` before a demo: it restores stock and moves harvest and best-before dates
-relative to today.
+relative to current day.
 """
 import sys
 
