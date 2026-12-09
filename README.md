@@ -99,11 +99,11 @@ UFCFTR-30-3-group-13-DESD/
             ├── Review Order.form
             └── Sign Up.form
     └── istar
-        ├── goalModel i*Star-SD1-UseCase-2.text
-        ├── goalModel i*Star-SR1-UseCase-2.text
-        ├── goalDiagram i*Star-SD1-UseCase-2.pdf
-        └── goalDiagram i*Star-SR1-UseCase-2.pdf
-        |__ Information of goalDiagram and Model.pdf
+        ├── istar-models-information.pdf
+        ├── istar-sd-use-case-2.pdf
+        ├── istar-sd-use-case-2.txt
+        ├── istar-sr-use-case-2.pdf
+        └── istar-sr-use-case-2.txt
     └── uml
         ├── case-2-class-diagram.pdf
         ├── case-2-component-diagram.pdf
@@ -128,10 +128,11 @@ UFCFTR-30-3-group-13-DESD/
 | Scope and Functionality Confirmation | Joshua | [docs/planning/scope.md](docs/planning/scope.md) | Confirmed with module team (#11) |
 | Major Process List | Yonas | [docs/planning/major-processes.md](docs/planning/major-processes.md) | ✅ Complete (#5) |
 | Traceability Matrix | Joshua | [docs/analysis/traceability-matrix.docx](docs/analysis/traceability-matrix.docx) | ✅ Complete (#20) |
-| i\* Strategic Dependency Model | Yonas | [models/istar/Goal_Diagram_istar_SD1_Model_Case_2.pdf](<models/istar/Goal_Diagram_istar_SD1_Model_Case_2.pdf>) | ✅ Complete |
-| i\* Strategic Dependency Source (piStar) | Yonas | [models/istar/brfn-istar-SD1.text](models/istar/brfn-istar-SD1.text) | ✅ Complete |
-| i\* Strategic Rationale Model | Yonas | [models/istar/Goal_Diagram_istar_SR1_Model_Case_2.pdf](<models/istar/Goal_Diagram_istar_SR1_Model_Case_2.pdf>) | ✅ Complete |
-| i\* Strategic Rationale Source (piStar) | Yonas | [models/istar/brfn-istar-SR1.text](models/istar/brfn-istar-SR1.text) | ✅ Complete |
+| i\* Strategic Dependency Model | Yonas | [models/istar/istar-sd-use-case-2.pdf](models/istar/istar-sd-use-case-2.pdf) | ✅ Complete |
+| i\* Strategic Dependency Source (piStar) | Yonas | [models/istar/istar-sd-use-case-2.txt](models/istar/istar-sd-use-case-2.txt) | ✅ Complete |
+| i\* Strategic Rationale Model | Yonas | [models/istar/istar-sr-use-case-2.pdf](models/istar/istar-sr-use-case-2.pdf) | ✅ Complete |
+| i\* Strategic Rationale Source (piStar) | Yonas | [models/istar/istar-sr-use-case-2.txt](models/istar/istar-sr-use-case-2.txt) | ✅ Complete |
+| i\* Models Key Information | Yonas | [models/istar/istar-models-information.pdf](models/istar/istar-models-information.pdf) | ✅ Complete |
 | Strategic BPMN | Ada | [models/camunda/bpmn/strategic-bpmn.bpmn](models/camunda/bpmn/strategic-bpmn.bpmn) | ✅ Complete (#4) |
 | Strategic BPMN Image | Ada | [models/camunda/bpmn/strategic-bpmn.png](models/camunda/bpmn/strategic-bpmn.png) | ✅ Complete |
 | Operational BPMN F1: Checkout | Joshua, Yonas, Aman | [models/camunda/bpmn/Operational BPMN 1 - Multi-Vendor Order Assembly, Stock Validation, and Checkout.bpmn](<models/camunda/bpmn/Operational BPMN 1 - Multi-Vendor Order Assembly, Stock Validation, and Checkout.bpmn>) | Deployed and tested in Camunda |
