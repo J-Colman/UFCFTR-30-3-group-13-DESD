@@ -42,7 +42,7 @@
         },
         {
           "id": "3578ebf5-d328-50c1-a0de-d4ae57041239",
-          "text": "Sign in with one-time code",
+          "text": "Sign in with email and password",
           "type": "istar.Task",
           "x": 281,
           "y": 504,
@@ -794,7 +794,7 @@
     },
     {
       "id": "66ed51bd-badb-5116-9fa1-10abfc7e8078",
-      "text": "Sign-in code",
+      "text": "Login credentials",
       "type": "istar.Resource",
       "x": 1160,
       "y": 758,
@@ -1047,7 +1047,7 @@
     },
     {
       "id": "756669bd-79ac-4e3a-9f76-eaded20e7fe3",
-      "text": "Contact produce by phone",
+      "text": "Contact producer by phone",
       "type": "istar.Task",
       "x": 2549,
       "y": 845,
