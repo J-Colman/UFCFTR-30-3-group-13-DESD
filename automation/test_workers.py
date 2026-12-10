@@ -244,9 +244,11 @@ def test_passwords_are_stored_hashed():
 
 # F1
 
-def checkout(basket, delivery="delivery", instance_key=1001):
+def checkout(basket, delivery="delivery", instance_key=1001, address=None):
     """Runs the F1 service tasks in model order and returns the process variables."""
     v = {"basket": basket, "customerId": "CUST-0001", "customerEmail": "test@example.com"}
+    if address is not None:
+        v["deliveryAddress"] = address  # Choose Delivery Option only submits it for delivery
     v |= run(w.check_stock, v)
     assert v["stockStatus"] == "ALL_AVAILABLE"
     v |= run(w.identify_producers, v)
@@ -270,6 +272,21 @@ def test_multi_vendor_checkout_builds_producer_orders():
     assert "contains: milk" in v["orderSummary"]
     assert "Mendip Dairy**: Mature Cheddar 250g x1 at £4.50 each = £4.50 (collection only)" in v["basketSummary"]
     assert "delivery (+£3.50) or collection" in v["basketSummary"]
+
+
+def test_delivery_address_shown_on_review_and_recorded_with_the_order():
+    v = checkout([{"productId": "carrots", "quantity": 1}], address=" 12 Park Row\n\nBristol BS1 5LJ ")
+    assert "**Deliver to:** 12 Park Row, Bristol BS1 5LJ" in v["orderSummary"]
+    assert any(e["event"] == "DELIVERY_ADDRESS" and e["detail"] == "12 Park Row, Bristol BS1 5LJ"
+               for e in store.audit_trail(v["orderId"]))
+
+
+def test_no_address_on_a_collection_order_even_if_one_was_typed_earlier():
+    # Mendip Dairy is collection only, and an address left over from an earlier pass is ignored
+    v = checkout([{"productId": "cheddar", "quantity": 1}], delivery="collection",
+                 instance_key=1002, address="12 Park Row")
+    assert "Deliver to" not in v["orderSummary"]
+    assert not any(e["event"] == "DELIVERY_ADDRESS" for e in store.audit_trail(v["orderId"]))
 
 
 def test_order_revision_increases_with_each_change():
