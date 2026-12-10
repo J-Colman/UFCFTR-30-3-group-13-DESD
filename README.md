@@ -43,7 +43,7 @@ UFCFTR-30-3-group-13-DESD/
     ├── manage.py               (status, audit, set-stock and reset for the sandbox database)
     ├── seed.json               (starting data: producers, products, test account) (AI assistance from Claude used here for filling in the catalogue data)
     ├── store.py                (SQLite sandbox database)
-    ├── test_workers.py         (36 automated tests)
+    ├── test_workers.py         (40 automated tests)
     ├── workers.py              (one handler per job type)
     └── data/                   (created on first run, git-ignored)
 ├── docs/
@@ -157,7 +157,7 @@ UFCFTR-30-3-group-13-DESD/
 | Database Admin Commands | Aman | [automation/manage.py](automation/manage.py) | ✅ Complete |
 | Connection Check | Aman | [automation/check_connection.py](automation/check_connection.py) | ✅ Complete |
 | Worker Entry Point | Ada, Aman, Joshua | [automation/main.py](automation/main.py) | ✅ Complete |
-| Worker Tests | Ada, Aman | [automation/test_workers.py](automation/test_workers.py) | ✅ Complete (36 tests) |
+| Worker Tests | Ada, Aman | [automation/test_workers.py](automation/test_workers.py) | ✅ Complete (40 tests) |
 | Python Dependencies | Ada, Aman | [requirements.txt](requirements.txt) | ✅ Complete |
 | UML Use Case Diagram | Yonas | [models/uml/case-2-use-case-diagram.pdf](models/uml/case-2-use-case-diagram.pdf) | ✅ Complete |
 | UML Class Diagram | Yonas | [models/uml/case-2-class-diagram.pdf](models/uml/case-2-class-diagram.pdf) | ✅ Complete |
@@ -174,7 +174,7 @@ UFCFTR-30-3-group-13-DESD/
 | Contribution Matrix | Joshua | [docs/assessment/contributions-matrix-draft.pdf](docs/assessment/contributions-matrix-draft.pdf) ([docx](docs/assessment/contributions-matrix-draft.docx)) | Pending group agreement and signatures (#9) |
 | Kanban Board: Sprint 1 | Joshua | [GitHub Project 4](https://github.com/users/J-Colman/projects/4) | ✅ Complete |
 | Kanban Board: Sprint 2 | Joshua, Ada | [GitHub Project 6](https://github.com/users/J-Colman/projects/6) | ✅ Complete |
-| Kanban Board: Sprint 3 | Joshua, Ada | [GitHub Project 7](https://github.com/users/J-Colman/projects/7) | 🟡 In progress |
+| Kanban Board: Sprint 3 | Joshua, Ada | [GitHub Project 7](https://github.com/users/J-Colman/projects/7) | ✅ Complete |
 | README | Joshua, Aman | [README.md](README.md) | Updated |
 
 ---
@@ -195,7 +195,7 @@ UFCFTR-30-3-group-13-DESD/
 
 F1 and F2 run on Camunda 8 (SaaS cluster "UWE Frenchay 2026 : dev"). User tasks are completed in Tasklist and service tasks are handled by Python job workers in `automation/`.
 
-**How the processes connect.** F1 starts when a customer visits the site. The shop is one page: Load Catalogue -> Browse Products (search, category filter, every product with a quantity to add, and the basket with editable quantities, Remove and a live total) -> Update Basket Summary -> Keep Shopping? (loop back, or go to checkout). Authenticate Customer is a call activity. At the end of F1, Publish Order Ready sends the `OrderReadyForPayment` message, which starts F2 through its message start event. Only one process may listen for that message, so older versions of F2 must be deleted in Operate.
+**How the processes connect.** F1 starts when a customer visits the site. The shop is one page: Load Catalogue -> Browse Products (search, category filter, every product with a quantity to add, and the basket with editable quantities, Remove and a live total) -> Update Basket Summary -> Keep Shopping? (loop back, or go to checkout). Authenticate Customer is a call activity. Choose Delivery Option asks for a delivery address only when delivery is chosen, and the address is shown on Review Order and Enter Payment Details. On Review Order, Amend returns the customer to Browse Products with the basket still editable; Amend Basket is only used when the stock check finds unavailable items. At the end of F1, Publish Order Ready sends the `OrderReadyForPayment` message, which starts F2 through its message start event. Only one process may listen for that message, so older versions of F2 must be deleted in Operate.
 
 **Deploy order** (Web Modeler, same cluster): Authenticate Customer sub-process -> delivery-options DMN -> forms -> F1 -> F2. Deploy each form before the process that uses it.
 
@@ -229,9 +229,9 @@ Implemented in `automation/workers.py`. All data lives in a SQLite sandbox datab
 | F1 | `job-check-stock` | `basket`, `stockStatus` (`EMPTY`, `PARTIAL`, `ALL_AVAILABLE`), `unavailableItems` | ✅ |
 | F1 | `job-show-unavailable-items` | `unavailableMessage` (shown on Amend Basket), `updatedBasket` | ✅ |
 | F1 | `job-identify-producers` | `producers` (with `offersDelivery`, `items`, `subtotal`; feeds the DMN), `basketSummary` | ✅ |
-| F1 | `job-prepare-order-summary` | `producers` (with `deliveryMethod`, `deliveryFee`, `total`), `totalAmount`, `orderSummary` | ✅ |
+| F1 | `job-prepare-order-summary` | `producers` (with `deliveryMethod`, `deliveryFee`, `total`), `totalAmount`, `orderSummary` (with "Deliver to:" when something is delivered) | ✅ |
 | F1 | `job-reserve-stock` | `reservationId` (or throws `STOCK_UNAVAILABLE`) | ✅ |
-| F1 | `job-create-order` | `orderId`, `orderStatus`, `orderRevision` | ✅ |
+| F1 | `job-create-order` | `orderId`, `orderStatus`, `orderRevision`; records the delivery address in the audit trail | ✅ |
 | F1 | `job-split-by-producer` | `producerOrders` (list with `producer`, `total`, `deliveryMethod`, `items`), `orderRevision` | ✅ |
 | F1 | `job-publish-order-ready` | Publishes `OrderReadyForPayment` (correlation key `orderId`), which starts F2 | ✅ |
 | F2 | `job-submit-payment` | `paymentStatus`, `declineCount`, `paymentFailureReason`, `transactionId`, `maskedCard`; clears card fields when approved (or throws `PAYMENT_SERVICE_UNAVAILABLE`) | ✅ |
@@ -268,7 +268,7 @@ Any expiry in the future (`MM/YY`) and any 3-digit CVV. The payment form checks 
 4. `python automation/manage.py status` shows stock, orders with their revision, the commission ledger and the simulated notices. `python automation/manage.py audit ORD-…` prints one order's audit trail. `python automation/manage.py set-stock eggs 0` while Review Order is open demonstrates "Stock changed, re-check".
 
 ### Testing
-`python -m pytest automation/` runs the worker unit tests. They need no cluster: every handler is called with a fake job against a fresh temporary database. The 36 tests cover login, sign-up and password hashing, the shop page, the basket list (edit, remove, add more) and the category options, stock checks (partial, empty, sold out, past best-before), stock reservation and "Stock changed, re-check", order revisions, every sandbox payment outcome, the operator alert when payment retries run out, stock release, commission and simulated notices on a complete order, retried jobs that must not repeat their work (idempotency) and a worker restart. Consistency tests read the model files and check that every job type in the BPMN files has a worker (and every worker a job type), that Browse Products has its two dynamic lists (`catalogueItems` with a `quantity`, `basketItems` with `quantity` and `remove`, neither allowing rows to be added or deleted), the category dropdown and the `nextStep` choice, and that the payment form accepts a 3-digit CVV.
+`python -m pytest automation/` runs the worker unit tests. They need no cluster: every handler is called with a fake job against a fresh temporary database. The 40 tests cover login, sign-up and password hashing, the shop page, the basket list (edit, remove, add more), the category options and a basket built while a category or search filter is on, the delivery address on Review Order and in the audit trail (and its absence on collection orders), stock checks (partial, empty, sold out, past best-before), stock reservation and "Stock changed, re-check", order revisions, every sandbox payment outcome, the operator alert when payment retries run out, stock release, commission and simulated notices on a complete order, retried jobs that must not repeat their work (idempotency) and a worker restart. Consistency tests read the model files and check that every job type in the BPMN files has a worker (and every worker a job type), that Browse Products has its two dynamic lists (`catalogueItems` with a `quantity`, `basketItems` with `quantity` and `remove`, neither allowing rows to be added or deleted), the category dropdown and the `nextStep` choice, and that the payment form accepts a 3-digit CVV.
 
 ### Known limitations
 - Data is held in a local SQLite file (`automation/data/marketplace.db`, not committed). Task 2 replaces it with Django models and Postgres.

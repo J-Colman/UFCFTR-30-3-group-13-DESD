@@ -3,7 +3,7 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "8e29e09"
+    "version": "ffa5534"
   },
   "schemaVersion": 19,
   "id": "form-choose-delivery-option",
@@ -30,6 +30,22 @@
         "required": true
       },
       "valuesExpression": "=for o in distinct values(flatten(deliveryOptions)) return {label: upper case(substring(o, 1, 1)) + substring(o, 2), value: o}"
+    },
+    {
+      "label": "Delivery address",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0jcefdb",
+        "columns": null
+      },
+      "id": "Field_09amnde",
+      "key": "deliveryAddress",
+      "conditional": {
+        "hide": "=deliveryChoice != \"delivery\""
+      },
+      "validate": {
+        "required": true
+      }
     }
   ],
   "type": "default"

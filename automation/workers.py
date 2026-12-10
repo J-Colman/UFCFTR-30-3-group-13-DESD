@@ -437,7 +437,18 @@ async def prepare_order_summary(job: ConnectedJobContext) -> dict[str, object]:
                      f'{gbp(producer["subtotal"])}{fee_text}')
 
     summary = "\n".join(lines) + f"\n\n**Total to pay: {gbp(total)}**"
+    address = _delivery_address(v)
+    if address and any(p["deliveryMethod"] == "delivery" for p in producers):
+        summary += f"\n\n**Deliver to:** {address}"
     return {"producers": producers, "totalAmount": total, "orderSummary": summary}
+
+
+def _delivery_address(v: dict) -> str | None:
+    """The address typed on Choose Delivery Option, on one line. The form hides (and so does
+    not submit) the field for collection, but an address from an earlier pass can still be in
+    the process, so callers only use it when something is actually being delivered."""
+    lines = [line.strip() for line in str(v.get("deliveryAddress") or "").splitlines()]
+    return ", ".join(line for line in lines if line) or None
 
 
 async def reserve_stock(job: ConnectedJobContext) -> dict[str, object]:
@@ -468,6 +479,9 @@ async def create_order(job: ConnectedJobContext) -> dict[str, object]:
         basket=v.get("basket"),
     )
     audit(job, "ORDER_CREATED", f'{order_id} {gbp(v.get("totalAmount"))}', order_id, revision)
+    address = _delivery_address(v)
+    if v.get("deliveryChoice") == "delivery" and address:
+        audit(job, "DELIVERY_ADDRESS", address, order_id, revision)
     return {"orderId": order_id, "orderStatus": "PENDING_PAYMENT", "orderRevision": revision}
 
 
@@ -704,9 +718,10 @@ WORKERS = {
     "job-check-stock": (check_stock, ["basket", "basketDecision", "updatedBasket"]),
     "job-show-unavailable-items": (show_unavailable_items, ["basket", "unavailableItems"]),
     "job-identify-producers": (identify_producers, ["basket"]),
-    "job-prepare-order-summary": (prepare_order_summary, ["producers", "deliveryOptions", "deliveryChoice"]),
+    "job-prepare-order-summary": (prepare_order_summary, ["producers", "deliveryOptions", "deliveryChoice", "deliveryAddress"]),
     "job-reserve-stock": (reserve_stock, ["basket"]),
-    "job-create-order": (create_order, ["customerId", "reservationId", "deliveryChoice", "totalAmount", "basket"]),
+    "job-create-order": (create_order, ["customerId", "reservationId", "deliveryChoice", "deliveryAddress",
+                                         "totalAmount", "basket"]),
     "job-split-by-producer": (split_by_producer, ["orderId", "producers"]),
     "job-publish-order-ready": (publish_order_ready, [
         "orderId", "customerId", "customerName", "customerEmail", "producerOrders",
