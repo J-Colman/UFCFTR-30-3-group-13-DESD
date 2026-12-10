@@ -171,7 +171,7 @@ UFCFTR-30-3-group-13-DESD/
 | Sprint 2 Checklist | Aman | [docs/planning/sprint-2-checklist.png](docs/planning/sprint-2-checklist.png) | ✅ Complete |
 | Sprint 3 Checklist | Aman | [docs/planning/sprint-3-checklist.png](docs/planning/sprint-3-checklist.png) | ✅ Complete |
 | Meeting Notes (4 Nov) | Joshua | [docs/meetings/meeting-notes-04-11-2026.pdf](docs/meetings/meeting-notes-04-11-2026.pdf) ([docx](docs/meetings/meeting-notes-04-11-2026.docx)) | ✅ Complete |
-| Contribution Matrix | Joshua | [docs/assessment/contributions-matrix.pdf](docs/assessment/contributions-matrix.pdf) ([docx](docs/assessment/contributions-matrix.docx)) | Pending group agreement and signatures (#9) |
+| Contribution Matrix | Joshua | [docs/assessment/contributions-matrix.pdf](docs/assessment/contributions-matrix.pdf) ([docx](docs/assessment/contributions-matrix.docx)) | ✅ Complete |
 | Kanban Board: Sprint 1 | Joshua | [GitHub Project 4](https://github.com/users/J-Colman/projects/4) | ✅ Complete |
 | Kanban Board: Sprint 2 | Joshua, Ada | [GitHub Project 6](https://github.com/users/J-Colman/projects/6) | ✅ Complete |
 | Kanban Board: Sprint 3 | Joshua, Ada | [GitHub Project 7](https://github.com/users/J-Colman/projects/7) | ✅ Complete |
